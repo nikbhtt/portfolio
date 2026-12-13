@@ -50,9 +50,9 @@ function layout({ title, desc, key, base = '', body }) {
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta name="theme-color" content="#05080d">
+<meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="stylesheet" href="${base}assets/style.css">
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </head>
@@ -258,7 +258,7 @@ const about = layout({
   desc: `${prof.name}: ${prof.headline}, ${prof.location}.`,
   key: 'about',
   body: `<section class="section wrap">
-  <div class="section-head"><p class="label">About</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">${esc(prof.name)}</h1><p>${esc(prof.headline)}, based in ${esc(prof.location)}.</p></div>
+  <div class="section-head about-head"><img class="portrait" src="https://avatars.githubusercontent.com/${esc(prof.githubUser)}?s=320" width="160" height="160" alt="Portrait of ${esc(prof.name)}" decoding="async"><div><p class="label">About</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">${esc(prof.name)}</h1><p>${esc(prof.headline)}, based in ${esc(prof.location)}.</p></div></div>
   <div class="prose rise"><p>I write Python for problems that sit between data, AI and security: getting data in cleanly, putting an LLM in front of it safely, and making sure nothing sensitive leaks on the way. I like tools that are small, tested and boring to operate.</p><p>Everything on this site is open source and built from scratch on public or synthetic data. Freelance work is remote and async-friendly; I keep scope, progress and hand-over in writing.</p></div>
   <h2 style="font-size:var(--s-2xl);margin:3.5rem 0 1.25rem">Three working rules</h2>
   <div class="grid g3">${S.principles.map((r, i) => `<div class="card corner principle rise" data-tilt="4"><span class="idx">0${i + 1}</span><div><h3 style="margin-top:0">${esc(r.title)}</h3><p>${esc(r.where)}</p></div></div>`).join('')}</div>
