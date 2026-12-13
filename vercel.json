@@ -1,0 +1,5 @@
+{
+  "buildCommand": "mkdir -p assets && curl -fsSL -o assets/hero.png 'https://d8j0ntlcm91z4.cloudfront.net/user_3G5na1BKs1ppBLBrUv7C1utHJjf/hf_20261213_054206_c288b021-b352-4b9c-8990-210982d3c912.png' || echo 'hero image download skipped'",
+  "outputDirectory": ".",
+  "cleanUrls": true
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikhil Bhatt · Python, Data &amp; AI Engineer</title>
+<meta name="description" content="Freelance Python, data and AI engineer. RAG apps, data pipelines, APIs and automation, built with tests and CI.">
+<meta property="og:title" content="Nikhil Bhatt · Python, Data & AI Engineer">
+<meta property="og:description" content="RAG apps, data pipelines, APIs and automation, built with tests and CI.">
+<meta property="og:image" content="assets/hero.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1020'/><text x='50%' y='58%' font-family='monospace' font-size='30' fill='%235eead4' text-anchor='middle' dominant-baseline='middle'>NB</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav class="nav">
+  <a href="#top" class="logo">nikhil<span>.dev</span></a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="btn small">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" style="background-image:url('assets/hero.png'),radial-gradient(circle at 20% 30%,#1e3a5f 0,transparent 45%),radial-gradient(circle at 80% 60%,#3b2a6b 0,transparent 45%)"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow reveal">Freelance · Python · Data · AI</p>
+    <h1 class="split">I build AI and data tools that actually ship.</h1>
+    <p class="lead reveal">Hi, I'm Nikhil. I write production Python: RAG and LLM features, data pipelines, APIs and automation. Every project comes with tests, docs and CI so you can run it without me.</p>
+    <div class="cta reveal">
+      <a class="btn" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Hire me on Upwork</a>
+      <a class="btn ghost" href="https://github.com/nikbhtt" target="_blank" rel="noopener">See my code</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</header>
+
+<section class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Python</span><span>FastAPI</span><span>RAG</span><span>OpenAI</span><span>pandas</span><span>PySpark</span><span>SQL</span><span>Docker</span><span>GitHub Actions</span><span>Azure</span><span>ETL</span><span>Automation</span>
+    <span>Python</span><span>FastAPI</span><span>RAG</span><span>OpenAI</span><span>pandas</span><span>PySpark</span><span>SQL</span><span>Docker</span><span>GitHub Actions</span><span>Azure</span><span>ETL</span><span>Automation</span>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <h2 class="reveal">What I can build for you</h2>
+  <div class="grid cards">
+    <article class="card tilt reveal">
+      <div class="icon">◎</div>
+      <h3>AI &amp; RAG features</h3>
+      <p>Chat over your documents, LLM-powered search, summarisation and extraction, wired into your product through a clean API.</p>
+    </article>
+    <article class="card tilt reveal">
+      <div class="icon">⇄</div>
+      <h3>Data pipelines</h3>
+      <p>ETL jobs in Python, pandas, SQL or PySpark that validate inputs, reconcile totals and fail loudly instead of silently.</p>
+    </article>
+    <article class="card tilt reveal">
+      <div class="icon">{ }</div>
+      <h3>APIs &amp; backends</h3>
+      <p>FastAPI services with typed models, tests and Docker, ready to deploy to the cloud you already use.</p>
+    </article>
+    <article class="card tilt reveal">
+      <div class="icon">⚙</div>
+      <h3>Automation</h3>
+      <p>Scripts and scheduled jobs that remove manual work: reports, file processing, data syncs and integrations.</p>
+    </article>
+  </div>
+</section>
+
+<section id="work" class="section work">
+  <h2 class="reveal">Selected work</h2>
+  <p class="sub reveal">Open-source demos you can clone and run. Each one has a test suite and a green CI pipeline.</p>
+
+  <article class="project reveal">
+    <div class="project-visual rag" aria-hidden="true">
+      <div class="doc d1"></div><div class="doc d2"></div><div class="doc d3"></div>
+      <div class="beam"></div>
+      <div class="answer">“The notice period is 30 days.” <small>source: contract.pdf p.4</small></div>
+    </div>
+    <div class="project-body">
+      <span class="tag">AI · RAG · FastAPI</span>
+      <h3>PDF Question-Answering API</h3>
+      <p>Upload PDFs and ask questions in plain English. The service chunks and embeds the text, retrieves the most relevant passages and answers with citations. It refuses to guess when nothing relevant is found, and runs offline in tests with a hashing embedder.</p>
+      <ul class="facts">
+        <li>FastAPI · OpenAI embeddings · NumPy vector store</li>
+        <li>Docker image and GitHub Actions CI</li>
+        <li>8 automated tests</li>
+      </ul>
+      <a class="link" href="https://github.com/nikbhtt/pdf-qa-rag" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </article>
+
+  <article class="project reverse reveal">
+    <div class="project-visual recon" aria-hidden="true">
+      <div class="row ok">north_sales.csv <b>OK</b></div>
+      <div class="row warn">south_sales.csv <b>OK_WITH_REJECTS</b></div>
+      <div class="row bad">east_sales.csv <b>MISSING</b></div>
+      <div class="row ok">controls.csv <b>matched</b></div>
+    </div>
+    <div class="project-body">
+      <span class="tag">Data · ETL · pandas</span>
+      <h3>CSV Validation &amp; Reconciliation Pipeline</h3>
+      <p>A schema-driven pipeline that checks incoming CSV files for required fields, types, allowed values and duplicate keys, keeps every rejected row with its reason, and reconciles totals against control figures. The CLI exits non-zero on any problem so it slots into schedulers and CI.</p>
+      <ul class="facts">
+        <li>pandas · JSON schema config · Excel/CSV reports</li>
+        <li>Statuses: OK, OK_WITH_REJECTS, MISMATCH, MISSING, UNEXPECTED</li>
+        <li>9 automated tests</li>
+      </ul>
+      <a class="link" href="https://github.com/nikbhtt/csv-recon-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </article>
+</section>
+
+<section class="section stats">
+  <div class="stat reveal"><b data-count="2">0</b><span>open-source demos</span></div>
+  <div class="stat reveal"><b data-count="17">0</b><span>automated tests</span></div>
+  <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>CI passing</span></div>
+  <div class="stat reveal"><b data-count="24" data-suffix="h">0</b><span>reply time</span></div>
+</section>
+
+<section id="stack" class="section">
+  <h2 class="reveal">Stack</h2>
+  <div class="stack">
+    <div class="group reveal"><h4>Languages</h4><p>Python · SQL · Bash</p></div>
+    <div class="group reveal"><h4>AI</h4><p>OpenAI API · embeddings · RAG · prompt design</p></div>
+    <div class="group reveal"><h4>Data</h4><p>pandas · PySpark · NumPy · Excel automation</p></div>
+    <div class="group reveal"><h4>Backend</h4><p>FastAPI · REST · pydantic · pytest</p></div>
+    <div class="group reveal"><h4>Ops</h4><p>Docker · GitHub Actions · Git</p></div>
+    <div class="group reveal"><h4>Cloud</h4><p>Microsoft Azure (AZ-900 certified)</p></div>
+  </div>
+</section>
+
+<section id="process" class="section process">
+  <h2 class="reveal">How we'd work together</h2>
+  <ol class="timeline">
+    <li class="reveal"><b>1. Scope</b><p>A short call or message thread to agree on the outcome, the inputs and what “done” means.</p></li>
+    <li class="reveal"><b>2. Build</b><p>Small milestones with working code you can see, pushed to your repo.</p></li>
+    <li class="reveal"><b>3. Test</b><p>Automated tests and CI, so changes stay safe after I hand over.</p></li>
+    <li class="reveal"><b>4. Hand over</b><p>A README, setup steps and a walkthrough. You own all the code.</p></li>
+  </ol>
+</section>
+
+<section id="contact" class="section contact">
+  <h2 class="reveal">Have a project in mind?</h2>
+  <p class="reveal">I take part-time freelance work, remote, with flexible hours that overlap with US, UK and EU time zones.</p>
+  <div class="cta reveal">
+    <a class="btn" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Message me on Upwork</a>
+    <a class="btn ghost" href="https://github.com/nikbhtt" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Nikhil Bhatt</footer>
+<script src="script.js"></script>
+</body>
+</html>
