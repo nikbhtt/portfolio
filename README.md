@@ -1,6 +1,6 @@
 # nikbhtt.portfolio
 
-Personal portfolio for freelance work in AI, data and security engineering. The theme is a heads-up display: a live node network behind every page, a rotating status core on the home page, and **SIRENA**, a small scripted assistant that answers questions about the work. SIRENA lives in a chat button in the bottom-right corner of every page; the conversation and open state carry over between pages in the same tab (sessionStorage).
+Personal portfolio for freelance work in AI, data and security engineering. The theme is a heads-up display: a live node network behind every page, a rotating status core on the home page, and **SIRENA**, a small scripted assistant that answers questions about the work. SIRENA lives in a chat button in the bottom-right corner of every page; the conversation and open state carry over between pages in the same tab (sessionStorage). On a visitor's first visit it opens once by itself with a short greeting (remembered in localStorage, and it never takes keyboard focus).
 
 ## How it is built
 
