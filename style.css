@@ -58,6 +58,13 @@ h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.02em;margin-bottom:16px}
 .recon .ok{border-color:var(--teal)}.recon .ok b{color:var(--teal)}.recon .warn{border-color:var(--amber)}.recon .warn b{color:var(--amber)}.recon .bad{border-color:var(--red)}.recon .bad b{color:var(--red)}
 .project.in .recon .row{opacity:1;transform:none}
 .project.in .recon .row:nth-child(2){transition-delay:.15s}.project.in .recon .row:nth-child(3){transition-delay:.3s}.project.in .recon .row:nth-child(4){transition-delay:.45s}
+.ingest{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:32px;font-family:ui-monospace,monospace;font-size:.85rem}
+.ingest .api{padding:10px 14px;border-radius:8px;background:#0b1224;border:1px solid var(--line);color:var(--muted);opacity:0;transform:translateX(-30px);transition:all .6s}
+.ingest .retry{color:var(--amber);border-color:var(--amber)}
+.ingest .db{margin-top:8px;padding:14px;border-radius:12px;border:1px solid var(--teal);color:var(--teal);font-weight:700;opacity:0;transform:translateY(20px);transition:all .7s .6s}
+.ingest .db small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.project.in .ingest .api,.project.in .ingest .db{opacity:1;transform:none}
+.project.in .ingest .api:nth-child(2){transition-delay:.15s}.project.in .ingest .api:nth-child(3){transition-delay:.3s}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;padding-top:40px}
 .stat b{display:block;font-size:clamp(2.2rem,5vw,3.6rem);background:linear-gradient(135deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted)}

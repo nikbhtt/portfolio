@@ -114,11 +114,29 @@
       <a class="link" href="https://github.com/nikbhtt/csv-recon-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
     </div>
   </article>
+
+  <article class="project reveal">
+    <div class="project-visual ingest" aria-hidden="true">
+      <div class="api">GET /orders?page=1</div><div class="api">GET /orders?page=2</div><div class="api retry">429 · retry in 1s</div>
+      <div class="db">DuckDB <small>upsert · watermark 2026-12-12</small></div>
+    </div>
+    <div class="project-body">
+      <span class="tag">Data · APIs · DuckDB</span>
+      <h3>REST API to DuckDB Ingestion</h3>
+      <p>A config-driven loader that pulls data from REST APIs on a schedule. It walks every page, backs off and retries on rate limits, upserts by primary key so reruns never duplicate rows, and keeps a watermark so each run only loads what changed. One failing source doesn't block the others.</p>
+      <ul class="facts">
+        <li>requests · DuckDB · Parquet export</li>
+        <li>Page and cursor pagination, Retry-After support, schema drift handled</li>
+        <li>12 automated tests</li>
+      </ul>
+      <a class="link" href="https://github.com/nikbhtt/api-ingest-duckdb" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </article>
 </section>
 
 <section class="section stats">
-  <div class="stat reveal"><b data-count="2">0</b><span>open-source demos</span></div>
-  <div class="stat reveal"><b data-count="17">0</b><span>automated tests</span></div>
+  <div class="stat reveal"><b data-count="3">0</b><span>open-source demos</span></div>
+  <div class="stat reveal"><b data-count="29">0</b><span>automated tests</span></div>
   <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>CI passing</span></div>
   <div class="stat reveal"><b data-count="24" data-suffix="h">0</b><span>reply time</span></div>
 </section>
