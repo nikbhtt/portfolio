@@ -13,7 +13,7 @@
     var cs = getComputedStyle(document.documentElement);
     color = cs.getPropertyValue('--star').trim() || color;
     accent = cs.getPropertyValue('--accent').trim() || accent;
-    var light = (document.documentElement.getAttribute('data-theme') || 'dark') === 'light';
+    var light = (document.documentElement.getAttribute('data-theme') || 'light') === 'light';
     alpha = light ? 1.6 : 1; // light theme needs more opacity than you'd expect
   }
   function rgba(hex, a) {

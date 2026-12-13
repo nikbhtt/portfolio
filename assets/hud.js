@@ -10,7 +10,7 @@
   function currentTheme() {
     var t = doc.getAttribute('data-theme');
     if (t) return t;
-    return 'dark';
+    return 'light';
   }
   function paintThemeBtn() {
     if (!tbtn) return;

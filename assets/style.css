@@ -332,3 +332,8 @@ button.btn{font-family:inherit;cursor:pointer}
 .cover .actions .btn{padding:.55rem 1rem}
 @media (max-width:767px){.cover{min-width:0}.desk-only{display:none}}
 .globe-hint{white-space:nowrap}
+
+/* About: portrait */
+.about-head{display:flex;align-items:center;gap:clamp(1.25rem,4vw,2.5rem);flex-wrap:wrap}
+.portrait{width:160px;height:160px;border-radius:50%;object-fit:cover;border:1px solid var(--rule-strong);box-shadow:0 0 0 6px var(--wash),0 12px 32px -12px rgba(0,0,0,.35);background:var(--sunk)}
+@media (max-width:560px){.portrait{width:120px;height:120px}}
