@@ -132,11 +132,31 @@
       <a class="link" href="https://github.com/nikbhtt/api-ingest-duckdb" target="_blank" rel="noopener">View on GitHub →</a>
     </div>
   </article>
+
+  <article class="project reverse reveal">
+    <div class="project-visual guard" aria-hidden="true">
+      <div class="q">"Top 5 customers by spend?"</div>
+      <div class="sql bad">DROP TABLE orders <em>✕ blocked</em></div>
+      <div class="sql bad">SELECT email FROM customers <em>✕ restricted</em></div>
+      <div class="sql good">SELECT name, SUM(...) … LIMIT 5 <em>✓ ran read-only</em></div>
+    </div>
+    <div class="project-body">
+      <span class="tag">AI · SQL · Guardrails</span>
+      <h3>Safe Text-to-SQL Agent</h3>
+      <p>Lets people ask a database questions in plain English without letting the LLM run whatever SQL it writes. Every query is parsed and checked before it runs: one read-only SELECT, approved tables only, personal columns hidden, file and system access blocked, and a row cap added. Rejected queries go back to the model for one corrected try.</p>
+      <ul class="facts">
+        <li>sqlglot AST checks · DuckDB read-only · FastAPI</li>
+        <li>Works with OpenAI, Claude or a local model</li>
+        <li>24 automated tests</li>
+      </ul>
+      <a class="link" href="https://github.com/nikbhtt/sqlguard" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </article>
 </section>
 
 <section class="section stats">
-  <div class="stat reveal"><b data-count="3">0</b><span>open-source demos</span></div>
-  <div class="stat reveal"><b data-count="29">0</b><span>automated tests</span></div>
+  <div class="stat reveal"><b data-count="4">0</b><span>open-source demos</span></div>
+  <div class="stat reveal"><b data-count="53">0</b><span>automated tests</span></div>
   <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>CI passing</span></div>
   <div class="stat reveal"><b data-count="24" data-suffix="h">0</b><span>reply time</span></div>
 </section>
