@@ -183,7 +183,7 @@ function sirena(root, S, reduce) {
   function setOpen(on, focus) {
     root.hidden = !on; fab.setAttribute('aria-expanded', on ? 'true' : 'false');
     dockEl.classList.toggle('open', on); store(OPEN, on ? '1' : '0');
-    if (on) { log.scrollTop = log.scrollHeight; if (focus) input.focus(); }
+    if (on) { if (!log.children.length) add(hello(), 'bot'); log.scrollTop = log.scrollHeight; if (focus) input.focus(); }
     else if (focus) fab.focus();
   }
   fab.addEventListener('click', function () { setOpen(root.hidden, true); });
@@ -192,9 +192,20 @@ function sirena(root, S, reduce) {
   document.querySelectorAll('[data-open-sirena]').forEach(function (b) { b.addEventListener('click', function () { setOpen(true, true); }); });
 
   try { hist = JSON.parse(load(KEY) || '[]'); } catch (e) { hist = []; }
+  // First visit ever (this browser): SIRENA opens once by itself and says hello.
+  // Remembered in localStorage so it never pops up again; focus is not stolen.
+  var GREETED = 'sirena:greeted', firstVisit = false;
+  try { firstVisit = !localStorage.getItem(GREETED) && load(OPEN) === null; if (firstVisit) localStorage.setItem(GREETED, '1'); } catch (e) {}
+  function hello() {
+    var h = new Date().getHours(), sal = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    return sal + ', and welcome. I\'m ' + esc(S.assistant.name) + ', the guide to ' + esc(prof.short) + '\'s work. I can show you his AI, data and security projects, the skills behind them, or how to hire him. Pick a topic below or just ask.';
+  }
   if (hist.length) hist.forEach(function (h) { add(h[1], h[0], true); });
-  else add('Systems online. I\'m ' + esc(S.assistant.name) + ', the guide to ' + esc(prof.short) + '\'s work. Ask about his AI, data or security projects, or how to hire him.', 'bot');
+  else if (!firstVisit) add(hello(), 'bot');
   if (load(OPEN) === '1') setOpen(true, false);
+  else if (firstVisit) setTimeout(function () {
+    if (root.hidden && load(OPEN) === null) setOpen(true, false);
+  }, reduce ? 600 : 1800);
 }
 
 // Projects shelf: rest on a spine for 120ms (or click / Enter) to open that book.
