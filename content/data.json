@@ -38,6 +38,90 @@
   },
   "projects": [
     {
+      "slug": "log-anomaly-detector",
+      "name": "loganomaly",
+      "title": "Log Anomaly Detector",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-13",
+      "tagline": "Finds brute force, impossible travel and scanners in SSH and web logs.",
+      "blurb": "Reads sshd and web access logs and turns thousands of lines into a short, ranked list of alerts. Every alert says in plain words why it fired, so a small team without a security operations centre can act on it.",
+      "repo": "https://github.com/nikbhtt/log-anomaly-detector",
+      "stack": [
+        "Python",
+        "scikit-learn IsolationForest",
+        "rolling z-score",
+        "offline GeoIP CSV",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small teams running a few Linux servers and a website rarely have a security operations centre, but their auth and access logs already show most everyday attacks: password guessing, stolen logins used from another country, vulnerability scanners and request floods. Those signs get lost in thousands of normal lines.",
+        "loganomaly parses sshd and combined-format logs and runs five detectors: brute-force bursts, impossible travel, rare or scanner user agents, request-rate spikes against a trailing baseline, and an IsolationForest over per-IP behaviour. Output is a Markdown summary for people and JSON for tools, and --fail-on high makes it a cron or CI gate."
+      ],
+      "decisions": [
+        {
+          "what": "Four of the five rules are plain thresholds and statistics; machine learning only adds the 'this client is unusual' signal.",
+          "why": "An analyst has to trust an alert to act on it. Each alert names its reason, and the IsolationForest alert names the feature that stood out and its typical value."
+        },
+        {
+          "what": "IsolationForest outliers also need an anomaly score of 0.7 and 20 or more requests.",
+          "why": "The model always labels a fixed share of points as outliers, even in clean traffic. With the extra gate, 30 clean synthetic runs gave 2 false alerts in total, and the hidden scanner was caught in all 30."
+        },
+        {
+          "what": "A failed-login burst followed by a successful login from the same IP is raised to high.",
+          "why": "That is the case where the guessing may have worked, and it needs a password reset today, not a weekly review."
+        },
+        {
+          "what": "Impossible travel uses an offline CIDR table and skips IPs it can't place.",
+          "why": "No log data is sent to a GeoIP service, and the tool never guesses a location it doesn't know."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "25",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Detection rules",
+          "value": "5",
+          "source": "loganomaly/detectors.py"
+        },
+        {
+          "label": "False outlier alerts in 30 clean runs",
+          "value": "2",
+          "source": "synthetic traffic from loganomaly/synth.py, default settings"
+        },
+        {
+          "label": "External calls",
+          "value": "0",
+          "source": "no network code in the package"
+        }
+      ],
+      "next": [
+        {
+          "what": "Windows Security event log parser (4624/4625).",
+          "why": "Many small offices run Windows servers, and the same brute-force and travel rules apply."
+        },
+        {
+          "what": "Per-user baselines for login hours and countries.",
+          "why": "A login at 3 a.m. from a new country is a stronger signal than either fact alone."
+        }
+      ],
+      "aliases": [
+        "loganomaly",
+        "log anomaly",
+        "anomaly detector",
+        "brute force",
+        "impossible travel",
+        "auth log",
+        "access log"
+      ]
+    },
+    {
       "slug": "secretscan",
       "name": "secretscan",
       "title": "Secret Leak Scanner",
@@ -329,15 +413,6 @@
   ],
   "planned": [
     {
-      "slug": "log-anomaly-detector",
-      "title": "Auth log anomaly detector",
-      "areas": [
-        "security",
-        "data"
-      ],
-      "why": "Brute-force bursts and impossible travel are the first things a small team without a SOC should catch."
-    },
-    {
       "slug": "invoice-extractor",
       "title": "Invoice extractor",
       "areas": [
@@ -353,6 +428,15 @@
         "security"
       ],
       "why": "Every LLM feature that reads documents or user input needs a screen in front of it."
+    },
+    {
+      "slug": "pii-redactor",
+      "title": "PII redactor",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "why": "Emails, phone numbers and ID numbers leak into logs and CSV exports; masking them with an audit trail is a common compliance ask."
     }
   ],
   "skills": [
@@ -363,6 +447,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "log-anomaly-detector",
             "secretscan",
             "sqlguard",
             "api-ingest-duckdb",
@@ -382,6 +467,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "log-anomaly-detector",
             "secretscan",
             "sqlguard",
             "api-ingest-duckdb",
@@ -418,6 +504,13 @@
         {
           "name": "LLM evaluation",
           "level": "learning"
+        },
+        {
+          "name": "Anomaly detection (scikit-learn)",
+          "level": "evidenced",
+          "projects": [
+            "log-anomaly-detector"
+          ]
         }
       ]
     },
@@ -489,7 +582,10 @@
         },
         {
           "name": "Log-based threat detection",
-          "level": "learning"
+          "level": "evidenced",
+          "projects": [
+            "log-anomaly-detector"
+          ]
         }
       ]
     },
@@ -508,6 +604,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "log-anomaly-detector",
             "secretscan",
             "sqlguard",
             "api-ingest-duckdb",
