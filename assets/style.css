@@ -232,9 +232,11 @@ body>.sirena-dock:not(#sky){position:fixed;right:1.25rem;bottom:1.25rem;z-index:
 @keyframes sirenaPulse{50%{box-shadow:0 0 28px var(--bright)}}
 .sirena-panel{margin:0;background:var(--raised);width:min(380px,calc(100vw - 2.5rem));max-height:min(560px,calc(100vh - 6.5rem));display:flex;flex-direction:column;backdrop-filter:blur(14px);animation:sirenaIn .22s ease-out}
 .sirena-panel[hidden]{display:none}
-.sirena-panel .log{height:auto;flex:1;min-height:9rem}
-.sirena-panel .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.7rem;scrollbar-width:none}
-.sirena-panel .chip{white-space:nowrap}
+.sirena-panel .log{height:auto}
+.sirena-panel>*{flex-shrink:0}
+.sirena-panel .log{flex:1 1 auto;min-height:6rem;overflow-y:auto}
+.sirena-panel .chips{flex-wrap:wrap;gap:.4rem;padding:.65rem 1rem .7rem;border-top:1px solid var(--rule)}
+.sirena-panel .chip{white-space:nowrap;padding:.45rem .65rem;line-height:1.1}
 .sirena-panel .console-note{padding-top:0;font-size:var(--s-2xs)}
 .sirena-x{margin-left:.5rem;width:30px;height:30px;border-radius:8px;border:1px solid var(--rule-strong);background:transparent;color:var(--soft);font-size:1.15rem;line-height:1;cursor:pointer;flex:none}
 .sirena-x:hover{color:var(--accent);border-color:var(--accent)}
