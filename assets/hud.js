@@ -368,3 +368,11 @@ function sirena(root, S, reduce) {
   }, { passive: true });
   rig.addEventListener('click', function () { rig.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.35)' }, { filter: 'brightness(1)' }], { duration: 500 }); });
 })();
+
+/* About: draw the horizontal process line when it scrolls into view */
+(function () {
+  var f = document.querySelector('[data-flow]'); if (!f) return;
+  if (!('IntersectionObserver' in window)) { f.classList.add('on'); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('on'); io.disconnect(); } }); }, { threshold: .4 });
+  io.observe(f);
+})();

@@ -368,3 +368,19 @@ button.btn{font-family:inherit;cursor:pointer}
 @keyframes rig-blink{50%{opacity:.2}}
 @media (max-width:860px){.about-hero{grid-template-columns:1fr}.rig{order:-1;width:min(340px,86vw)}.t2{right:0}.t3{top:6%;right:-2%}}
 @media (prefers-reduced-motion:reduce){.spin,.spin-rev,.orbit,.scan,.t3::before{animation:none}.rig-stage{transform:none}}
+.flow{--g:clamp(1rem,2.5vw,2rem);list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);position:relative;counter-reset:f}
+.flow::before{content:"";position:absolute;left:21px;right:calc((100% - 3 * var(--g)) / 4 - 21px);top:20px;height:2px;background:linear-gradient(90deg,var(--accent),var(--bright),var(--accent)) 0 0/var(--fl,0%) 100% no-repeat,var(--rule);transition:background-size 1.2s var(--ease)}
+.flow.on{--fl:100%}
+.flow li{position:relative;padding-top:3.4rem}
+.flow-n{position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 var(--s-sm)/1 var(--mono);color:var(--accent);background:var(--paper);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--paper),0 0 18px -4px color-mix(in srgb,var(--bright) 70%,transparent);transition:transform .3s var(--ease),background .3s,color .3s}
+.flow li:hover .flow-n{transform:scale(1.12);background:var(--accent);color:var(--accent-ink)}
+.flow h3{font-size:var(--s-lg);margin:0 0 .4rem}.flow p{color:var(--soft);font-size:var(--s-sm);margin:0}
+.log-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.log-card{display:flex;flex-direction:column;gap:.45rem;text-decoration:none;color:inherit;transition:transform .25s var(--ease),border-color .25s}
+.log-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.log-card h3{font-size:var(--s-base);margin:0}.log-card p{color:var(--soft);font-size:var(--s-sm);margin:0;flex:1}
+.log-date{font:600 var(--s-2xs)/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+.log-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.log-tests{font-size:var(--s-xs,.8rem);color:var(--muted)}.log-tests b{color:var(--accent);font-family:var(--mono)}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}.flow::before{display:none}.log-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.flow,.log-grid{grid-template-columns:1fr}}
