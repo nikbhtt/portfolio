@@ -1,218 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nikhil Bhatt · Python, Data &amp; AI Engineer</title>
-<meta name="description" content="Freelance Python, data and AI engineer. RAG apps, data pipelines, APIs and automation, built with tests and CI.">
-<meta property="og:title" content="Nikhil Bhatt · Python, Data & AI Engineer">
-<meta property="og:description" content="RAG apps, data pipelines, APIs and automation, built with tests and CI.">
-<meta property="og:image" content="assets/hero.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b1020'/><text x='50%' y='58%' font-family='monospace' font-size='30' fill='%235eead4' text-anchor='middle' dominant-baseline='middle'>NB</text></svg>">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikhil Bhatt · AI, data and security engineering</title>
+<meta name="description" content="I build AI, data and security tools that actually ship. 5 public projects, 80 automated tests.">
+<meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 5 public projects, 80 automated tests.">
+<meta name="theme-color" content="#05080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<nav class="nav">
-  <a href="#top" class="logo">nikhil<span>.dev</span></a>
-  <div class="links">
-    <a href="#services">Services</a>
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#process">Process</a>
-    <a href="#contact" class="btn small">Hire me</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="hero-bg" style="background-image:url('assets/hero.png'),radial-gradient(circle at 20% 30%,#1e3a5f 0,transparent 45%),radial-gradient(circle at 80% 60%,#3b2a6b 0,transparent 45%)"></div>
-  <canvas id="particles" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <p class="eyebrow reveal">Freelance · Python · Data · AI</p>
-    <h1 class="split">I build AI and data tools that actually ship.</h1>
-    <p class="lead reveal">Hi, I'm Nikhil. I write production Python: RAG and LLM features, data pipelines, APIs and automation. Every project comes with tests, docs and CI so you can run it without me.</p>
-    <div class="cta reveal">
-      <a class="btn" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Hire me on Upwork</a>
-      <a class="btn ghost" href="https://github.com/nikbhtt" target="_blank" rel="noopener">See my code</a>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-float">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="index.html"><i aria-hidden="true"><b></b><b></b></i>Nikhil Bhatt</a>
+    <div class="tabs"><span class="pill" aria-hidden="true"></span><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div class="tools">
+      <a class="icon-btn gh-btn" https://github.com/nikbhtt target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+      <a class="hire" https://www.upwork.com/freelancers/~011922dca737e5de58 target="_blank" rel="noopener">Hire me <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
     </div>
-  </div>
-  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </nav>
 </header>
-
-<section class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Python</span><span>FastAPI</span><span>RAG</span><span>OpenAI</span><span>pandas</span><span>PySpark</span><span>SQL</span><span>Docker</span><span>GitHub Actions</span><span>Azure</span><span>ETL</span><span>Automation</span>
-    <span>Python</span><span>FastAPI</span><span>RAG</span><span>OpenAI</span><span>pandas</span><span>PySpark</span><span>SQL</span><span>Docker</span><span>GitHub Actions</span><span>Azure</span><span>ETL</span><span>Automation</span>
+<main id="main">
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 5 builds, 80 tests … <b>ok</b></span><span>&gt; assistant VEGA … <b>online</b></span></div>
+      <p class="label">Python engineer for AI, data and security tooling</p>
+      <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
+      <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
+      <div class="cta-row"><a class="hire" https://www.upwork.com/freelancers/~011922dca737e5de58 target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><a class="btn" href="#vega">Ask VEGA</a></div>
+      <div class="facts">
+        <div><b class="tabular">5</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">80</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
+      </div>
+    </div>
+    <div class="reactor" data-tilt="10" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="cg"><stop offset="0" stop-color="var(--ink)"/><stop offset=".35" stop-color="var(--bright)"/><stop offset="1" stop-color="var(--bright)" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g class="ring r4"><circle cx="200" cy="200" r="188" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 10"/></g>
+  <g class="ring r1"><circle cx="200" cy="200" r="160" fill="none" stroke="var(--accent)" stroke-opacity=".55" stroke-width="2" stroke-dasharray="120 30 40 30"/></g>
+  <g class="ring r2"><circle cx="200" cy="200" r="132" fill="none" stroke="var(--rule-strong)" stroke-width="10" stroke-dasharray="1.5 6"/></g>
+  <g class="ring r3"><circle cx="200" cy="200" r="104" fill="none" stroke="var(--bright)" stroke-width="3" stroke-dasharray="70 220" stroke-linecap="round"/><circle cx="200" cy="200" r="104" fill="none" stroke="var(--warm)" stroke-width="3" stroke-dasharray="24 300" stroke-dashoffset="-160" stroke-linecap="round"/></g>
+  <circle cx="200" cy="200" r="78" fill="none" stroke="var(--accent)" stroke-opacity=".35"/>
+  <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+  <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
+</svg>
+<div class="readout ro1">AI<b>2 builds</b></div>
+<div class="readout ro2">Data<b>2 builds</b></div>
+<div class="readout ro3">Security<b>2 builds</b></div>
+<div class="readout ro4">CI<b>5/5 green</b></div>
+</div>
   </div>
 </section>
 
-<section id="services" class="section">
-  <h2 class="reveal">What I can build for you</h2>
-  <div class="grid cards">
-    <article class="card tilt reveal">
-      <div class="icon">◎</div>
-      <h3>AI &amp; RAG features</h3>
-      <p>Chat over your documents, LLM-powered search, summarisation and extraction, wired into your product through a clean API.</p>
-    </article>
-    <article class="card tilt reveal">
-      <div class="icon">⇄</div>
-      <h3>Data pipelines</h3>
-      <p>ETL jobs in Python, pandas, SQL or PySpark that validate inputs, reconcile totals and fail loudly instead of silently.</p>
-    </article>
-    <article class="card tilt reveal">
-      <div class="icon">{ }</div>
-      <h3>APIs &amp; backends</h3>
-      <p>FastAPI services with typed models, tests and Docker, ready to deploy to the cloud you already use.</p>
-    </article>
-    <article class="card tilt reveal">
-      <div class="icon">⚙</div>
-      <h3>Automation</h3>
-      <p>Scripts and scheduled jobs that remove manual work: reports, file processing, data syncs and integrations.</p>
-    </article>
+<section class="section wrap" aria-labelledby="vega-h">
+  <div class="section-head"><p class="label">Assistant</p><h2 id="vega-h">Ask VEGA about the work</h2><p>Virtual Engineering Guide Assistant. Ask in your own words, or start with a topic.</p></div>
+  <div class="console rise" id="vega">
+    <div class="console-head"><span class="orb" aria-hidden="true"></span><div><h2>VEGA</h2><p>Virtual Engineering Guide Assistant</p></div><span class="status-dot">ONLINE</span></div>
+    <div class="log" role="log" aria-live="polite" aria-label="Conversation with VEGA"><noscript><p class="msg bot">The assistant needs JavaScript. Everything it knows is also on the Projects, Skills and About pages.</p></noscript></div>
+    <div class="chips"><button class="chip" type="button">Show me the projects</button><button class="chip" type="button">Security work</button><button class="chip" type="button">AI work</button><button class="chip" type="button">Data pipelines</button><button class="chip" type="button">How do you work?</button><button class="chip" type="button">How do I hire you?</button></div>
+    <form class="ask"><label class="sr" for="q">Ask VEGA</label><input id="q" autocomplete="off" placeholder="e.g. Can you build a RAG system with citations?"><button type="submit">Send</button></form>
+    <p class="console-note">VEGA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page.</p>
   </div>
 </section>
 
-<section id="work" class="section work">
-  <h2 class="reveal">Selected work</h2>
-  <p class="sub reveal">Open-source demos you can clone and run. Each one has a test suite and a green CI pipeline.</p>
-
-  <article class="project reveal">
-    <div class="project-visual rag" aria-hidden="true">
-      <div class="doc d1"></div><div class="doc d2"></div><div class="doc d3"></div>
-      <div class="beam"></div>
-      <div class="answer">“The notice period is 30 days.” <small>source: contract.pdf p.4</small></div>
-    </div>
-    <div class="project-body">
-      <span class="tag">AI · RAG · FastAPI</span>
-      <h3>PDF Question-Answering API</h3>
-      <p>Upload PDFs and ask questions in plain English. The service chunks and embeds the text, retrieves the most relevant passages and answers with citations. It refuses to guess when nothing relevant is found, and runs offline in tests with a hashing embedder.</p>
-      <ul class="facts">
-        <li>FastAPI · OpenAI embeddings · NumPy vector store</li>
-        <li>Docker image and GitHub Actions CI</li>
-        <li>8 automated tests</li>
-      </ul>
-      <a class="link" href="https://github.com/nikbhtt/pdf-qa-rag" target="_blank" rel="noopener">View on GitHub →</a>
-    </div>
-  </article>
-
-  <article class="project reverse reveal">
-    <div class="project-visual recon" aria-hidden="true">
-      <div class="row ok">north_sales.csv <b>OK</b></div>
-      <div class="row warn">south_sales.csv <b>OK_WITH_REJECTS</b></div>
-      <div class="row bad">east_sales.csv <b>MISSING</b></div>
-      <div class="row ok">controls.csv <b>matched</b></div>
-    </div>
-    <div class="project-body">
-      <span class="tag">Data · ETL · pandas</span>
-      <h3>CSV Validation &amp; Reconciliation Pipeline</h3>
-      <p>A schema-driven pipeline that checks incoming CSV files for required fields, types, allowed values and duplicate keys, keeps every rejected row with its reason, and reconciles totals against control figures. The CLI exits non-zero on any problem so it slots into schedulers and CI.</p>
-      <ul class="facts">
-        <li>pandas · JSON schema config · Excel/CSV reports</li>
-        <li>Statuses: OK, OK_WITH_REJECTS, MISMATCH, MISSING, UNEXPECTED</li>
-        <li>9 automated tests</li>
-      </ul>
-      <a class="link" href="https://github.com/nikbhtt/csv-recon-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
-    </div>
-  </article>
-
-  <article class="project reveal">
-    <div class="project-visual ingest" aria-hidden="true">
-      <div class="api">GET /orders?page=1</div><div class="api">GET /orders?page=2</div><div class="api retry">429 · retry in 1s</div>
-      <div class="db">DuckDB <small>upsert · watermark 2026-12-12</small></div>
-    </div>
-    <div class="project-body">
-      <span class="tag">Data · APIs · DuckDB</span>
-      <h3>REST API to DuckDB Ingestion</h3>
-      <p>A config-driven loader that pulls data from REST APIs on a schedule. It walks every page, backs off and retries on rate limits, upserts by primary key so reruns never duplicate rows, and keeps a watermark so each run only loads what changed. One failing source doesn't block the others.</p>
-      <ul class="facts">
-        <li>requests · DuckDB · Parquet export</li>
-        <li>Page and cursor pagination, Retry-After support, schema drift handled</li>
-        <li>12 automated tests</li>
-      </ul>
-      <a class="link" href="https://github.com/nikbhtt/api-ingest-duckdb" target="_blank" rel="noopener">View on GitHub →</a>
-    </div>
-  </article>
-
-  <article class="project reverse reveal">
-    <div class="project-visual guard" aria-hidden="true">
-      <div class="q">"Top 5 customers by spend?"</div>
-      <div class="sql bad">DROP TABLE orders <em>✕ blocked</em></div>
-      <div class="sql bad">SELECT email FROM customers <em>✕ restricted</em></div>
-      <div class="sql good">SELECT name, SUM(...) … LIMIT 5 <em>✓ ran read-only</em></div>
-    </div>
-    <div class="project-body">
-      <span class="tag">AI · SQL · Guardrails</span>
-      <h3>Safe Text-to-SQL Agent</h3>
-      <p>Lets people ask a database questions in plain English without letting the LLM run whatever SQL it writes. Every query is parsed and checked before it runs: one read-only SELECT, approved tables only, personal columns hidden, file and system access blocked, and a row cap added. Rejected queries go back to the model for one corrected try.</p>
-      <ul class="facts">
-        <li>sqlglot AST checks · DuckDB read-only · FastAPI</li>
-        <li>Works with OpenAI, Claude or a local model</li>
-        <li>24 automated tests</li>
-      </ul>
-      <a class="link" href="https://github.com/nikbhtt/sqlguard" target="_blank" rel="noopener">View on GitHub →</a>
-    </div>
-  </article>
-
-  <article class="project reveal">
-    <div class="project-visual scan" aria-hidden="true">
-      <div class="file">config/settings.py</div>
-      <div class="hit crit">L12 GitHub token <b>ghp_************</b> <em>critical</em></div>
-      <div class="hit high">L30 Password in URL <b>Syrn************</b> <em>high</em></div>
-      <div class="gate">✕ commit blocked · 2 findings · SARIF written</div>
-    </div>
-    <div class="project-body">
-      <span class="tag">Security · DevSecOps · Python</span>
-      <h3>Secret Leak Scanner</h3>
-      <p>Stops API keys, tokens and private keys from being committed. It combines format rules for AWS, GitHub, Stripe, Slack and others with an entropy check for generic passwords, never prints the secret in full, and supports baselines so teams can adopt it on old repos. Runs as a pre-commit hook or a CI gate.</p>
-      <ul class="facts">
-        <li>Pure Python · SARIF 2.1.0 for GitHub code scanning</li>
-        <li>Baselines store hashes, never the secrets</li>
-        <li>27 automated tests, and CI scans its own code</li>
-      </ul>
-      <a class="link" href="https://github.com/nikbhtt/secretscan" target="_blank" rel="noopener">View on GitHub →</a>
-    </div>
-  </article>
+<section class="section wrap" aria-labelledby="svc-h">
+  <div class="section-head"><p class="label">What I take on</p><h2 id="svc-h">Three areas, one standard</h2><p>Real code in Python, tested and handed over with a README. No low-code platforms.</p></div>
+  <div class="grid g4"><div class="card corner rise"><div class="tagrow"><span class="tag ai">AI</span></div><h3>LLM features with guardrails</h3><p>RAG over your documents, text-to-SQL, extraction from PDFs and emails, with validation in front of the model.</p></div><div class="card corner rise"><div class="tagrow"><span class="tag data">Data</span></div><h3>Pipelines and data quality</h3><p>API and file ingestion, validation, reconciliation, DuckDB, pandas and PySpark jobs that fail loudly.</p></div><div class="card corner rise"><div class="tagrow"><span class="tag security">Security</span></div><h3>Defensive security tooling</h3><p>Secret scanning, CI security gates, log analysis and PII redaction for small teams without a security department.</p></div><div class="card corner rise"><div class="tagrow"><span class="tag ai">AI</span></div><h3>Automation in Python</h3><p>Scripts and small services that replace a manual, error-prone step, with tests so they keep working.</p></div></div>
 </section>
 
-<section class="section stats">
-  <div class="stat reveal"><b data-count="5">0</b><span>open-source demos</span></div>
-  <div class="stat reveal"><b data-count="80">0</b><span>automated tests</span></div>
-  <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>CI passing</span></div>
-  <div class="stat reveal"><b data-count="24" data-suffix="h">0</b><span>reply time</span></div>
+<section class="section wrap" aria-labelledby="latest-h">
+  <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/secretscan.html" data-glyph="S">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
+  <h3>Secret Leak Scanner</h3>
+  <p>A scanner that catches leaked credentials before they reach a remote. It runs as a pre-commit hook or a CI gate and never prints a secret in full.</p>
+  <div class="num"><span><b class="tabular">27</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/sqlguard.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag security">Security</span></div>
+  <h3>Safe Text-to-SQL Agent</h3>
+  <p>An LLM writes the SQL, and every query is parsed and checked before it runs: read-only, approved tables, personal columns hidden, results capped.</p>
+  <div class="num"><span><b class="tabular">24</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/api-ingest-duckdb.html" data-glyph="D">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
+  <h3>REST API to DuckDB Ingestion</h3>
+  <p>A config-driven loader that walks every page, retries on rate limits, upserts by key so reruns never duplicate rows, and remembers a watermark.</p>
+  <div class="num"><span><b class="tabular">12</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a></div>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 5 projects and what's planned next →</a></p>
 </section>
-
-<section id="stack" class="section">
-  <h2 class="reveal">Stack</h2>
-  <div class="stack">
-    <div class="group reveal"><h4>Languages</h4><p>Python · SQL · Bash</p></div>
-    <div class="group reveal"><h4>AI</h4><p>OpenAI API · embeddings · RAG · prompt design</p></div>
-    <div class="group reveal"><h4>Data</h4><p>pandas · PySpark · NumPy · Excel automation</p></div>
-    <div class="group reveal"><h4>Backend</h4><p>FastAPI · REST · pydantic · pytest</p></div>
-    <div class="group reveal"><h4>Ops</h4><p>Docker · GitHub Actions · Git</p></div>
-    <div class="group reveal"><h4>Cloud</h4><p>Microsoft Azure (AZ-900 certified)</p></div>
+</main>
+<div class="band-invert footer-band">
+<svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 80V44C240 8 480 0 720 22s480 46 720 6v52z"/><path class="glow" d="M0 44C240 8 480 0 720 22s480 46 720 6"/><path class="line" d="M0 44C240 8 480 0 720 22s480 46 720 6"/></svg>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="ticket" data-tilt="5">
+      <span class="label">Open channel</span>
+      <h2>Have a problem worth automating?</h2>
+      <p>Send the problem, a sample of the data and what done looks like. I reply with a scoped plan, usually within a day.</p>
+      <span class="clock">Gurugram · <span data-clock>--:--</span> IST</span>
+    </div>
+    <div>
+      <div class="keys">
+        <a class="key" https://www.upwork.com/freelancers/~011922dca737e5de58 target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Upwork<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" https://github.com/nikbhtt target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>GitHub<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Projects</a>
+      </div>
+    </div>
+    <p class="colophon">Hand-written HTML, CSS and JavaScript, generated from one data file by a small Node script. No frameworks, no trackers, no cookies. A script checks every text colour pair for WCAG AA contrast.</p>
   </div>
-</section>
-
-<section id="process" class="section process">
-  <h2 class="reveal">How we'd work together</h2>
-  <ol class="timeline">
-    <li class="reveal"><b>1. Scope</b><p>A short call or message thread to agree on the outcome, the inputs and what “done” means.</p></li>
-    <li class="reveal"><b>2. Build</b><p>Small milestones with working code you can see, pushed to your repo.</p></li>
-    <li class="reveal"><b>3. Test</b><p>Automated tests and CI, so changes stay safe after I hand over.</p></li>
-    <li class="reveal"><b>4. Hand over</b><p>A README, setup steps and a walkthrough. You own all the code.</p></li>
-  </ol>
-</section>
-
-<section id="contact" class="section contact">
-  <h2 class="reveal">Have a project in mind?</h2>
-  <p class="reveal">I take part-time freelance work, remote, with flexible hours that overlap with US, UK and EU time zones.</p>
-  <div class="cta reveal">
-    <a class="btn" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Message me on Upwork</a>
-    <a class="btn ghost" href="https://github.com/nikbhtt" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</section>
-
-<footer>© <span id="y"></span> Nikhil Bhatt</footer>
-<script src="script.js"></script>
+</footer>
+</div>
+<script>window.SITE_BASE="";window.SITE={"profile":{"name":"Nikhil Bhatt","short":"Nikhil","headline":"Python engineer for AI, data and security tooling","claim":"I build AI, data and security tools that actually ship.","proof":"Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.","location":"Gurugram, India","timezone":"Asia/Kolkata","tzLabel":"IST","upwork":"https://www.upwork.com/freelancers/~011922dca737e5de58","github":"https://github.com/nikbhtt","githubUser":"nikbhtt","site":"https://nikbhtt.vercel.app","availability":"Taking freelance work: remote, async-friendly, replies within 24 hours on Upwork."},"assistant":{"name":"VEGA","expansion":"Virtual Engineering Guide Assistant","honesty":"VEGA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page."},"projects":[{"slug":"secretscan","name":"secretscan","title":"Secret Leak Scanner","areas":["security"],"status":"shipped","date":"2026-12-13","tagline":"Stops API keys, tokens and private keys from being committed.","blurb":"A scanner that catches leaked credentials before they reach a remote. It runs as a pre-commit hook or a CI gate and never prints a secret in full.","repo":"https://github.com/nikbhtt/secretscan","stack":["Python","regex + entropy","SARIF 2.1.0","pre-commit","GitHub Actions"],"summary":["Keys committed by mistake are one of the most common ways cloud accounts get breached. Bots scan public repositories within minutes, and deleting the file later does not remove it from git history.","secretscan combines format rules for AWS, GitHub, Stripe, Slack, Google and OpenAI-style keys with an entropy check for hard-coded passwords. Filters skip placeholders, template variables and environment lookups, so it stays quiet on code that does the right thing."],"decisions":[{"what":"Reports show a redacted prefix and a fingerprint, never the secret.","why":"A scan report gets pasted into tickets and chat. If it contained the key, the report would become the leak."},{"what":"Baselines store hashes, not values.","why":"Teams can adopt the tool on an old repo by accepting existing findings, without writing those secrets into yet another file."},{"what":"Generic password rules need high entropy and a mix of letters and digits.","why":"The first version flagged its own pyproject.toml. Requiring randomness and digits removed that class of false positive."},{"what":"Test credentials are built at runtime by string concatenation.","why":"No file in the repo contains a real-looking token, so the repo itself passes the scanner and GitHub's push protection."}],"metrics":[{"label":"Automated tests","value":"27","source":"pytest, run by GitHub Actions on Python 3.10 and 3.12"},{"label":"Detection rules","value":"11","source":"secretscan/rules.py"},{"label":"Third-party dependencies","value":"0","source":"pyproject.toml"},{"label":"Findings on its own repo","value":"0","source":"CI step: python -m secretscan . --fail-on high"}],"next":[{"what":"Scan git history, not only the working tree.","why":"Most real leaks are in old commits that were 'fixed' by deleting the file."}],"aliases":["secretscan","secret scan","secret leak","leaked key"]},{"slug":"sqlguard","name":"sqlguard","title":"Safe Text-to-SQL Agent","areas":["ai","security"],"status":"shipped","date":"2026-12-13","tagline":"Lets people ask a database questions in plain English, without letting an LLM run whatever SQL it writes.","blurb":"An LLM writes the SQL, and every query is parsed and checked before it runs: read-only, approved tables, personal columns hidden, results capped.","repo":"https://github.com/nikbhtt/sqlguard","stack":["Python","sqlglot","DuckDB","FastAPI","OpenAI-compatible"],"summary":["Most 'chat with your data' demos pass the model's SQL straight to the database. One bad completion can drop a table, read files off the server or dump personal data.","sqlguard parses each query into an AST and enforces a policy: exactly one SELECT, allow-listed tables, no system catalogs, no file or environment functions, restricted columns, and an automatic row limit. When a query is rejected or fails, the reason goes back to the model for one corrected attempt."],"decisions":[{"what":"Validate the parsed AST, not the text.","why":"Regex checks are easy to get around with comments, casing or nesting. The AST sees every table reference, including those inside CTEs and subqueries."},{"what":"Defence in depth: a read-only connection with external access off, plus a timeout.","why":"If a check were ever bypassed, the database still cannot write or read files."},{"what":"COUNT(*) is allowed on tables with restricted columns, SELECT * is not.","why":"Counting does not expose personal data; star-select would."}],"metrics":[{"label":"Automated tests","value":"24","source":"pytest with a scripted LLM, run by GitHub Actions"},{"label":"Demo database rows","value":"560","source":"examples/make_shop_db.py (40 customers, 20 products, 500 orders)","synthetic":true}],"next":[{"what":"Postgres and Snowflake dialect test suites.","why":"The validator already takes a sqlglot dialect; it needs tests per dialect before I'd claim support."}],"aliases":["sqlguard","text-to-sql","text to sql","sql agent"]},{"slug":"api-ingest-duckdb","name":"api-ingest-duckdb","title":"REST API to DuckDB Ingestion","areas":["data"],"status":"shipped","date":"2026-12-13","tagline":"Pulls data from REST APIs on a schedule, safely and incrementally.","blurb":"A config-driven loader that walks every page, retries on rate limits, upserts by key so reruns never duplicate rows, and remembers a watermark.","repo":"https://github.com/nikbhtt/api-ingest-duckdb","stack":["Python","requests","DuckDB","Parquet"],"summary":["Each API is described in a JSON file. The tool handles page-number and cursor pagination, exponential backoff that honours Retry-After, and incremental loads by watermark.","New fields become new columns automatically and the original record is kept in a _raw JSON column. One broken source does not stop the others, and the CLI exits with code 1 so a scheduler notices."],"decisions":[{"what":"Upsert by primary key with the last record winning inside a batch.","why":"Reruns and overlapping windows are normal in scheduled jobs; they must never create duplicates."},{"what":"Keep the raw record next to the typed columns.","why":"When an API changes shape, nothing is lost and you can backfill new columns later."}],"metrics":[{"label":"Automated tests","value":"12","source":"pytest with mocked HTTP (responses), run by GitHub Actions"}],"next":[{"what":"Optional Postgres target.","why":"DuckDB suits analytics; many clients want the same loader feeding an existing Postgres."}],"aliases":["api-ingest","api ingest","rest api","duckdb ingestion"]},{"slug":"csv-recon-pipeline","name":"csv-recon-pipeline","title":"CSV Validation & Reconciliation","areas":["data"],"status":"shipped","date":"2026-12-12","tagline":"Splits incoming files into clean rows and rejected rows with every reason, then checks totals.","blurb":"Validates CSV and Excel files against a JSON schema and reconciles them with the sender's control totals, so a short delivery is caught before anyone reports on it.","repo":"https://github.com/nikbhtt/csv-recon-pipeline","stack":["Python","pandas","openpyxl"],"summary":["Checks required columns, types, allowed values, ranges and duplicate business keys. Rejected rows keep their original values, file name and the line number you would see in Excel.","Each group gets a status of OK, OK_WITH_REJECTS, MISMATCH, MISSING or UNEXPECTED, and the command fails when the data does not add up."],"decisions":[{"what":"Flag every copy of a duplicate key.","why":"Silently keeping one hides which delivery was wrong."}],"metrics":[{"label":"Automated tests","value":"9","source":"pytest, run by GitHub Actions"}],"next":[{"what":"HTML report for non-technical senders.","why":"The people who fix the file are rarely the people who read CSV output."}],"aliases":["csv recon","reconciliation","csv-recon"]},{"slug":"pdf-qa-rag","name":"pdf-qa-rag","title":"PDF Question-Answering API","areas":["ai"],"status":"shipped","date":"2026-12-11","tagline":"Ask questions about your PDFs and get answers with the page they came from.","blurb":"A small RAG service: upload PDFs, ask in plain English, get an answer with document and page citations, or an honest 'not in the documents'.","repo":"https://github.com/nikbhtt/pdf-qa-rag","stack":["Python","FastAPI","OpenAI embeddings","NumPy","Docker"],"summary":["Pages are cleaned and split into overlapping chunks that keep their page numbers. Retrieval uses cosine similarity with a minimum score, and the model is told to answer only from the passages and cite them.","Without an API key it runs offline with a local hashing embedder and an extractive answer, which is also what the tests use."],"decisions":[{"what":"Drop passages below a minimum similarity.","why":"Answering 'not found' is better than a confident answer stitched from irrelevant text."}],"metrics":[{"label":"Automated tests","value":"8","source":"pytest in offline mode, run by GitHub Actions"}],"next":[{"what":"Evaluation set with faithfulness scores.","why":"Without measured answer quality, any claim about accuracy would be a guess."}],"aliases":["pdf-qa","pdf q","pdf question","rag","citation","retrieval"]}],"planned":[{"slug":"log-anomaly-detector","title":"Auth log anomaly detector","areas":["security","data"],"why":"Brute-force bursts and impossible travel are the first things a small team without a SOC should catch."},{"slug":"invoice-extractor","title":"Invoice extractor","areas":["ai"],"why":"Turning PDFs into checked, structured data is the most common paid AI request I see on Upwork."},{"slug":"prompt-injection-guard","title":"Prompt-injection guard","areas":["ai","security"],"why":"Every LLM feature that reads documents or user input needs a screen in front of it."}],"skills":[{"group":"Languages and core","items":[{"name":"Python","level":"evidenced","projects":["secretscan","sqlguard","api-ingest-duckdb","csv-recon-pipeline","pdf-qa-rag"]},{"name":"SQL","level":"evidenced","projects":["sqlguard","api-ingest-duckdb"]},{"name":"pytest and test design","level":"evidenced","projects":["secretscan","sqlguard","api-ingest-duckdb","csv-recon-pipeline","pdf-qa-rag"]}]},{"group":"AI and LLMs","items":[{"name":"RAG with citations","level":"evidenced","projects":["pdf-qa-rag"]},{"name":"LLM guardrails and agent loops","level":"evidenced","projects":["sqlguard"]},{"name":"Embeddings and vector search","level":"evidenced","projects":["pdf-qa-rag"]},{"name":"LLM evaluation","level":"learning"}]},{"group":"Data engineering","items":[{"name":"pandas","level":"evidenced","projects":["csv-recon-pipeline"]},{"name":"DuckDB and Parquet","level":"evidenced","projects":["api-ingest-duckdb","sqlguard"]},{"name":"REST API ingestion","level":"evidenced","projects":["api-ingest-duckdb"]},{"name":"Data validation and reconciliation","level":"evidenced","projects":["csv-recon-pipeline"]},{"name":"PySpark","level":"professional"},{"name":"ETL pipelines","level":"professional"}]},{"group":"Security","items":[{"name":"Secret detection","level":"evidenced","projects":["secretscan"]},{"name":"Query and input validation","level":"evidenced","projects":["sqlguard"]},{"name":"SARIF and CI security gates","level":"evidenced","projects":["secretscan"]},{"name":"Log-based threat detection","level":"learning"}]},{"group":"Backend and delivery","items":[{"name":"FastAPI","level":"evidenced","projects":["sqlguard","pdf-qa-rag"]},{"name":"GitHub Actions CI","level":"evidenced","projects":["secretscan","sqlguard","api-ingest-duckdb","csv-recon-pipeline","pdf-qa-rag"]},{"name":"Docker","level":"evidenced","projects":["pdf-qa-rag"]},{"name":"Microsoft Azure (AZ-900)","level":"professional"}]}],"process":[{"step":"Scope","text":"A short call or message thread. I restate the problem, the inputs and what done looks like, in writing."},{"step":"Build","text":"Small, working pieces with tests from day one. You see progress in a repo, not a status update."},{"step":"Prove","text":"Tests, CI and a short demo on your data. Numbers name their source."},{"step":"Hand over","text":"README, run instructions and a walkthrough, so the code is yours to keep and change."}]}</script>
+<script src="assets/sky.js" defer></script>
+<script src="assets/hud.js" defer></script>
 </body>
 </html>

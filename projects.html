@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects · Nikhil Bhatt</title>
+<meta name="description" content="5 public AI, data and security projects with 80 automated tests.">
+<meta property="og:title" content="Projects · Nikhil Bhatt">
+<meta property="og:description" content="5 public AI, data and security projects with 80 automated tests.">
+<meta name="theme-color" content="#05080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-float">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="index.html"><i aria-hidden="true"><b></b><b></b></i>Nikhil Bhatt</a>
+    <div class="tabs"><span class="pill" aria-hidden="true"></span><ul><li><a href="index.html">Home</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="about.html">About</a></li></ul></div>
+    <div class="tools">
+      <a class="icon-btn gh-btn" https://github.com/nikbhtt target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+      <a class="hire" https://www.upwork.com/freelancers/~011922dca737e5de58 target="_blank" rel="noopener">Hire me <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<section class="section wrap">
+  <div class="section-head"><p class="label">Projects</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">Mission files</h1><p>5 shipped builds and 80 automated tests. Every number on a project page says where it came from.</p></div>
+  <h2 class="label" style="margin:2.5rem 0 1rem">Security · 2 builds</h2><p class="prose" style="margin-bottom:1.25rem">Defensive tooling: catch leaks, block unsafe queries, keep personal data out of places it shouldn't be.</p><div class="grid g3"><a class="card corner project-card rise" href="projects/secretscan.html" data-glyph="S">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
+  <h3>Secret Leak Scanner</h3>
+  <p>A scanner that catches leaked credentials before they reach a remote. It runs as a pre-commit hook or a CI gate and never prints a secret in full.</p>
+  <div class="num"><span><b class="tabular">27</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a></div><h2 class="label" style="margin:2.5rem 0 1rem">AI · 2 builds</h2><p class="prose" style="margin-bottom:1.25rem">LLM features with guardrails: retrieval that cites its sources, agents that can't run whatever they like.</p><div class="grid g3"><a class="card corner project-card rise" href="projects/sqlguard.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag security">Security</span></div>
+  <h3>Safe Text-to-SQL Agent</h3>
+  <p>An LLM writes the SQL, and every query is parsed and checked before it runs: read-only, approved tables, personal columns hidden, results capped.</p>
+  <div class="num"><span><b class="tabular">24</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/pdf-qa-rag.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span></div>
+  <h3>PDF Question-Answering API</h3>
+  <p>A small RAG service: upload PDFs, ask in plain English, get an answer with document and page citations, or an honest 'not in the documents'.</p>
+  <div class="num"><span><b class="tabular">8</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a></div><h2 class="label" style="margin:2.5rem 0 1rem">Data · 2 builds</h2><p class="prose" style="margin-bottom:1.25rem">Pipelines that are boring in the right way: validated, idempotent, and loud when something is wrong.</p><div class="grid g3"><a class="card corner project-card rise" href="projects/api-ingest-duckdb.html" data-glyph="D">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
+  <h3>REST API to DuckDB Ingestion</h3>
+  <p>A config-driven loader that walks every page, retries on rate limits, upserts by key so reruns never duplicate rows, and remembers a watermark.</p>
+  <div class="num"><span><b class="tabular">12</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/csv-recon-pipeline.html" data-glyph="D">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
+  <h3>CSV Validation &amp; Reconciliation</h3>
+  <p>Validates CSV and Excel files against a JSON schema and reconciles them with the sender's control totals, so a short delivery is caught before anyone reports on it.</p>
+  <div class="num"><span><b class="tabular">9</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a></div>
+  <h2 class="label" style="margin:3.5rem 0 1rem">Planned · not built yet</h2>
+  <p class="prose" style="margin-bottom:1.25rem">Planned work, with the reason it is next. None of this exists today.</p>
+  <div class="grid g3"><div class="card planned-card rise"><div class="tagrow"><span class="status planned">Planned</span><span class="tag security">Security</span><span class="tag data">Data</span></div><h3>Auth log anomaly detector</h3><p><b>Why next:</b> Brute-force bursts and impossible travel are the first things a small team without a SOC should catch.</p></div><div class="card planned-card rise"><div class="tagrow"><span class="status planned">Planned</span><span class="tag ai">AI</span></div><h3>Invoice extractor</h3><p><b>Why next:</b> Turning PDFs into checked, structured data is the most common paid AI request I see on Upwork.</p></div><div class="card planned-card rise"><div class="tagrow"><span class="status planned">Planned</span><span class="tag ai">AI</span><span class="tag security">Security</span></div><h3>Prompt-injection guard</h3><p><b>Why next:</b> Every LLM feature that reads documents or user input needs a screen in front of it.</p></div></div>
+</section>
+</main>
+<div class="band-invert footer-band">
+<svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 80V44C240 8 480 0 720 22s480 46 720 6v52z"/><path class="glow" d="M0 44C240 8 480 0 720 22s480 46 720 6"/><path class="line" d="M0 44C240 8 480 0 720 22s480 46 720 6"/></svg>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="ticket" data-tilt="5">
+      <span class="label">Open channel</span>
+      <h2>Have a problem worth automating?</h2>
+      <p>Send the problem, a sample of the data and what done looks like. I reply with a scoped plan, usually within a day.</p>
+      <span class="clock">Gurugram · <span data-clock>--:--</span> IST</span>
+    </div>
+    <div>
+      <div class="keys">
+        <a class="key" https://www.upwork.com/freelancers/~011922dca737e5de58 target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Upwork<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" https://github.com/nikbhtt target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>GitHub<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Projects</a>
+      </div>
+    </div>
+    <p class="colophon">Hand-written HTML, CSS and JavaScript, generated from one data file by a small Node script. No frameworks, no trackers, no cookies. A script checks every text colour pair for WCAG AA contrast.</p>
+  </div>
+</footer>
+</div>
+
+<script src="assets/sky.js" defer></script>
+<script src="assets/hud.js" defer></script>
+</body>
+</html>
