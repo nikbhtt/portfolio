@@ -321,3 +321,19 @@ function sirena(root, S, reduce) {
   new MutationObserver(colors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (ctx) { colors(); size(); tick(); } else cv.parentNode.hidden = true;
 })();
+
+/* About portrait rig: tilt + parallax following the pointer */
+(function () {
+  var rig = document.querySelector('[data-rig]');
+  if (!rig || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf = 0, tx = 0, ty = 0;
+  function apply() { raf = 0; rig.style.setProperty('--ry', (tx * 14).toFixed(2) + 'deg'); rig.style.setProperty('--rx', (-ty * 14).toFixed(2) + 'deg'); rig.style.setProperty('--px', (tx * 14).toFixed(1) + 'px'); rig.style.setProperty('--py', (ty * 14).toFixed(1) + 'px'); }
+  window.addEventListener('pointermove', function (e) {
+    var r = rig.getBoundingClientRect(); var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var near = Math.abs(e.clientX - cx) < r.width * 1.4 && Math.abs(e.clientY - cy) < r.height * 1.2;
+    if (near) { tx = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width / 1.4))); ty = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height / 1.4))); rig.classList.add('live'); }
+    else { tx = 0; ty = 0; rig.classList.remove('live'); }
+    if (!raf) raf = requestAnimationFrame(apply);
+  }, { passive: true });
+  rig.addEventListener('click', function () { rig.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.35)' }, { filter: 'brightness(1)' }], { duration: 500 }); });
+})();
