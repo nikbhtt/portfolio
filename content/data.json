@@ -15,9 +15,9 @@
     "availability": "Taking freelance work: remote, async-friendly, replies within 24 hours on Upwork."
   },
   "assistant": {
-    "name": "VEGA",
-    "expansion": "Virtual Engineering Guide Assistant",
-    "honesty": "VEGA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page."
+    "name": "SIRENA",
+    "honesty": "SIRENA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page.",
+    "role": "Portfolio assistant"
   },
   "areas": {
     "security": {
