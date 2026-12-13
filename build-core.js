@@ -21,7 +21,7 @@ const NAV = [
   { href: 'skills.html', label: 'Skills', key: 'skills' },
   { href: 'about.html', label: 'About', key: 'about' },
 ];
-const ext = (href) => `${href} target="_blank" rel="noopener"`;
+const ext = (href) => `href="${esc(href)}" target="_blank" rel="noopener"`;
 const newTab = '<span class="sr"> (opens in a new tab)</span>';
 
 const CHIPS = ['Show me the projects', 'Security work', 'AI work', 'Data pipelines', 'How do you work?', 'How do I hire you?'];
