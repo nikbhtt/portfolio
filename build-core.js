@@ -275,9 +275,10 @@ const about = layout({
   <h2 style="font-size:var(--s-2xl);margin:3.5rem 0 1.25rem">Three working rules</h2>
   <div class="grid g3">${S.principles.map((r, i) => `<div class="card corner principle rise" data-tilt="4"><span class="idx">0${i + 1}</span><div><h3 style="margin-top:0">${esc(r.title)}</h3><p>${esc(r.where)}</p></div></div>`).join('')}</div>
   <h2 style="font-size:var(--s-2xl);margin:3.5rem 0 1.25rem">How a project runs</h2>
-  <ol class="timeline">${S.process.map((s) => `<li><h3>${esc(s.step)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
-  <h2 style="font-size:var(--s-2xl);margin:3rem 0 1.25rem">Build log</h2>
-  <ol class="timeline">${[...P].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><h3>${esc(p.title)}</h3><p><span class="tabular">${esc(p.date)}</span> · ${p.areas.map((a) => esc(S.areas[a].label)).join(' + ')} · <a class="link" href="projects/${p.slug}.html">mission file</a></p></li>`).join('')}</ol>
+  <ol class="flow" data-flow>${S.process.map((s, i) => `<li class="rise"><span class="flow-n" aria-hidden="true">0${i + 1}</span><h3>${esc(s.step)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
+  <h2 style="font-size:var(--s-2xl);margin:3.5rem 0 .5rem">Build log</h2>
+  <p style="color:var(--soft);margin:0 0 1.25rem">Newest first. Every entry is a public repo with its own tests and CI.</p>
+  <div class="log-grid">${[...P].sort((a, b) => b.date.localeCompare(a.date)).map((p) => { const t = p.metrics.find((m) => m.label === 'Automated tests'); return `<a class="card log-card rise" href="projects/${p.slug}.html"><span class="log-date tabular">${esc(p.date)}</span><h3>${esc(p.title)}</h3><p>${esc(p.tagline)}</p><span class="log-foot"><span class="tagrow">${p.areas.map(tag).join('')}</span>${t ? `<span class="log-tests"><b>${esc(t.value)}</b> tests</span>` : ''}</span></a>`; }).join('')}</div>
 </section>`,
 });
 
