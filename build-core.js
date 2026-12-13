@@ -24,7 +24,22 @@ const NAV = [
 const ext = (href) => `${href} target="_blank" rel="noopener"`;
 const newTab = '<span class="sr"> (opens in a new tab)</span>';
 
-function layout({ title, desc, key, base = '', body, data = false }) {
+const CHIPS = ['Show me the projects', 'Security work', 'AI work', 'Data pipelines', 'How do you work?', 'How do I hire you?'];
+function dock() {
+  const A = S.assistant;
+  return `<div class="sirena-dock">
+  <section class="console sirena-panel" id="sirena" role="dialog" aria-modal="false" aria-labelledby="sirena-title" hidden>
+    <div class="console-head"><span class="orb" aria-hidden="true"></span><div><h2 id="sirena-title">${esc(A.name)}</h2><p>${esc(A.role)}</p></div><span class="status-dot">ONLINE</span><button class="sirena-x" type="button" aria-label="Close ${esc(A.name)}"><span aria-hidden="true">×</span></button></div>
+    <div class="log" role="log" aria-live="polite" aria-label="Conversation with ${esc(A.name)}"></div>
+    <div class="chips">${CHIPS.map((c) => `<button class="chip" type="button">${c}</button>`).join('')}</div>
+    <form class="ask"><label class="sr" for="sirena-q">Ask ${esc(A.name)}</label><input id="sirena-q" autocomplete="off" placeholder="Ask about projects, skills, hiring…"><button type="submit">Send</button></form>
+    <p class="console-note">${esc(A.honesty)}</p>
+  </section>
+  <button class="sirena-fab" type="button" aria-expanded="false" aria-controls="sirena"><span class="orb" aria-hidden="true"></span><span class="fab-txt">Ask ${esc(A.name)}</span></button>
+</div>`;
+}
+
+function layout({ title, desc, key, base = '', body }) {
   const tabs = NAV.map((n) => `<li><a href="${base}${n.href}"${n.key === key ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -37,7 +52,7 @@ function layout({ title, desc, key, base = '', body, data = false }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta name="theme-color" content="#05080d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="${base}assets/style.css">
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </head>
@@ -60,7 +75,9 @@ function layout({ title, desc, key, base = '', body, data = false }) {
 ${body}
 </main>
 ${footer(base)}
-${data ? `<script>window.SITE_BASE=${JSON.stringify(base)};window.SITE=${JSON.stringify({ profile: prof, assistant: S.assistant, projects: P, planned: S.planned, skills: S.skills, process: S.process })}</script>` : ''}
+${dock()}
+<script>window.SITE_BASE=${JSON.stringify(base)}</script>
+<script src="${base}assets/site-data.js" defer></script>
 <script src="${base}assets/sky.js" defer></script>
 <script src="${base}assets/hud.js" defer></script>
 </body>
@@ -130,7 +147,7 @@ const reactor = `<div class="reactor" data-tilt="10" aria-hidden="true">
 const home = layout({
   title: `${prof.name} · AI, data and security engineering`,
   desc: `${prof.claim} ${SHIPPED} public projects, ${TOTAL_TESTS} automated tests.`,
-  key: 'home', data: true,
+  key: 'home',
   body: `<section class="hero wrap">
   <div class="hero-grid">
     <div>
@@ -138,7 +155,7 @@ const home = layout({
       <p class="label">${esc(prof.headline)}</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">${esc(prof.proof)}</p>
-      <div class="cta-row"><a class="hire" ${ext(prof.upwork)}>Start a project <span aria-hidden="true">→</span>${newTab}</a><a class="btn" href="projects.html">See the builds</a><a class="btn" href="#vega">Ask ${esc(S.assistant.name)}</a></div>
+      <div class="cta-row"><a class="hire" ${ext(prof.upwork)}>Start a project <span aria-hidden="true">→</span>${newTab}</a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask ${esc(S.assistant.name)}</button></div>
       <div class="facts">
         <div><b class="tabular">${SHIPPED}</b><small>public builds, counted from the project list</small></div>
         <div><b class="tabular">${TOTAL_TESTS}</b><small>automated tests, summed from each repo</small></div>
@@ -146,17 +163,6 @@ const home = layout({
       </div>
     </div>
     ${reactor}
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="vega-h">
-  <div class="section-head"><p class="label">Assistant</p><h2 id="vega-h">Ask ${esc(S.assistant.name)} about the work</h2><p>${esc(S.assistant.expansion)}. Ask in your own words, or start with a topic.</p></div>
-  <div class="console rise" id="vega">
-    <div class="console-head"><span class="orb" aria-hidden="true"></span><div><h2>${esc(S.assistant.name)}</h2><p>${esc(S.assistant.expansion)}</p></div><span class="status-dot">ONLINE</span></div>
-    <div class="log" role="log" aria-live="polite" aria-label="Conversation with ${esc(S.assistant.name)}"><noscript><p class="msg bot">The assistant needs JavaScript. Everything it knows is also on the Projects, Skills and About pages.</p></noscript></div>
-    <div class="chips">${['Show me the projects', 'Security work', 'AI work', 'Data pipelines', 'How do you work?', 'How do I hire you?'].map((c) => `<button class="chip" type="button">${c}</button>`).join('')}</div>
-    <form class="ask"><label class="sr" for="q">Ask ${esc(S.assistant.name)}</label><input id="q" autocomplete="off" placeholder="e.g. Can you build a RAG system with citations?"><button type="submit">Send</button></form>
-    <p class="console-note">${esc(S.assistant.honesty)}</p>
   </div>
 </section>
 
@@ -172,30 +178,77 @@ const home = layout({
 </section>`,
 });
 
-// ---------- Projects
+// ---------- Projects: books on a shelf
+// A tiny seeded random generator, so each project always gets the same constellation.
+function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+function constellation(slug) {
+  const r = seeded(slug), pts = [];
+  for (let i = 0; i < 16; i++) pts.push([+(20 + r() * 360).toFixed(1), +(20 + r() * 260).toFixed(1), +(0.8 + r() * 2.2).toFixed(1)]);
+  const lines = [];
+  for (let i = 1; i < 9; i++) { const a = pts[i - 1], b = pts[i]; lines.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`); }
+  return `<svg class="stars" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="links">${lines.join('')}</g>${pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}"${i < 9 ? ' class="hub"' : ''}/>`).join('')}</svg>`;
+}
+const pad = (n) => String(n).padStart(2, '0');
+const book = (p, i) => `<article class="book${i === 0 ? ' open' : ''} area-${p.areas[0]}">
+  <button class="spine" type="button" aria-expanded="${i === 0}" aria-controls="cover-${p.slug}"><span class="n">${pad(i + 1)}</span><span class="spine-name">${esc(p.title)}</span><span class="dot" aria-hidden="true"></span></button>
+  <div class="cover" id="cover-${p.slug}">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>${constellation(p.slug)}<span class="count tabular">${pad(i + 1)} / ${pad(P.length)}</span>
+    <div class="cover-in">
+      <div class="tagrow">${status(p.status)}${p.areas.map(tag).join('')}</div>
+      <h2>${esc(p.title)}</h2>
+      <p class="tagline">${esc(p.tagline)}</p>
+      <p class="blurb">${esc(p.blurb)}</p>
+      <ul class="stack">${p.stack.slice(0, 5).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="actions"><a class="hire" href="projects/${p.slug}.html">Case study <span aria-hidden="true">→</span></a><a class="btn" ${ext(p.repo)}>GitHub${newTab}</a><span class="tests"><b class="tabular">${testsOf(p)}</b> tests · CI green</span></div>
+    </div>
+  </div>
+</article>`;
 const projects = layout({
   title: `Projects · ${prof.name}`,
   desc: `${SHIPPED} public AI, data and security projects with ${TOTAL_TESTS} automated tests.`,
   key: 'projects',
-  body: `<section class="section wrap">
-  <div class="section-head"><p class="label">Projects</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">Mission files</h1><p>${SHIPPED} shipped builds and ${TOTAL_TESTS} automated tests. Every number on a project page says where it came from.</p></div>
-  ${AREAS.map((a) => `<h2 class="label" style="margin:2.5rem 0 1rem">${esc(S.areas[a].label)} · ${byArea(a)} ${byArea(a) === 1 ? 'build' : 'builds'}</h2><p class="prose" style="margin-bottom:1.25rem">${esc(S.areas[a].blurb)}</p><div class="grid g3">${P.filter((p) => p.areas[0] === a).map((p) => projectCard(p, '')).join('') || '<p class="prose">Coming in the next runs.</p>'}</div>`).join('')}
-  <h2 class="label" style="margin:3.5rem 0 1rem">Planned · not built yet</h2>
-  <p class="prose" style="margin-bottom:1.25rem">Planned work, with the reason it is next. None of this exists today.</p>
-  <div class="grid g3">${S.planned.map(plannedCard).join('')}</div>
+  body: `<section class="section wrap wide">
+  <div class="shelf-layout">
+    <div>
+      <div class="section-head" style="margin-bottom:1.5rem"><p class="label">Projects · the shelf</p><h1 style="font-size:var(--s-3xl);margin:.4rem 0 .5rem">Mission files</h1><p>Every project is a book.<span class="desk-only"> Rest on a spine to open it.</span></p></div>
+      <div class="shelf" data-shelf>${P.map(book).join('')}</div>
+    </div>
+    <aside class="shelf-side">
+      <div class="card corner side-card">
+        <p class="label">What I have built</p>
+        <div class="pills"><span class="pillcount"><b class="tabular">${SHIPPED}</b> shipped</span><span class="pillcount"><b class="tabular">${TOTAL_TESTS}</b> tests</span><span class="pillcount"><b class="tabular">${S.planned.length}</b> planned</span></div>
+        <div class="area-bars">${AREAS.map((a) => `<div class="abar ${a}"><span>${esc(S.areas[a].label)}</span><i style="--w:${Math.round((byArea(a) / Math.max(...AREAS.map(byArea))) * 100)}%"></i><b class="tabular">${byArea(a)}</b></div>`).join('')}</div>
+        <p class="note">Counts are worked out from the project list. A project can sit in two areas.</p>
+      </div>
+      <div class="card side-card">
+        <p class="label">Planned · not built yet</p>
+        <ul class="planned-list">${S.planned.map((x) => `<li><div class="tagrow">${x.areas.map(tag).join('')}</div><b>${esc(x.title)}</b><span>${esc(x.why)}</span></li>`).join('')}</ul>
+      </div>
+    </aside>
+  </div>
 </section>`,
 });
 
-// ---------- Skills
+// ---------- Skills: a globe you can turn
 const lvlText = { evidenced: 'In a public repo', professional: 'Used professionally', learning: 'Learning now' };
 const skills = layout({
   title: `Skills · ${prof.name}`,
   desc: 'Skills linked to the public projects that prove them.',
   key: 'skills',
-  body: `<section class="section wrap">
-  <div class="section-head"><p class="label">Capability matrix</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">Skills, with receipts</h1><p>Each skill says how you can check it. "In a public repo" links to the project. "Used professionally" means client or employer code I can't publish. "Learning now" is exactly that.</p></div>
-  <div class="legend">${Object.entries(lvlText).map(([k, v]) => `<span><span class="lvl ${k}">●</span> ${v}</span>`).join('')}</div>
-  <div class="grid g3">${S.skills.map((g) => `<div class="card skill-group rise"><h3>${esc(g.group)}</h3>${g.items.map((i) => `<div class="skill"><div>${esc(i.name)}${i.projects ? `<small>${i.projects.map((s) => { const p = P.find((x) => x.slug === s); return `<a href="projects/${s}.html">${esc(p ? p.title : s)}</a>`; }).join(', ')}</small>` : ''}</div><span class="lvl ${i.level}">${lvlText[i.level]}</span></div>`).join('')}</div>`).join('')}</div>
+  body: `<section class="section wrap wide">
+  <div class="globe-layout">
+    <div class="globe-wrap">
+      <canvas id="globe" role="img" aria-label="A turning globe of skill names. The same skills are listed as text in the panel."></canvas>
+      <p class="globe-hint" aria-hidden="true">Drag to turn · click a skill</p>
+    </div>
+    <div>
+      <div class="section-head" style="margin-bottom:1.25rem"><p class="label">Capability matrix</p><h1 style="font-size:var(--s-3xl);margin:.4rem 0 .5rem">Skills, with receipts</h1><p>Skills used in a public repo sit on the globe. Things I am learning orbit outside it on the dashed ring.</p></div>
+      <div class="legend">${Object.entries(lvlText).map(([k, v]) => `<span><span class="lvl ${k}">●</span> ${v}</span>`).join('')}</div>
+      <div class="gbtns" role="group" aria-label="Skill groups">${S.skills.map((g, i) => `<button type="button" class="gbtn" data-g="${i}" aria-pressed="${i === 0}">${esc(g.group)}</button>`).join('')}</div>
+      ${S.skills.map((g, i) => `<div class="card corner gcard${i === 0 ? ' on' : ''}" data-g="${i}"><div class="gcard-head"><h2>${esc(g.group)}</h2><span class="tabular">${g.items.length} skills</span></div>${g.items.map((it) => `<div class="skill" data-skill="${esc(it.name)}"><div>${esc(it.name)}${it.projects ? `<small>${it.projects.map((sl) => { const q = P.find((x) => x.slug === sl); return `<a href="projects/${sl}.html">${esc(q ? q.title : sl)}</a>`; }).join(', ')}</small>` : ''}</div><span class="lvl ${it.level}">${lvlText[it.level]}</span></div>`).join('')}</div>`).join('')}
+      <p class="note" style="margin-top:1rem">"Used professionally" means employer code I can't publish, so there is no repo link.</p>
+    </div>
+  </div>
 </section>`,
 });
 
@@ -243,6 +296,7 @@ for (const p of P) {
 
 const notFound = layout({ title: `Lost signal · ${prof.name}`, desc: 'Page not found.', key: '', body: `<section class="section wrap"><p class="label">404</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 1rem">Lost signal.</h1><p class="prose">That page doesn't exist. <a class="link" href="/index.html">Back to base</a>.</p></section>` });
 
+out['assets/site-data.js'] = `// Generated from content/data.json by build.mjs. Read by the ${S.assistant.name} assistant.\nwindow.SITE=${JSON.stringify({ profile: prof, assistant: S.assistant, projects: P, planned: S.planned, skills: S.skills, process: S.process })};\n`;
 Object.assign(out, { 'index.html': home, 'projects.html': projects, 'skills.html': skills, 'about.html': about, '404.html': notFound });
 return out;
 }
