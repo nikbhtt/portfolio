@@ -152,11 +152,31 @@
       <a class="link" href="https://github.com/nikbhtt/sqlguard" target="_blank" rel="noopener">View on GitHub →</a>
     </div>
   </article>
+
+  <article class="project reveal">
+    <div class="project-visual scan" aria-hidden="true">
+      <div class="file">config/settings.py</div>
+      <div class="hit crit">L12 GitHub token <b>ghp_************</b> <em>critical</em></div>
+      <div class="hit high">L30 Password in URL <b>Syrn************</b> <em>high</em></div>
+      <div class="gate">✕ commit blocked · 2 findings · SARIF written</div>
+    </div>
+    <div class="project-body">
+      <span class="tag">Security · DevSecOps · Python</span>
+      <h3>Secret Leak Scanner</h3>
+      <p>Stops API keys, tokens and private keys from being committed. It combines format rules for AWS, GitHub, Stripe, Slack and others with an entropy check for generic passwords, never prints the secret in full, and supports baselines so teams can adopt it on old repos. Runs as a pre-commit hook or a CI gate.</p>
+      <ul class="facts">
+        <li>Pure Python · SARIF 2.1.0 for GitHub code scanning</li>
+        <li>Baselines store hashes, never the secrets</li>
+        <li>27 automated tests, and CI scans its own code</li>
+      </ul>
+      <a class="link" href="https://github.com/nikbhtt/secretscan" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </article>
 </section>
 
 <section class="section stats">
-  <div class="stat reveal"><b data-count="4">0</b><span>open-source demos</span></div>
-  <div class="stat reveal"><b data-count="53">0</b><span>automated tests</span></div>
+  <div class="stat reveal"><b data-count="5">0</b><span>open-source demos</span></div>
+  <div class="stat reveal"><b data-count="80">0</b><span>automated tests</span></div>
   <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>CI passing</span></div>
   <div class="stat reveal"><b data-count="24" data-suffix="h">0</b><span>reply time</span></div>
 </section>
