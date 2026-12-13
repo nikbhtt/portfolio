@@ -150,7 +150,38 @@ function sirena(root, S, reduce) {
     } });
   });
 
+  // Guard: abusive, hateful or sensitive input gets a fixed, polite redirect and is never echoed back.
+  // English + Hindi/Hinglish (Latin and Devanagari). Runs before any other matching, fully in the browser.
+  var LEET = { '0': 'o', '1': 'i', '!': 'i', '3': 'e', '4': 'a', '@': 'a', '5': 's', '$': 's', '7': 't', '8': 'b' };
+  function squash(q) {
+    var t = q.toLowerCase().replace(/[01!34@5$78]/g, function (c) { return LEET[c]; });
+    t = t.replace(/[*_.\-~^`'"]+/g, '');           // f*ck, s.h.i.t, b-i-t-c-h
+    return t.replace(/([a-z])\1{2,}/g, '$1$1');    // fuuuuck -> fuuck
+  }
+  var ABUSE = new RegExp('(' + [
+    'fu+c?k', 'motherfuc?k', 'shit', 'bitch', 'bastard', 'ass ?hole', 'dick ?head', 'cunt', 'slut', 'whore', 'wank', 'twat', 'prick', 'pussy', 'cock ?suck',
+    'retard', 'fag', 'nigg', 'chink', '\\bpaki', 'kys\\b', 'kill (yo)?ursel', 'go die', 'idiot', 'moron', 'stupid', '\\bdumb',
+    'madar ?cho', 'ma+ ?chod', 'bh?en ?cho', 'beh?en ?cho', 'b+h+o+s+a?d', '\\bchut(i|y)', '\\bchu?ti?y(a|e)', '\\bgaa?nd(u|\\b)', 'gandu', '\\brandi(\\b|y)', 'haraa?m(i|zad)', 'kaa?m(e|i)+na',
+    'la(v|u|w)da', '\\blund\\b', 'lodu', '\\bjhaa?t\\b', '\\bchakk(a|e)', 'hijr(a|e)', '\\bsaale\\b', 'kutt(a|e|i)\\b', 'tatti', '\\bchamaa?r', '\\bbhangi', '\\bkatu(a|e)',
+    '\u092e\u093e\u0926\u0930\u091a\u094b\u0926', '\u092d\u0947\u0928\u091a\u094b\u0926', '\u092c\u0939\u0928\u091a\u094b\u0926', '\u091a\u0942\u0924\u093f\u092f\u093e', '\u0917\u093e\u0902\u0921\u0942', '\u092d\u094b\u0938\u0921\u093c?\u0940', '\u0930\u0902\u0921\u0940', '\u0939\u0930\u093e\u092e\u0940', '\u0915\u092e\u0940\u0928\u093e'
+  ].join('|') + ')');
+  var HARM = /suicid|kill (my ?self|me)|end (my|it all)|self.?harm|want to die|mar(na)? jaa?(u|na)/;
+  var SENSITIVE = new RegExp('\\b(' + [
+    'religio\\w*', 'hindu\\w*', 'muslim\\w*', 'islam\\w*', 'christian\\w*', 'sikh\\w*', 'jain', 'jews?', 'jewish', 'buddhis\\w*', 'god', 'allah', 'bhagwan', 'temple', 'mosque', 'mandir', 'masjid', 'church', 'jihad\\w*',
+    'caste\\w*', 'dalit', 'brahmin\\w*', 'reservation',
+    'politic\\w*', 'election\\w*', 'vote', 'modi', 'bjp', 'congress', 'gandhi', 'kejriwal', 'trump', 'biden', 'hindutva', 'pakistan\\w*', 'khalistan\\w*', 'kashmir', 'israel', 'palestin\\w*', 'war',
+    'race(?! condition)', 'racis\\w*', 'gender', 'feminis\\w*', 'lgbt\\w*', 'gay', 'lesbian', 'trans(gender)?', 'abortion', 'sex\\w*', 'porn\\w*', 'nude\\w*', 'nsfw', 'drugs?', 'weed', 'terror\\w*', 'bomb\\w*', 'weapon\\w*', 'murder\\w*'
+  ].join('|') + ')\\b');
+  function guard(q) {
+    var t = squash(q).replace(/\b([a-z]) (?=[a-z]\b)/g, '$1');
+    if (HARM.test(t)) return { hide: true, a: 'I\'m only a portfolio guide, but if you are going through something hard, please talk to someone you trust. In India you can call Tele-MANAS on 14416, free and 24/7.' };
+    if (ABUSE.test(t)) return { hide: true, a: 'Let\'s keep this respectful. I\'m here to talk about Nikhil\'s work: his projects, skills, how he works, or hiring him.' };
+    if (SENSITIVE.test(t)) return { hide: false, a: 'I stay away from religion, caste, politics and other personal or sensitive topics, so everyone feels welcome here. I can tell you about Nikhil\'s AI, data and security projects instead.' };
+    return null;
+  }
+
   function answer(q) {
+    var g = guard(q); if (g) return g.a;
     var t = q.toLowerCase();
     for (var i = 0; i < intents.length; i++) if (intents[i].k.test(t)) return intents[i].a();
     return 'I only know what is on this site, and I could not match that. Try projects, AI, data, security, skills, how he works, or hiring.';
@@ -176,7 +207,7 @@ function sirena(root, S, reduce) {
     } else { m.innerHTML = html; }
     log.scrollTop = log.scrollHeight;
   }
-  function ask(q) { if (!q.trim()) return; add(esc(q), 'you'); setTimeout(function () { add(answer(q), 'bot'); }, reduce ? 0 : 260); }
+  function ask(q) { if (!q.trim()) return; var g = guard(q); add(g && g.hide ? '<i>Message hidden</i>' : esc(q), 'you'); setTimeout(function () { add(answer(q), 'bot'); }, reduce ? 0 : 260); }
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); input.value = ''; });
   root.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function () { ask(c.textContent); }); });
   var dockEl = root.parentNode, fab = dockEl.querySelector('.sirena-fab'), closeBtn = root.querySelector('.sirena-x');
