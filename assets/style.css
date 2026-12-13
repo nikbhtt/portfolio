@@ -29,7 +29,7 @@ body>.site-float{position:sticky}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 a{color:inherit}
 img,svg{display:block;max-width:100%}
-.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--accent);color:var(--accent-ink);padding:.6rem 1rem;border-radius:10px;font-weight:600;text-decoration:none}
+.skip{position:absolute;left:1rem;top:-4rem;width:max-content;max-width:calc(100% - 2rem);z-index:100;background:var(--accent);color:var(--accent-ink);padding:.6rem 1rem;border-radius:10px;font-weight:600;text-decoration:none}
 .skip:focus{top:1rem}
 .wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}
 .label{font:600 var(--s-2xs)/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -299,7 +299,7 @@ button.btn{font-family:inherit;cursor:pointer}
 .planned-list li:first-child{border-top:0;padding-top:0}
 .planned-list span{color:var(--muted);font-size:var(--s-xs)}
 @media (max-width:1023px){.shelf-layout{grid-template-columns:1fr}}
-@media (max-width:767px){
+@media (max-width:1023px){
   .shelf{display:grid;height:auto;gap:1rem}
   .book{min-height:30rem}
   .spine{display:none}
@@ -332,7 +332,9 @@ button.btn{font-family:inherit;cursor:pointer}
 .cover{min-width:28rem}
 .cover .stack li::before{content:none}
 .cover .actions .btn{padding:.55rem 1rem}
-@media (max-width:767px){.cover{min-width:0}.desk-only{display:none}}
+@media (max-width:1023px){.cover{min-width:0}}
+@media (max-width:767px){.desk-only{display:none}}
+@media (min-width:640px) and (max-width:1023px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.book{min-height:26rem}}
 .globe-hint{white-space:nowrap}
 
 /* About: portrait */
@@ -386,3 +388,21 @@ button.btn{font-family:inherit;cursor:pointer}
 .log-tests{font-size:var(--s-xs,.8rem);color:var(--muted)}.log-tests b{color:var(--accent);font-family:var(--mono)}
 @media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}.flow::before{display:none}.log-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.flow,.log-grid{grid-template-columns:1fr}}
+/* Touch screens: comfortable tap targets (about 40px) */
+@media (pointer:coarse){
+  .tabs a{padding:.8rem .7rem}
+  .mark{padding:.55rem .2rem}
+  .back,.link{padding-block:.55rem}
+  .skill small{line-height:2.1}
+  .skill small a{padding-block:.45rem}
+  .chip{padding:.6rem .8rem}
+}
+@media (pointer:coarse) and (max-width:420px){.tabs a{padding:.8rem .5rem}}
+@media (max-width:480px){.rig{width:min(300px,80vw)}.t1{left:0}.t2{right:0}.t3{right:0}.about-hero{overflow-x:clip}}
+@media (max-width:1023px){
+  .shelf{height:auto!important}
+  .book{min-height:0}
+  .cover{position:relative;inset:auto}
+  .cover-in{position:relative;inset:auto;padding-top:3rem}
+}
+@media (max-width:560px){.skill{flex-direction:column-reverse;gap:.3rem}.skill>:not(div){align-self:flex-start}}
