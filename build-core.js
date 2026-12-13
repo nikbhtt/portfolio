@@ -258,8 +258,20 @@ const about = layout({
   desc: `${prof.name}: ${prof.headline}, ${prof.location}.`,
   key: 'about',
   body: `<section class="section wrap">
-  <div class="section-head about-head"><img class="portrait" src="https://avatars.githubusercontent.com/${esc(prof.githubUser)}?s=320" width="160" height="160" alt="Portrait of ${esc(prof.name)}" decoding="async"><div><p class="label">About</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">${esc(prof.name)}</h1><p>${esc(prof.headline)}, based in ${esc(prof.location)}.</p></div></div>
-  <div class="prose rise"><p>I write Python for problems that sit between data, AI and security: getting data in cleanly, putting an LLM in front of it safely, and making sure nothing sensitive leaks on the way. I like tools that are small, tested and boring to operate.</p><p>Everything on this site is open source and built from scratch on public or synthetic data. Freelance work is remote and async-friendly; I keep scope, progress and hand-over in writing.</p></div>
+  <div class="about-hero">
+  <div class="about-copy"><p class="label">About</p><h1 style="font-size:var(--s-4xl);margin:.5rem 0 .75rem">${esc(prof.name)}</h1><p class="about-lede">${esc(prof.headline)}, based in ${esc(prof.location)}.</p>
+  <div class="prose rise"><p>I write Python for problems that sit between data, AI and security: getting data in cleanly, putting an LLM in front of it safely, and making sure nothing sensitive leaks on the way. I like tools that are small, tested and boring to operate.</p><p>Everything on this site is open source and built from scratch on public or synthetic data. Freelance work is remote and async-friendly; I keep scope, progress and hand-over in writing.</p></div></div>
+  <figure class="rig" data-rig aria-label="Portrait of ${esc(prof.name)}">
+    <div class="rig-stage">
+      <svg class="rig-svg l3" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" class="r-ticks"/></svg>
+      <svg class="rig-svg l2 spin-rev" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="178" class="r-dash"/><path d="M200 22a178 178 0 0 1 154 89" class="r-arc"/><path d="M46 289a178 178 0 0 1-24-89" class="r-arc"/></svg>
+      <svg class="rig-svg l1 spin" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="160" class="r-thin"/><path d="M360 200a160 160 0 0 1-110 152" class="r-arc b"/><circle cx="360" cy="200" r="4" class="r-dot"/></svg>
+      <div class="orbit o1" aria-hidden="true"><i></i></div><div class="orbit o2" aria-hidden="true"><i></i></div><div class="orbit o3" aria-hidden="true"><i></i></div>
+      <div class="rig-photo"><img src="https://avatars.githubusercontent.com/${esc(prof.githubUser)}?s=460" width="300" height="300" alt="Portrait of ${esc(prof.name)}" decoding="async"><span class="scan" aria-hidden="true"></span></div>
+      <span class="rig-tag t1" aria-hidden="true">ID // NB-01</span><span class="rig-tag t2" aria-hidden="true">PY · DATA · AI · SEC</span><span class="rig-tag t3" aria-hidden="true">STATUS: AVAILABLE</span>
+    </div>
+  </figure>
+  </div>
   <h2 style="font-size:var(--s-2xl);margin:3.5rem 0 1.25rem">Three working rules</h2>
   <div class="grid g3">${S.principles.map((r, i) => `<div class="card corner principle rise" data-tilt="4"><span class="idx">0${i + 1}</span><div><h3 style="margin-top:0">${esc(r.title)}</h3><p>${esc(r.where)}</p></div></div>`).join('')}</div>
   <h2 style="font-size:var(--s-2xl);margin:3.5rem 0 1.25rem">How a project runs</h2>
