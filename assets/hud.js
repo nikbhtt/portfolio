@@ -1,4 +1,4 @@
-/* Site behaviour: theme, nav pill, entrances, tilt, clock, timeline and the VEGA assistant.
+/* Site behaviour: theme, nav pill, entrances, tilt, clock, timeline and the SIRENA assistant.
    Everything here is progressive: the pages read fine with JavaScript off. */
 (function () {
   var doc = document.documentElement;
@@ -109,17 +109,20 @@
     el.addEventListener('focusin', on); el.addEventListener('focusout', off);
   });
 
-  // VEGA: a scripted assistant that answers from this site's data
-  var con = document.getElementById('vega');
-  if (con && window.SITE) vega(con, window.SITE, reduce);
+  // SIRENA: a scripted assistant that answers from this site's data
+  var con = document.getElementById('sirena');
+  if (con && window.SITE) sirena(con, window.SITE, reduce);
+  else if (con) document.querySelector('.sirena-dock').hidden = true;
 })();
 
-function vega(root, S, reduce) {
+function sirena(root, S, reduce) {
   var log = root.querySelector('.log'), form = root.querySelector('form'), input = root.querySelector('input');
   var P = S.projects, prof = S.profile;
   var tests = P.reduce(function (n, p) { var m = p.metrics.filter(function (x) { return x.label === 'Automated tests'; })[0]; return n + (m ? +m.value : 0); }, 0);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var base = window.SITE_BASE || '';
+  // Links are stored with a placeholder base so saved answers still work from project pages.
+  var base = '{B}', realBase = window.SITE_BASE || '';
+  function fix(html) { return html.split('{B}').join(realBase); }
   function plink(p) { return '<a href="' + base + 'projects/' + p.slug + '.html">' + esc(p.title) + '</a>'; }
   function byArea(a) { return P.filter(function (p) { return p.areas.indexOf(a) >= 0; }); }
   function list(ps) { return '<ul>' + ps.map(function (p) { return '<li>' + plink(p) + ': ' + esc(p.tagline) + '</li>'; }).join('') + '</ul>'; }
@@ -127,7 +130,7 @@ function vega(root, S, reduce) {
   var planned = function (area) { return S.planned.filter(function (x) { return x.areas.indexOf(area) >= 0; }).map(function (x) { return esc(x.title); }).join(', '); };
   var intents = [
     { k: /\b(hi|hello|hey|namaste|yo)\b/, a: function () { return 'Hello. I can walk you through Nikhil\'s projects, skills, how he works and how to hire him. Pick a topic below or ask in your own words.'; } },
-    { k: /vega|are you (a |an )?(real|bot|human|ai)|real ai|chatbot|assistant/, a: function () { return esc(S.assistant.honesty); } },
+    { k: /sirena|are you (a |an )?(real|bot|human|ai)|real ai|chatbot|assistant/, a: function () { return esc(S.assistant.honesty); } },
     { k: /how (do|does|will) (you|he) work|process|approach|method|deliver|steps/, a: function () { return S.process.map(function (s, i) { return (i + 1) + '. <b>' + esc(s.step) + '</b>: ' + esc(s.text); }).join('<br>'); } },
     { k: /hire|cost|rate|price|budget|available|availability|freelanc|contract|upwork|quote|start a project/, a: function () { return esc(prof.availability) + ' The quickest route is <a href="' + prof.upwork + '" target="_blank" rel="noopener">his Upwork profile</a>. Send the problem, a data sample and what done looks like; he replies with a scoped plan.'; } },
     { k: /contact|email|reach|message|talk|call|meet|time ?zone/, a: function () { return 'Message him on <a href="' + prof.upwork + '" target="_blank" rel="noopener">Upwork</a> or see the code on <a href="' + prof.github + '" target="_blank" rel="noopener">GitHub</a>. He is in ' + esc(prof.location) + ' (' + esc(prof.tzLabel) + ') and works async with any time zone.'; } },
@@ -152,11 +155,17 @@ function vega(root, S, reduce) {
     for (var i = 0; i < intents.length; i++) if (intents[i].k.test(t)) return intents[i].a();
     return 'I only know what is on this site, and I could not match that. Try projects, AI, data, security, skills, how he works, or hiring.';
   }
-  function add(html, who) {
+  // Conversation and open state survive page changes within this tab (sessionStorage only).
+  var KEY = 'sirena:log', OPEN = 'sirena:open', hist = [];
+  function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function add(html, who, quiet) {
+    if (!quiet) { hist.push([who, html]); if (hist.length > 40) hist.shift(); store(KEY, JSON.stringify(hist)); }
+    html = fix(html);
     var m = document.createElement('div');
     m.className = 'msg ' + who;
     log.appendChild(m);
-    if (who === 'bot' && !reduce) {
+    if (who === 'bot' && !reduce && !quiet) {
       // Type the plain text in, then swap in the formatted answer.
       var tmp = document.createElement('div'); tmp.innerHTML = html;
       var text = tmp.textContent, i = 0;
@@ -170,5 +179,134 @@ function vega(root, S, reduce) {
   function ask(q) { if (!q.trim()) return; add(esc(q), 'you'); setTimeout(function () { add(answer(q), 'bot'); }, reduce ? 0 : 260); }
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); input.value = ''; });
   root.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function () { ask(c.textContent); }); });
-  add('Systems online. I\'m ' + esc(S.assistant.name) + ', the guide to ' + esc(prof.short) + '\'s work. Ask about his AI, data or security projects, or how to hire him.', 'bot');
+  var dockEl = root.parentNode, fab = dockEl.querySelector('.sirena-fab'), closeBtn = root.querySelector('.sirena-x');
+  function setOpen(on, focus) {
+    root.hidden = !on; fab.setAttribute('aria-expanded', on ? 'true' : 'false');
+    dockEl.classList.toggle('open', on); store(OPEN, on ? '1' : '0');
+    if (on) { log.scrollTop = log.scrollHeight; if (focus) input.focus(); }
+    else if (focus) fab.focus();
+  }
+  fab.addEventListener('click', function () { setOpen(root.hidden, true); });
+  closeBtn.addEventListener('click', function () { setOpen(false, true); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false, true); });
+  document.querySelectorAll('[data-open-sirena]').forEach(function (b) { b.addEventListener('click', function () { setOpen(true, true); }); });
+
+  try { hist = JSON.parse(load(KEY) || '[]'); } catch (e) { hist = []; }
+  if (hist.length) hist.forEach(function (h) { add(h[1], h[0], true); });
+  else add('Systems online. I\'m ' + esc(S.assistant.name) + ', the guide to ' + esc(prof.short) + '\'s work. Ask about his AI, data or security projects, or how to hire him.', 'bot');
+  if (load(OPEN) === '1') setOpen(true, false);
 }
+
+// Projects shelf: rest on a spine for 120ms (or click / Enter) to open that book.
+(function () {
+  var shelf = document.querySelector('[data-shelf]');
+  if (!shelf) return;
+  var books = [].slice.call(shelf.querySelectorAll('.book'));
+  var wide = window.matchMedia('(min-width:768px)');
+  function sync() {
+    books.forEach(function (b) {
+      var on = b.classList.contains('open'), cover = b.querySelector('.cover');
+      b.querySelector('.spine').setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (wide.matches && !on) cover.setAttribute('inert', ''); else cover.removeAttribute('inert');
+    });
+  }
+  function open(b, focus) {
+    if (b.classList.contains('open')) return;
+    books.forEach(function (x) { x.classList.toggle('open', x === b); });
+    sync();
+    if (focus) { var a = b.querySelector('.cover a'); if (a) setTimeout(function () { a.focus({ preventScroll: true }); }, 60); }
+  }
+  books.forEach(function (b) {
+    var sp = b.querySelector('.spine'), t;
+    sp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; t = setTimeout(function () { open(b, false); }, 120); });
+    sp.addEventListener('pointerleave', function () { clearTimeout(t); });
+    sp.addEventListener('click', function (e) { clearTimeout(t); open(b, e.detail === 0); });
+  });
+  (wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync));
+  sync();
+})();
+
+// Skills globe: plain Canvas 2D. Perspective, depth order and parallax dust make it read as a ball.
+(function () {
+  var cv = document.getElementById('globe');
+  if (!cv || !window.SITE) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = null; try { ctx = cv.getContext('2d'); } catch (e) {}
+  var S = window.SITE, groups = S.skills;
+  var btns = [].slice.call(document.querySelectorAll('.gbtn')), cards = [].slice.call(document.querySelectorAll('.gcard'));
+  var active = 0, picked = null;
+  function fib(n, i) { var y = 1 - (i + 0.5) * 2 / n, r = Math.sqrt(1 - y * y), t = i * Math.PI * (3 - Math.sqrt(5)); return [Math.cos(t) * r, y, Math.sin(t) * r]; }
+  var labels = [], onSphere = [], orbit = [];
+  groups.forEach(function (g, gi) { g.items.forEach(function (it) { (it.level === 'learning' ? orbit : onSphere).push({ name: it.name, level: it.level, g: gi }); }); });
+  onSphere.forEach(function (l, i) { var p = fib(onSphere.length, i); l.p = p; l.r = 1; labels.push(l); });
+  orbit.forEach(function (l, i) { var a = i / Math.max(orbit.length, 1) * Math.PI * 2 + 0.4; l.p = [Math.cos(a), 0.18 * Math.sin(a * 2), Math.sin(a)]; l.r = 1.3; labels.push(l); });
+  var dots = []; for (var i = 0; i < 520; i++) dots.push(fib(520, i));
+  var dust = []; for (i = 0; i < 70; i++) dust.push([Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()]);
+  var rotY = 0.6, rotX = -0.25, vy = reduce ? 0 : 0.0025, vx = 0, W = 0, H = 0, R = 0, dpr = 1, col = {};
+  function colors() { var cs = getComputedStyle(document.documentElement); ['accent', 'bright', 'ink', 'muted', 'raised', 'rule-strong', 'pass', 'warm'].forEach(function (k) { col[k] = cs.getPropertyValue('--' + k).trim(); }); }
+  function size() { var b = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; R = Math.min(W, H) * (W < 500 ? 0.3 : 0.34); }
+  function proj(p, r) {
+    var x = p[0] * r, y = p[1] * r, z = p[2] * r;
+    var cy = Math.cos(rotY), sy = Math.sin(rotY), x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    var cx = Math.cos(rotX), sx = Math.sin(rotX), y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+    var cam = 3.4, s = cam / (cam - z2);
+    return { x: W / 2 + x1 * R * s, y: H / 2 + y2 * R * s, z: z2, s: s };
+  }
+  function cage(front) {
+    ctx.lineWidth = 1; ctx.strokeStyle = col.accent; ctx.globalAlpha = front ? 0.38 : 0.1;
+    for (var lat = -75; lat <= 75; lat += 15) { ctx.beginPath(); var first = true; for (var lo = 0; lo <= 360; lo += 6) { var a = lat * Math.PI / 180, b = lo * Math.PI / 180, q = proj([Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b)], 1); if ((q.z >= 0) !== front) { first = true; continue; } if (first) { ctx.moveTo(q.x, q.y); first = false; } else ctx.lineTo(q.x, q.y); } ctx.stroke(); }
+    for (lo = 0; lo < 360; lo += 15) { ctx.beginPath(); first = true; for (lat = -90; lat <= 90; lat += 6) { a = lat * Math.PI / 180; b = lo * Math.PI / 180; q = proj([Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b)], 1); if ((q.z >= 0) !== front) { first = true; continue; } if (first) { ctx.moveTo(q.x, q.y); first = false; } else ctx.lineTo(q.x, q.y); } ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  var hit = [];
+  function pill(l, q) {
+    if (q.z < -0.25) { ctx.globalAlpha = l.g === active ? 0.45 : 0.18; ctx.fillStyle = col.accent; ctx.beginPath(); ctx.arc(q.x, q.y, 2.5 * q.s, 0, 7); ctx.fill(); ctx.globalAlpha = 1; return; }
+    var on = l.g === active, fs = Math.max(8, (q.z < 0 ? 9.5 : 11.5) * q.s * Math.min(1, Math.max(0.6, W / 520)));
+    ctx.font = '600 ' + fs + 'px ui-monospace,Menlo,Consolas,monospace';
+    var w = ctx.measureText(l.name).width + fs * 1.6, h = fs * 2.1, x = q.x - w / 2, y = q.y - h / 2;
+    var depth = Math.max(0, Math.min(1, (q.z + 1) / 2)), alpha = (on ? 1 : 0.4) * (q.z < 0 ? 0.12 + 0.3 * depth : 0.55 + 0.45 * depth);
+    ctx.globalAlpha = alpha; ctx.fillStyle = col.raised; ctx.strokeStyle = l.level === 'evidenced' ? col.pass : l.level === 'professional' ? col.accent : col.muted;
+    ctx.lineWidth = picked === l.name ? 2 : 1; ctx.setLineDash(l.level === 'learning' ? [3, 3] : []);
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, h / 2); else ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = col.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(l.name, q.x, q.y + 0.5);
+    ctx.globalAlpha = 1; hit.push({ l: l, x: x, y: y, w: w, h: h, z: q.z });
+  }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = col.muted; dust.forEach(function (d) { var px = ((d[0] * W * 0.6 - rotY * 40 * d[2]) % (W * 0.6) + W * 0.6) % (W * 0.6) - W * 0.3; ctx.globalAlpha = 0.25 + d[2] * 0.3; ctx.fillRect(W / 2 + px * 1.6, H / 2 + d[1] * H * 0.48, 1.4, 1.4); });
+    ctx.globalAlpha = 1;
+    var g = ctx.createRadialGradient(W / 2, H / 2, R * 0.2, W / 2, H / 2, R * 1.15); g.addColorStop(0, 'transparent'); g.addColorStop(1, col.accent); ctx.globalAlpha = 0.08; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, R * 1.15, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    cage(false);
+    dots.forEach(function (d) { var q = proj(d, 1); ctx.globalAlpha = q.z < 0 ? 0.12 : 0.45; ctx.fillStyle = col.bright; ctx.fillRect(q.x - 0.8, q.y - 0.8, 1.6, 1.6); });
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = col['rule-strong']; ctx.setLineDash([4, 6]); ctx.beginPath();
+    for (var a = 0; a <= 64; a++) { var t = a / 64 * Math.PI * 2, q = proj([Math.cos(t), 0, Math.sin(t)], 1.3); a ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); } ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    hit = [];
+    labels.map(function (l) { return { l: l, q: proj(l.p, l.r) }; }).sort(function (a, b) { return a.q.z - b.q.z; }).forEach(function (o) { if (o.q.z < 0) pill(o.l, o.q); });
+    cage(true);
+    labels.map(function (l) { return { l: l, q: proj(l.p, l.r) }; }).sort(function (a, b) { return a.q.z - b.q.z; }).forEach(function (o) { if (o.q.z >= 0) pill(o.l, o.q); });
+  }
+  var visible = true, dragging = false, last = null, moved = 0, frame = 0;
+  function tick() {
+    if (visible) {
+      if (!dragging) { rotY += vy; rotX += vx; vx *= 0.95; if (!reduce) vy = vy * 0.95 + 0.0025 * 0.05; else vy *= 0.95; rotX = Math.max(-1.1, Math.min(1.1, rotX)); }
+      if (++frame % 60 === 0) colors();
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  function setGroup(i) { active = i; btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); cards.forEach(function (c, j) { c.classList.toggle('on', j === i); }); }
+  btns.forEach(function (b, i) { b.addEventListener('click', function () { picked = null; setGroup(i); }); });
+  cv.addEventListener('pointerdown', function (e) { dragging = true; moved = 0; last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - last[0], dy = e.clientY - last[1]; moved += Math.abs(dx) + Math.abs(dy); vy = dx * 0.006; vx = dy * 0.006; rotY += vy; rotX = Math.max(-1.1, Math.min(1.1, rotX + vx)); last = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', function (e) {
+    dragging = false; if (moved > 6) return;
+    var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = null;
+    hit.forEach(function (h) { if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h && (!best || h.z > best.z)) best = h; });
+    if (best) { picked = best.l.name; setGroup(best.l.g); var row = document.querySelector('.gcard.on [data-skill="' + picked.replace(/"/g, '') + '"]'); document.querySelectorAll('.skill.hot').forEach(function (r) { r.classList.remove('hot'); }); if (row) row.classList.add('hot'); }
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv);
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
+  window.addEventListener('resize', size);
+  new MutationObserver(colors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (ctx) { colors(); size(); tick(); } else cv.parentNode.hidden = true;
+})();
