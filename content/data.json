@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "auditchain",
+      "name": "auditchain",
+      "title": "Tamper-Evident Audit Log",
+      "areas": [
+        "data",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-14",
+      "tagline": "Loads app audit logs into DuckDB as a hash chain, so any edit or deletion shows up.",
+      "blurb": "Ingests JSONL audit events into DuckDB, links every row to the one before it with SHA-256 or HMAC, and reports exactly where the history was changed. Retention rules can redact old payloads and delete old rows without breaking verification, and a legal hold protects rows under investigation.",
+      "repo": "https://github.com/nikbhtt/auditchain",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "SHA-256 and HMAC hash chaining",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Audit logs answer who did what and when during an incident, a dispute or a compliance review, but they usually sit in a normal table that any admin can edit. Retention makes it worse: privacy rules say personal data shouldn't be kept forever, and deleting rows leaves holes that look exactly like tampering.",
+        "auditchain validates and de-duplicates each event, then stores it with the previous row's hash and its own. The verify command walks the chain and names the first broken row and the kind of change. Retention redacts payloads but keeps their hash, so verification still passes, and deletes only the oldest rows, leaving an anchor row behind. A published head hash catches rows cut off the end."
+      ],
+      "decisions": [
+        {
+          "what": "The chain covers the payload's hash, not the payload itself.",
+          "why": "Personal data can be redacted on schedule while the chain still proves nothing else was touched."
+        },
+        {
+          "what": "Rows can only be deleted oldest-first, and an anchor row records where the chain restarts.",
+          "why": "Deleting from the middle would look the same as an attack, so missing rows stay a reliable alarm."
+        },
+        {
+          "what": "The head command prints the latest hash to store somewhere else.",
+          "why": "A chain can't detect rows cut off the end on its own. Comparing against a head stored where the database admin can't write catches that."
+        },
+        {
+          "what": "Optional HMAC key.",
+          "why": "Someone with database access but without the key can't rebuild a valid chain after editing it."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Tampering types detected",
+          "value": "6",
+          "source": "Issue kinds in auditchain/verify.py"
+        },
+        {
+          "label": "Sample events verified",
+          "value": "60",
+          "source": "examples/app_audit.jsonl, replayed in CI with a deliberate edit that must fail"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "1",
+          "source": "duckdb, pyproject.toml"
+        }
+      ],
+      "next": [
+        {
+          "what": "Signed daily head published to object storage.",
+          "why": "Automates the witness step so truncation checks don't depend on someone saving the hash."
+        },
+        {
+          "what": "Parquet export of verified ranges.",
+          "why": "Lets the audit trail move into a data lake with its proof attached."
+        }
+      ],
+      "aliases": [
+        "auditchain",
+        "audit log",
+        "tamper",
+        "tamper-evident",
+        "hash chain",
+        "duckdb",
+        "retention",
+        "legal hold",
+        "compliance",
+        "immutable log"
+      ]
+    },
+    {
       "slug": "promptguard",
       "name": "promptguard",
       "title": "Prompt-Injection Guard",
@@ -605,6 +691,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "auditchain",
             "promptguard",
             "piiredact",
             "log-anomaly-detector",
@@ -627,6 +714,8 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "auditchain",
+            "promptguard",
             "piiredact",
             "log-anomaly-detector",
             "secretscan",
@@ -690,6 +779,7 @@
           "name": "DuckDB and Parquet",
           "level": "evidenced",
           "projects": [
+            "auditchain",
             "api-ingest-duckdb",
             "sqlguard"
           ]
@@ -756,6 +846,13 @@
           "projects": [
             "piiredact"
           ]
+        },
+        {
+          "name": "Tamper-evident logging",
+          "level": "evidenced",
+          "projects": [
+            "auditchain"
+          ]
         }
       ]
     },
@@ -774,6 +871,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "auditchain",
             "promptguard",
             "piiredact",
             "log-anomaly-detector",
