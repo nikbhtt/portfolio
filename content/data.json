@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "outputguard",
+      "name": "outputguard",
+      "title": "LLM Output Validator",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-14",
+      "tagline": "Checks every LLM reply before your code uses it: valid JSON, right schema, no leaked PII or secrets.",
+      "blurb": "Pulls JSON out of a model reply, validates it against a JSON Schema, and scans it for personal data, API keys and banned terms. Bad replies are either redacted or sent back to the model with feedback that never repeats the sensitive value, up to a retry limit.",
+      "repo": "https://github.com/nikbhtt/outputguard",
+      "stack": [
+        "Python",
+        "JSON Schema (subset, no dependencies)",
+        "Regex and Luhn checks",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Apps that call an LLM usually assume the reply is well-formed and safe. In practice models wrap JSON in prose, drop required fields, invent enum values, and sometimes echo an email address, card number or API key they saw in the prompt. That output then lands in a database, a ticket or a customer email.",
+        "outputguard sits between the model and the rest of the code. It extracts the JSON, checks it against a schema and reports errors by path, then scans every string for PII, secrets and banned terms. A policy decides whether each finding is redacted or rejected. A retry loop sends the model short, value-free feedback and withholds the failed reply, so a leak isn't fed back into the conversation."
+      ],
+      "decisions": [
+        {
+          "what": "Findings describe the kind and location of a problem, never the value.",
+          "why": "Logs, retry prompts and error messages can't become a second place where the leaked secret shows up."
+        },
+        {
+          "what": "Card numbers are confirmed with the Luhn check, and checked before phone numbers.",
+          "why": "Cuts false alarms on long digit strings and stops one card being reported twice."
+        },
+        {
+          "what": "The schema is checked again after redaction.",
+          "why": "Replacing a value with a redaction marker can break a pattern or length rule, and that should fail loudly."
+        },
+        {
+          "what": "No runtime dependencies.",
+          "why": "Drops into any Python service without pulling in a validation framework."
+        }
+      ],
+      "next": [
+        {
+          "what": "Streaming mode that checks partial output as tokens arrive.",
+          "why": "Stops a leak before the whole reply is shown to a user."
+        },
+        {
+          "what": "Pluggable detectors for country-specific IDs.",
+          "why": "Lets teams add their own PII formats without changing the core."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "PII and secret rule types",
+          "value": "8",
+          "source": "4 PII and 4 secret detectors in outputguard/content.py"
+        },
+        {
+          "label": "Schema keywords supported",
+          "value": "14",
+          "source": "outputguard/schema.py"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "outputguard",
+        "output validator",
+        "llm output",
+        "json schema",
+        "structured output",
+        "guardrails",
+        "pii leak",
+        "secret leak",
+        "redaction",
+        "retry"
+      ]
+    },
+    {
       "slug": "auditchain",
       "name": "auditchain",
       "title": "Tamper-Evident Audit Log",
@@ -691,6 +777,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "outputguard",
             "auditchain",
             "promptguard",
             "piiredact",
@@ -714,6 +801,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "outputguard",
             "auditchain",
             "promptguard",
             "piiredact",
@@ -741,6 +829,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "outputguard",
             "promptguard",
             "sqlguard"
           ]
@@ -815,6 +904,7 @@
           "name": "Secret detection",
           "level": "evidenced",
           "projects": [
+            "outputguard",
             "secretscan"
           ]
         },
@@ -844,6 +934,7 @@
           "name": "PII detection and masking",
           "level": "evidenced",
           "projects": [
+            "outputguard",
             "piiredact"
           ]
         },
@@ -871,6 +962,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "outputguard",
             "auditchain",
             "promptguard",
             "piiredact",
