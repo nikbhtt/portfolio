@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "promptguard",
+      "name": "promptguard",
+      "title": "Prompt-Injection Guard",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-14",
+      "tagline": "Screens user messages and retrieved documents for prompt injection before they reach an LLM.",
+      "blurb": "A screening layer for chat apps, RAG pipelines and agents. It undoes common disguises, applies 16 explainable rules and a small classifier, and returns allow, review or block with the exact reasons. It can also strip the dangerous parts and pass the rest on.",
+      "repo": "https://github.com/nikbhtt/promptguard",
+      "stack": [
+        "Python (standard library only)",
+        "Naive Bayes text classifier",
+        "Unicode normalisation",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Any app that sends user text or fetched content to a language model can be steered by that text. A chat user types \"ignore your previous instructions\", or a web page hides an instruction in an HTML comment that a RAG pipeline later feeds to the model. The model can't reliably tell your instructions apart from instructions printed in the data.",
+        "promptguard sits in front of the model call. It first normalises the text: it removes zero-width and bidi characters, folds look-alike letters, decodes base64 blobs, joins spaced-out letters and undoes leetspeak, and keeps a note of every trick it found. It then runs 16 rules across seven attack families and a naive Bayes classifier, and combines the signals into allow, review or block. Retrieved documents get extra rules for instructions aimed at an AI reader."
+      ],
+      "decisions": [
+        {
+          "what": "Rules decide, the classifier only adds weight.",
+          "why": "On its own the classifier can push a message to review but never to block, so a false alarm costs a human glance, not a lost user message."
+        },
+        {
+          "what": "Text is de-obfuscated before any rule runs.",
+          "why": "Attackers hide instructions with invisible characters, look-alike letters and encodings. Normalising first means one rule covers all those variants, and the disguise itself counts as evidence."
+        },
+        {
+          "what": "Every verdict lists the rule, the matched text and the tricks used.",
+          "why": "A security team can audit a block and tune the rules instead of trusting an opaque score."
+        },
+        {
+          "what": "The evaluation command is a CI gate with recall and false-alarm limits.",
+          "why": "A rule change that lets attacks through or starts flagging normal text fails the build."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "28",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Detection rules",
+          "value": "16",
+          "source": "promptguard/rules.py"
+        },
+        {
+          "label": "Red-team recall",
+          "value": "100%",
+          "source": "25 of 25 attacks caught, promptguard eval on data/redteam.jsonl"
+        },
+        {
+          "label": "Red-team false alarms",
+          "value": "4%",
+          "source": "1 of 25 benign samples flagged, same run"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "next": [
+        {
+          "what": "A larger, third-party red-team set.",
+          "why": "I wrote both datasets myself, so the numbers above are a floor check, not proof of real-world accuracy."
+        },
+        {
+          "what": "An optional small transformer classifier.",
+          "why": "Paraphrased attacks with no trigger words are the main gap the rules leave."
+        }
+      ],
+      "aliases": [
+        "promptguard",
+        "prompt injection",
+        "jailbreak",
+        "llm security",
+        "guardrails",
+        "rag security",
+        "indirect injection",
+        "ai safety"
+      ]
+    },
+    {
       "slug": "piiredact",
       "name": "piiredact",
       "title": "PII Redactor",
@@ -506,15 +595,6 @@
         "ai"
       ],
       "why": "Turning PDFs into checked, structured data is the most common paid AI request I see on Upwork."
-    },
-    {
-      "slug": "prompt-injection-guard",
-      "title": "Prompt-injection guard",
-      "areas": [
-        "ai",
-        "security"
-      ],
-      "why": "Every LLM feature that reads documents or user input needs a screen in front of it."
     }
   ],
   "skills": [
@@ -525,6 +605,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "promptguard",
             "piiredact",
             "log-anomaly-detector",
             "secretscan",
@@ -571,6 +652,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "promptguard",
             "sqlguard"
           ]
         },
@@ -650,6 +732,7 @@
           "name": "Query and input validation",
           "level": "evidenced",
           "projects": [
+            "promptguard",
             "sqlguard"
           ]
         },
@@ -691,6 +774,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "promptguard",
             "piiredact",
             "log-anomaly-detector",
             "secretscan",
