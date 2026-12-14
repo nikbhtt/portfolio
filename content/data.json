@@ -38,6 +38,93 @@
   },
   "projects": [
     {
+      "slug": "piiredact",
+      "name": "piiredact",
+      "title": "PII Redactor",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-14",
+      "tagline": "Finds and masks emails, phones, PAN, Aadhaar, cards and IPs in text and CSV.",
+      "blurb": "Scans text and CSV exports for personal data and masks it before the file is shared, logged or loaded somewhere new. Every change goes into an audit log that records what was found and where, but never the original value.",
+      "repo": "https://github.com/nikbhtt/piiredact",
+      "stack": [
+        "Python (standard library only)",
+        "Verhoeff and Luhn checksums",
+        "HMAC-SHA256",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Customer exports, support logs and test data often carry emails, phone numbers, PAN, Aadhaar and card numbers. Before that data goes to a vendor, a test environment or a shared drive, someone has to remove it, and has to be able to show what was removed.",
+        "piiredact detects six kinds of personal data with regular expressions plus real validation: Aadhaar numbers must pass the Verhoeff checksum, card numbers the Luhn check, and PAN must have a valid holder-type letter. It redacts in three modes (label, partial mask or keyed hash), streams large CSVs row by row, and writes a JSONL audit log. A scan command with --fail-on-find turns it into a CI gate."
+      ],
+      "decisions": [
+        {
+          "what": "Every candidate is validated, not just pattern-matched.",
+          "why": "A 12-digit order ID looks like an Aadhaar number. The Verhoeff check rejects almost all of these false hits, so people keep trusting the output."
+        },
+        {
+          "what": "The keyed hash mode uses HMAC-SHA256 with a key from PIIREDACT_KEY.",
+          "why": "The same customer gets the same pseudonym across files, so joins still work, but without the key nobody can rebuild the original value by hashing guesses."
+        },
+        {
+          "what": "The audit log stores a fingerprint, the row, the column and the kind, never the raw value.",
+          "why": "An audit trail that contains the personal data would need protecting just as much as the original file."
+        },
+        {
+          "what": "No third-party dependencies.",
+          "why": "Security teams can review the whole tool in one sitting, and it installs on locked-down machines."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "24",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "PII types detected",
+          "value": "6",
+          "source": "DETECTORS registry in piiredact/detectors.py"
+        },
+        {
+          "label": "Redaction modes",
+          "value": "3",
+          "source": "label, mask and hash in piiredact/redact.py"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "next": [
+        {
+          "what": "Names and postal addresses through an optional NER model.",
+          "why": "They are the most common PII the rules can't catch today."
+        },
+        {
+          "what": "Parquet and JSON Lines input.",
+          "why": "Most data lakes store exports in those formats, not CSV."
+        }
+      ],
+      "aliases": [
+        "piiredact",
+        "pii",
+        "redact",
+        "redaction",
+        "masking",
+        "aadhaar",
+        "pan",
+        "personal data",
+        "anonymise",
+        "gdpr",
+        "dpdp"
+      ]
+    },
+    {
       "slug": "log-anomaly-detector",
       "name": "loganomaly",
       "title": "Log Anomaly Detector",
@@ -428,15 +515,6 @@
         "security"
       ],
       "why": "Every LLM feature that reads documents or user input needs a screen in front of it."
-    },
-    {
-      "slug": "pii-redactor",
-      "title": "PII redactor",
-      "areas": [
-        "security",
-        "data"
-      ],
-      "why": "Emails, phone numbers and ID numbers leak into logs and CSV exports; masking them with an audit trail is a common compliance ask."
     }
   ],
   "skills": [
@@ -447,6 +525,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "piiredact",
             "log-anomaly-detector",
             "secretscan",
             "sqlguard",
@@ -467,6 +546,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "piiredact",
             "log-anomaly-detector",
             "secretscan",
             "sqlguard",
@@ -586,6 +666,13 @@
           "projects": [
             "log-anomaly-detector"
           ]
+        },
+        {
+          "name": "PII detection and masking",
+          "level": "evidenced",
+          "projects": [
+            "piiredact"
+          ]
         }
       ]
     },
@@ -604,6 +691,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "piiredact",
             "log-anomaly-detector",
             "secretscan",
             "sqlguard",
