@@ -38,6 +38,94 @@
   },
   "projects": [
     {
+      "slug": "headercheck",
+      "name": "headercheck",
+      "title": "Security Headers Checker",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Grade a website's security headers, cookie flags and TLS setup in seconds, with the exact fix for every gap, and stop a deploy that makes them worse.",
+      "blurb": "A Python CLI that audits a site you own for the configuration gaps pen testers and security questionnaires always find: missing or weak Content-Security-Policy, short HSTS, no clickjacking protection, session cookies without Secure, HttpOnly or SameSite, open CORS with credentials, version banners, old TLS and certificates about to expire. Every finding has a severity, a plain-English reason and the one-line fix, and a 0-100 score with an A-F grade can fail a CI build.",
+      "repo": "https://github.com/nikbhtt/headercheck",
+      "stack": [
+        "Python",
+        "http.client and ssl (standard library)",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most web apps ship with a handful of missing headers nobody notices until a pen test or a customer's security questionnaire: no Content-Security-Policy, a session cookie readable by scripts, HSTS set to one hour, or a certificate that expires next week. Each fix is one line of server config, but you only fix what you can see, and the next deploy can quietly undo it.",
+        "headercheck makes a few ordinary requests to one URL, saves what it saw as a JSON snapshot, and checks it against 11 rule families. The deliberately weak sample site scores 7/100 (grade F) with all 13 planted problems reported worst first; the hardened sample scores 100/100. With --min-grade, the same check becomes a CI gate that fails the build when a release weakens the configuration."
+      ],
+      "decisions": [
+        {
+          "what": "Snapshots separate fetching from judging.",
+          "why": "Rules only read a saved JSON snapshot, so every rule is tested offline, the evidence can be attached to a ticket, and CI can re-check a site without network access."
+        },
+        {
+          "what": "CSP is parsed, not searched for keywords.",
+          "why": "'unsafe-inline' next to a nonce, or https: behind 'strict-dynamic', is safe in modern browsers; a keyword search would raise false alarms on well-built policies."
+        },
+        {
+          "what": "Every Set-Cookie line is kept and judged.",
+          "why": "Sites often send several cookies in one response; storing headers in a dictionary would silently drop all but one."
+        },
+        {
+          "what": "Passive checks only.",
+          "why": "No crawling, fuzzing or attack payloads: a handful of normal requests that are safe to run against your own production site."
+        }
+      ],
+      "next": [
+        {
+          "what": "Scan a list of URLs.",
+          "why": "Agencies and teams with many small sites want one combined report and a trend over time."
+        },
+        {
+          "what": "SARIF output.",
+          "why": "Findings would then appear in GitHub code scanning next to other security alerts."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "19",
+          "source": "pytest (25 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Planted problems found in the weak sample",
+          "value": "13 of 13",
+          "source": "tests/test_rules.py and examples/report_legacy.md"
+        },
+        {
+          "label": "Rule families",
+          "value": "11",
+          "source": "headercheck/rules.py (transport, HSTS, CSP, framing, nosniff, referrer, permissions, disclosure, CORS, cookies, TLS)"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml (standard library only)"
+        }
+      ],
+      "aliases": [
+        "headercheck",
+        "security headers",
+        "http headers",
+        "csp",
+        "content security policy",
+        "hsts",
+        "clickjacking",
+        "cookie flags",
+        "tls check",
+        "ssl certificate expiry",
+        "cors",
+        "security scan",
+        "web hardening"
+      ]
+    },
+    {
       "slug": "contractcheck",
       "name": "contractcheck",
       "title": "Data Contract Checker",
@@ -1556,12 +1644,29 @@
   ],
   "planned": [
     {
-      "slug": "security-headers-checker",
-      "title": "Security headers checker",
+      "slug": "iac-misconfig-linter",
+      "title": "Infrastructure-as-code misconfiguration linter",
       "areas": [
         "security"
       ],
-      "why": "Many small sites ship without CSP, HSTS or safe cookie flags; a scored report with fixes lets owners close those gaps in an afternoon."
+      "why": "Public storage buckets, 0.0.0.0/0 ingress and privileged containers are usually written into Terraform or Kubernetes YAML long before they reach production; catching them at review time is far cheaper."
+    },
+    {
+      "slug": "phishing-url-classifier",
+      "title": "Explainable phishing URL classifier",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "why": "Help desks and mail filters need a fast first opinion on suspicious links, with the reasons shown so a person can trust or overrule it."
+    },
+    {
+      "slug": "gst-invoice-validator",
+      "title": "GST invoice validator",
+      "areas": [
+        "data"
+      ],
+      "why": "Wrong GSTINs, HSN codes or tax maths on Indian invoices cause rejected input-tax credit; checking a batch before filing avoids it."
     }
   ],
   "skills": [
@@ -1572,6 +1677,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "headercheck",
             "contractcheck",
             "jdmatch",
             "webhook-relay",
@@ -1606,6 +1712,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "headercheck",
             "contractcheck",
             "jdmatch",
             "webhook-relay",
@@ -1821,6 +1928,13 @@
           "projects": [
             "depaudit"
           ]
+        },
+        {
+          "name": "Web security headers and TLS hardening",
+          "level": "evidenced",
+          "projects": [
+            "headercheck"
+          ]
         }
       ]
     },
@@ -1843,6 +1957,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "headercheck",
             "contractcheck",
             "jdmatch",
             "webhook-relay",
