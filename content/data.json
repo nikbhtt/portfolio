@@ -38,6 +38,97 @@
   },
   "projects": [
     {
+      "slug": "jdmatch",
+      "name": "jdmatch",
+      "title": "Resume-to-Job Matcher",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Rank resumes against a job description and show why: must-have skills with quoted evidence, years of experience and text similarity.",
+      "blurb": "A Python tool and small API that reads a job description, separates must-have from nice-to-have skills, and scores each resume on those skills, years of relevant experience and TF-IDF similarity. Every matched skill comes with the line of the resume that proves it, missing must-haves are listed by name, and names, contact details, dates of birth and demographic words are removed before any scoring.",
+      "repo": "https://github.com/nikbhtt/jdmatch",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "TF-IDF",
+        "FastAPI",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small teams and recruiters screen dozens of resumes per role by eye, or use keyword filters that reject good people for writing \"pipelines\" instead of \"ETL\" and give no reason for a score. Neither is easy to explain to a hiring manager or a candidate.",
+        "jdmatch reads the job description, works out which skills are required and which are a plus, and ranks resumes with a score that breaks into four visible parts. In the example, 8 resumes are ranked for a data engineer role: the 4 that cover all 7 must-haves come first, each match is backed by a quote, and two copies of the same resume, one with a demographics line added, get exactly the same score."
+      ],
+      "decisions": [
+        {
+          "what": "Must-haves dominate the score.",
+          "why": "A resume missing a required skill is labelled as such, however similar its wording is to the job description."
+        },
+        {
+          "what": "Evidence for every skill.",
+          "why": "Each match carries a short quote from the resume, so a reviewer can check the claim in seconds."
+        },
+        {
+          "what": "Redact before scoring.",
+          "why": "Names, contact details, dates of birth and demographic words are blanked first, so they cannot move a score; CI checks this on every push."
+        },
+        {
+          "what": "A skill list with aliases instead of a language model.",
+          "why": "About 70 skills with common spellings (\"pipelines\" counts as ETL, \"Spark SQL\" is not PySpark) make results repeatable, fast and free to run."
+        }
+      ],
+      "next": [
+        {
+          "what": "PDF and DOCX input.",
+          "why": "Most resumes arrive as files; text extraction would remove a manual step."
+        },
+        {
+          "what": "Custom skill lists per company.",
+          "why": "Lets a team add its own tools and spellings without changing code."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Example resumes ranked as expected",
+          "value": "8 of 8",
+          "source": "examples/shortlist.md; top 2 and bottom 2 asserted in CI"
+        },
+        {
+          "label": "Score change from demographic details",
+          "value": "0 points",
+          "source": "same resume with and without a demographics line; asserted in CI"
+        },
+        {
+          "label": "Skills recognised, with aliases",
+          "value": "70",
+          "source": "jdmatch/skills.py"
+        }
+      ],
+      "aliases": [
+        "jdmatch",
+        "resume matcher",
+        "resume screening",
+        "cv screening",
+        "job description matching",
+        "candidate ranking",
+        "shortlist",
+        "ats",
+        "applicant tracking",
+        "recruiting",
+        "hr tech",
+        "tf-idf",
+        "skill extraction",
+        "bias"
+      ]
+    },
+    {
       "slug": "webhook-relay",
       "name": "webhook-relay",
       "title": "Webhook Relay",
@@ -1392,6 +1483,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "jdmatch",
             "webhook-relay",
             "sparkdq",
             "rageval",
@@ -1424,6 +1516,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "jdmatch",
             "webhook-relay",
             "sparkdq",
             "rageval",
@@ -1499,6 +1592,13 @@
           "level": "evidenced",
           "projects": [
             "invoice-extractor"
+          ]
+        },
+        {
+          "name": "Resume and job matching (skill extraction, TF-IDF)",
+          "level": "evidenced",
+          "projects": [
+            "jdmatch"
           ]
         }
       ]
@@ -1631,6 +1731,7 @@
           "name": "FastAPI",
           "level": "evidenced",
           "projects": [
+            "jdmatch",
             "webhook-relay",
             "invoice-extractor",
             "mailtriage",
@@ -1642,6 +1743,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "jdmatch",
             "webhook-relay",
             "sparkdq",
             "rageval",
