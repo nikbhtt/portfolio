@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 16 public projects, 304 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 17 public projects, 326 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 16 public projects, 304 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 17 public projects, 326 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 16 builds, 304 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 17 builds, 326 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">16</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">304</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">17</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">326</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -57,9 +57,9 @@
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
 <div class="readout ro1">AI<b>8 builds</b></div>
-<div class="readout ro2">Data<b>10 builds</b></div>
-<div class="readout ro3">Security<b>9 builds</b></div>
-<div class="readout ro4">CI<b>16/16 green</b></div>
+<div class="readout ro2">Data<b>11 builds</b></div>
+<div class="readout ro3">Security<b>10 builds</b></div>
+<div class="readout ro4">CI<b>17/17 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/sparkdq.html" data-glyph="D">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/webhook-relay.html" data-glyph="S">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span><span class="tag data">Data</span></div>
+  <h3>Webhook Relay</h3>
+  <p>A FastAPI service between webhook providers and internal systems. It verifies HMAC-SHA256 signatures in constant time with support for key rotation, rejects stale or replayed requests, writes every event to a SQLite outbox before replying so nothing is lost, and stores re-sent events once. A worker forwards events with idempotency keys, retries temporary failures with capped, jittered backoff and Retry-After, and moves permanent failures to a dead-letter list that an admin can inspect and replay.</p>
+  <div class="num"><span><b class="tabular">22</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/sparkdq.html" data-glyph="D">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
   <h3>Spark Data-Quality Checks</h3>
   <p>Declarative checks for Spark DataFrames: not-null, unique and composite keys, allowed values, ranges, regex, SQL expressions, foreign keys into another dataset, row counts and freshness. All row-level checks run in a single aggregation, failing rows go to a quarantine table labelled with the checks they broke, and the CLI writes JSON, Markdown or HTML reports with CI-friendly exit codes.</p>
@@ -81,13 +86,8 @@
   <h3>RAG Evaluation Harness</h3>
   <p>Scores every answer of a RAG system for faithfulness to the retrieved text, context recall and precision, number grounding, citation validity and correct refusals. Compares a new version against the last good one with a paired bootstrap, so CI fails on real drops and not on one noisy question.</p>
   <div class="num"><span><b class="tabular">18</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/depaudit.html" data-glyph="S">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span><span class="tag data">Data</span></div>
-  <h3>Dependency Vulnerability Auditor</h3>
-  <p>Reads requirements files, poetry.lock, uv.lock, Pipfile.lock and package-lock.json, queries OSV.dev in batches, scores each advisory with a CVSS 3.x calculator, and gives the smallest upgrade that fixes it. Risk can be accepted only with a reason and an expiry date, and results go to Markdown, JSON or SARIF.</p>
-  <div class="num"><span><b class="tabular">17</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 16 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 17 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
