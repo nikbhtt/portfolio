@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "webhook-relay",
+      "name": "webhook-relay",
+      "title": "Webhook Relay",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Receive webhooks safely: signature checks, replay protection, each event stored once, retries with backoff and a dead-letter queue.",
+      "blurb": "A FastAPI service between webhook providers and internal systems. It verifies HMAC-SHA256 signatures in constant time with support for key rotation, rejects stale or replayed requests, writes every event to a SQLite outbox before replying so nothing is lost, and stores re-sent events once. A worker forwards events with idempotency keys, retries temporary failures with capped, jittered backoff and Retry-After, and moves permanent failures to a dead-letter list that an admin can inspect and replay.",
+      "repo": "https://github.com/nikbhtt/webhook-relay",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "HMAC-SHA256",
+        "httpx",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Webhook endpoints are often written in an afternoon and fail in the same few ways: no real signature check, so anyone with the URL can post a fake payment event; old requests that can be replayed; providers re-sending the same event so an order ships twice; and the handler calling an internal service inline, so a short outage loses events for good.",
+        "webhook-relay fixes these in one small service. In the demo a payment provider sends 20 events and re-sends 4, two forged requests and one hour-old replay are mixed in, and the internal orders service is down for its first 10 minutes. All 3 bad requests are rejected, the 4 re-sends are stored once, 19 events are delivered after the outage with no duplicates, and the one malformed event lands in the dead-letter list."
+      ],
+      "decisions": [
+        {
+          "what": "Store first, deliver later.",
+          "why": "The receiver only writes to the outbox and returns 202, so a slow internal service never makes the provider time out and re-send."
+        },
+        {
+          "what": "One generic 401 for every signature failure.",
+          "why": "An attacker learns nothing about what was wrong; the real reason is still counted in the admin stats."
+        },
+        {
+          "what": "Permanent and temporary errors are treated differently.",
+          "why": "Retrying a 400 or 422 cannot help, so those go straight to the dead-letter list; 5xx, 429 and timeouts are retried with jittered backoff."
+        },
+        {
+          "what": "Several secrets per source.",
+          "why": "Keys can be rotated without downtime by accepting the old and new secret for a while."
+        }
+      ],
+      "next": [
+        {
+          "what": "Postgres store with SKIP LOCKED.",
+          "why": "Lets several workers share the queue safely for higher volume."
+        },
+        {
+          "what": "Adapters for other signature schemes.",
+          "why": "Some providers sign differently; a small adapter per scheme keeps the core unchanged."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest (33 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Bad requests rejected in the demo",
+          "value": "3 of 3",
+          "source": "examples/demo-report.json: 2 forged signatures, 1 stale replay; asserted in CI"
+        },
+        {
+          "label": "Duplicate deliveries in the demo",
+          "value": "0",
+          "source": "examples/demo-report.json: 4 provider re-sends stored once; asserted in CI"
+        },
+        {
+          "label": "Events delivered after a 10-minute outage",
+          "value": "19 of 20",
+          "source": "examples/demo-report.json: the 20th was a malformed event, dead-lettered with HTTP 422"
+        }
+      ],
+      "aliases": [
+        "webhook-relay",
+        "webhook relay",
+        "webhooks",
+        "webhook security",
+        "hmac",
+        "signature verification",
+        "replay protection",
+        "idempotency",
+        "dead letter queue",
+        "retry queue",
+        "outbox pattern",
+        "stripe webhooks"
+      ]
+    },
+    {
       "slug": "sparkdq",
       "name": "sparkdq",
       "title": "Spark Data-Quality Checks",
@@ -1302,6 +1392,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "webhook-relay",
             "sparkdq",
             "rageval",
             "depaudit",
@@ -1324,6 +1415,7 @@
           "name": "SQL",
           "level": "evidenced",
           "projects": [
+            "webhook-relay",
             "sqlguard",
             "api-ingest-duckdb"
           ]
@@ -1332,6 +1424,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "webhook-relay",
             "sparkdq",
             "rageval",
             "depaudit",
@@ -1509,6 +1602,13 @@
           ]
         },
         {
+          "level": "evidenced",
+          "name": "Webhook security and reliable delivery",
+          "projects": [
+            "webhook-relay"
+          ]
+        },
+        {
           "name": "Alert correlation and triage",
           "level": "evidenced",
           "projects": [
@@ -1531,6 +1631,7 @@
           "name": "FastAPI",
           "level": "evidenced",
           "projects": [
+            "webhook-relay",
             "invoice-extractor",
             "mailtriage",
             "sqlguard",
@@ -1541,6 +1642,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "webhook-relay",
             "sparkdq",
             "rageval",
             "depaudit",
