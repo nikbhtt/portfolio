@@ -38,6 +38,93 @@
   },
   "projects": [
     {
+      "slug": "alertdigest",
+      "name": "alertdigest",
+      "title": "Security Alert Summarizer",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Turns hundreds of raw security alerts into a few ranked incidents, each with a summary an analyst can act on.",
+      "blurb": "Reads alerts from EDR, VPN, CSV and Suricata, joins the ones that share a host, user or IP in a time window, and ranks each incident with visible reasons. A deterministic summary is always written; an optional LLM may rewrite it, but only if every IP, host and user it names is really in the incident.",
+      "repo": "https://github.com/nikbhtt/alertdigest",
+      "stack": [
+        "Python",
+        "Union-find correlation",
+        "MITRE ATT&CK tactics",
+        "OpenAI-compatible LLM (optional)",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small security teams get hundreds of alerts a day and most are noise. A real attack often looks like five medium and high alerts spread over 40 minutes on two machines, and nobody joins them up in time.",
+        "alertdigest normalizes alerts from different tools, groups related ones into incidents, scores them so a multi-stage attack beats a noisy rule, and writes a short summary with next steps. On the synthetic sample, 37 alerts become 4 incidents, and the phishing-to-exfiltration chain comes out on top as P1."
+      ],
+      "decisions": [
+        {
+          "what": "Join alerts on shared entities, hop by hop.",
+          "why": "A slow attack that moves from a workstation to a server still becomes one incident, and the reason is easy to explain."
+        },
+        {
+          "what": "Additive score with a written reason for every point.",
+          "why": "Analysts can see why something is P1 and tune it; volume alone can never reach P1."
+        },
+        {
+          "what": "LLM summaries are checked before use.",
+          "why": "Alert text is attacker-controlled. Any IP, host or user the model names must exist in the incident, or the template summary is kept."
+        },
+        {
+          "what": "Standard library only.",
+          "why": "It runs on a locked-down jump box with no installs."
+        }
+      ],
+      "next": [
+        {
+          "what": "Sigma rule metadata for tactics.",
+          "why": "Uses the tags detection engineers already write instead of guessing from rule names."
+        },
+        {
+          "what": "Ticket export (Jira or TheHive).",
+          "why": "Puts each P1/P2 incident straight into the team's queue."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "20",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Sample alerts to incidents",
+          "value": "37 to 4",
+          "source": "CI runs the synthetic sample and asserts the totals"
+        },
+        {
+          "label": "Bad LLM answers rejected in tests",
+          "value": "4 of 4",
+          "source": "made-up IP, made-up host, missing priority, injected instruction"
+        },
+        {
+          "label": "Real alerts or hosts in the repo",
+          "value": "0",
+          "source": "alertdigest/samples.py generates every alert; IPs are documentation ranges"
+        }
+      ],
+      "aliases": [
+        "alertdigest",
+        "security alert summarizer",
+        "alert summarizer",
+        "alert triage",
+        "soc",
+        "incident",
+        "siem",
+        "suricata",
+        "alert fatigue",
+        "correlation"
+      ]
+    },
+    {
       "slug": "invoice-extractor",
       "name": "invoice-extractor",
       "title": "Invoice Extractor",
@@ -936,13 +1023,13 @@
   ],
   "planned": [
     {
-      "slug": "security-alert-summarizer",
-      "title": "Security alert summarizer",
+      "slug": "dependency-vuln-auditor",
+      "title": "Dependency vulnerability auditor",
       "areas": [
-        "ai",
-        "security"
+        "security",
+        "data"
       ],
-      "why": "Small security teams drown in raw alerts; grouping them into incidents with a short written summary saves hours a day."
+      "why": "Teams ship known-vulnerable packages because nobody reads lockfiles; a CI gate that checks them against OSV catches it before release."
     }
   ],
   "skills": [
@@ -953,6 +1040,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "alertdigest",
             "invoice-extractor",
             "mailtriage",
             "outputguard",
@@ -979,6 +1067,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "alertdigest",
             "invoice-extractor",
             "mailtriage",
             "outputguard",
@@ -1009,6 +1098,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "alertdigest",
             "outputguard",
             "promptguard",
             "sqlguard"
@@ -1122,6 +1212,7 @@
           "name": "Log-based threat detection",
           "level": "evidenced",
           "projects": [
+            "alertdigest",
             "log-anomaly-detector"
           ]
         },
@@ -1138,6 +1229,13 @@
           "level": "evidenced",
           "projects": [
             "auditchain"
+          ]
+        },
+        {
+          "name": "Alert correlation and triage",
+          "level": "evidenced",
+          "projects": [
+            "alertdigest"
           ]
         }
       ]
@@ -1159,6 +1257,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "alertdigest",
             "invoice-extractor",
             "mailtriage",
             "outputguard",
