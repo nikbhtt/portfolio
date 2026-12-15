@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backtested Sales Forecaster · Nikhil Bhatt</title>
+<meta name="description" content="Forecast weekly, daily or monthly sales with the model that actually beats &quot;same week last year&quot;, proven on a rolling backtest before you trust it.">
+<meta property="og:title" content="Backtested Sales Forecaster · Nikhil Bhatt">
+<meta property="og:description" content="Forecast weekly, daily or monthly sales with the model that actually beats &quot;same week last year&quot;, proven on a rolling backtest before you trust it.">
+<meta name="theme-color" content="#edf2f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-float">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><b></b><b></b></i>Nikhil Bhatt</a>
+    <div class="tabs"><span class="pill" aria-hidden="true"></span><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../about.html">About</a></li></ul></div>
+    <div class="tools">
+      <a class="icon-btn gh-btn" href="https://github.com/nikbhtt" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+      <a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Hire me <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="case">
+  <a class="back" href="../projects.html"><span aria-hidden="true">←</span> All projects</a>
+  <div class="tagrow" style="margin-top:1.5rem"><span class="status">Shipped</span><span class="label">2026-12-15</span><span class="tag ai">AI</span><span class="tag data">Data</span></div>
+  <h1>Backtested Sales Forecaster</h1>
+  <p class="tagline">Forecast weekly, daily or monthly sales with the model that actually beats &quot;same week last year&quot;, proven on a rolling backtest before you trust it.</p>
+  <ul class="stack"><li>Python</li><li>pandas</li><li>statsmodels (Holt-Winters ETS)</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions</li></ul>
+  <p style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--rule)"><a class="link" href="https://github.com/nikbhtt/salesforecast" target="_blank" rel="noopener">Code and CI on GitHub →<span class="sr"> (opens in a new tab)</span></a></p>
+  <h2>Measured</h2>
+  <div class="metrics"><div class="card metric"><span class="label">Automated tests</span><b class="tabular">22</b><small>pytest (24 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12</small></div><div class="card metric"><span class="label">Lower MAE than seasonal naive on the demo data</span><b class="tabular">83%</b><small>examples/forecast_report.md (synthetic seeded data, 3 folds of 8 weeks)</small></div><div class="card metric"><span class="label">Models compared on every run</span><b class="tabular">5</b><small>salesforecast/models.py (naive, seasonal naive, moving average, damped ETS, seasonal ETS)</small></div><div class="card metric"><span class="label">Error metrics per model</span><b class="tabular">5</b><small>salesforecast/backtest.py (MAE, RMSE, MAPE, MASE, bias)</small></div></div>
+  <h2>What it is</h2>
+  <div class="prose"><p>Small retailers, D2C brands and distributors usually forecast with a moving average or &quot;same week last year&quot; in a spreadsheet, and nobody measures whether it works. When a fancier model is tried, it is often judged on the data it was fitted to, so it looks great until next month's order goes wrong.</p><p>salesforecast does the measuring first. It sums same-period rows, fills empty periods with zero and rejects returns unless told otherwise, then trains on the past and scores on the next window, fold by fold. On the synthetic demo data (three years of weekly sales with trend and yearly seasonality) the seasonal ETS model wins with 83% lower MAE than seasonal naive; when nothing beats the baseline, the report says so.</p></div>
+  <h2>Decisions worth defending</h2><div class="decision"><h3>Baselines are always in the table.</h3><p>Seasonal naive is what most teams already use, so every result is shown against it, and MASE puts each fold's error on that baseline's scale.</p></div><div class="decision"><h3>A fresh model for every fold.</h3><p>Each fold builds a new model and fits only on data before its test window; a test with a spy model proves nothing leaks from the future.</p></div><div class="decision"><h3>Models are only tried when there is enough history.</h3><p>Seasonal ETS needs two full seasons; trying it on less gives confident nonsense, so the candidate list depends on the training length.</p></div><div class="decision"><h3>Simple, documented intervals.</h3><p>Bounds come from in-sample residual spread widened by the square root of the horizon and clipped at zero, an honest approximation instead of a black box.</p></div>
+  <h2>Not built yet</h2><p class="prose" style="margin-bottom:.5rem">Planned work, with the reason it is next. None of this exists today.</p><div class="decision"><h3>Holiday and promotion regressors.</h3><p>Festive-season and discount weeks drive most forecast misses for Indian retail; known events should be inputs, not noise.</p></div><div class="decision"><h3>Hierarchical reconciliation.</h3><p>SKU forecasts should add up to the store and region totals that planners actually order against.</p></div>
+  <p class="prose" style="margin-top:2.5rem;font-size:var(--s-sm)">Open-source demo project, built from scratch on public or synthetic data.</p>
+</article>
+</main>
+<div class="band-invert footer-band">
+<svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 80V44C240 8 480 0 720 22s480 46 720 6v52z"/><path class="glow" d="M0 44C240 8 480 0 720 22s480 46 720 6"/><path class="line" d="M0 44C240 8 480 0 720 22s480 46 720 6"/></svg>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="ticket" data-tilt="5">
+      <span class="label">Open channel</span>
+      <h2>Have a problem worth automating?</h2>
+      <p>Send the problem, a sample of the data and what done looks like. I reply with a scoped plan, usually within a day.</p>
+      <span class="clock">Gurugram · <span data-clock>--:--</span> IST</span>
+    </div>
+    <div>
+      <div class="keys">
+        <a class="key" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Upwork<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="https://github.com/nikbhtt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>GitHub<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Projects</a>
+      </div>
+    </div>
+    <p class="colophon">Hand-written HTML, CSS and JavaScript, generated from one data file by a small Node script. No frameworks, no trackers, no cookies. A script checks every text colour pair for WCAG AA contrast.</p>
+  </div>
+</footer>
+</div>
+<div class="sirena-dock">
+  <section class="console sirena-panel" id="sirena" role="dialog" aria-modal="false" aria-labelledby="sirena-title" hidden>
+    <div class="console-head"><span class="orb" aria-hidden="true"></span><div><h2 id="sirena-title">SIRENA</h2><p>Portfolio assistant</p></div><span class="status-dot">ONLINE</span><button class="sirena-x" type="button" aria-label="Close SIRENA"><span aria-hidden="true">×</span></button></div>
+    <div class="log" role="log" aria-live="polite" aria-label="Conversation with SIRENA"></div>
+    <div class="chips"><button class="chip" type="button">Show me the projects</button><button class="chip" type="button">Security work</button><button class="chip" type="button">AI work</button><button class="chip" type="button">Data pipelines</button><button class="chip" type="button">How do you work?</button><button class="chip" type="button">How do I hire you?</button></div>
+    <form class="ask"><label class="sr" for="sirena-q">Ask SIRENA</label><input id="sirena-q" autocomplete="off" placeholder="Ask about projects, skills, hiring…"><button type="submit">Send</button></form>
+    <p class="console-note">SIRENA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page.</p>
+  </section>
+  <button class="sirena-fab" type="button" aria-expanded="false" aria-controls="sirena"><span class="orb" aria-hidden="true"></span><span class="fab-txt">Ask SIRENA</span></button>
+</div>
+<script>window.SITE_BASE="../"</script>
+<script src="../assets/site-data.js" defer></script>
+<script src="../assets/sky.js" defer></script>
+<script src="../assets/hud.js" defer></script>
+</body>
+</html>
