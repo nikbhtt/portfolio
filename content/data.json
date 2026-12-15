@@ -38,6 +38,94 @@
   },
   "projects": [
     {
+      "slug": "rageval",
+      "name": "rageval",
+      "title": "RAG Evaluation Harness",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Regression tests for document Q&A bots: catches invented numbers, lost retrieval and missed refusals before a change ships.",
+      "blurb": "Scores every answer of a RAG system for faithfulness to the retrieved text, context recall and precision, number grounding, citation validity and correct refusals. Compares a new version against the last good one with a paired bootstrap, so CI fails on real drops and not on one noisy question.",
+      "repo": "https://github.com/nikbhtt/rageval",
+      "stack": [
+        "Python",
+        "Paired bootstrap",
+        "OpenAI-compatible LLM judge (optional)",
+        "JSON Lines",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Teams that run a help-centre bot or document Q&A change the chunking, embeddings, prompt or model every week, and each change can quietly make answers worse: the retriever misses the right passage, the model invents a price, or it answers a question it should refuse.",
+        "rageval turns that into a repeatable test. It scores each question on eight metrics, explains which sentences are unsupported and which numbers appear in no document, and gates CI on statistically real regressions. In the synthetic demo it fails a candidate whose faithfulness drops from 1.00 to 0.60 and names the six questions that broke."
+      ],
+      "decisions": [
+        {
+          "what": "A deterministic lexical judge by default.",
+          "why": "Free and repeatable on every push, and strict about numbers because invented figures do the most harm."
+        },
+        {
+          "what": "LLM judge replies are validated, with a lexical fallback.",
+          "why": "Bad JSON or a verdict citing a passage that was never retrieved can't turn a failure into a pass."
+        },
+        {
+          "what": "Paired bootstrap before calling a regression.",
+          "why": "On small eval sets one flaky answer moves the mean; the gate needs the drop to be both large and unlikely to be noise."
+        },
+        {
+          "what": "Refusals are scored.",
+          "why": "Answering an unanswerable question is a failure, not a bonus."
+        }
+      ],
+      "next": [
+        {
+          "what": "Per-claim citation checking.",
+          "why": "Verifies that each [n] actually points to the passage that supports that sentence."
+        },
+        {
+          "what": "HTML trend report across runs.",
+          "why": "Shows how quality moved over weeks of changes, not just against the last baseline."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "18",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Metrics per question",
+          "value": "8",
+          "source": "recall, precision, MRR, faithfulness, F1, number grounding, citations, refusals"
+        },
+        {
+          "label": "Demo faithfulness, baseline to candidate",
+          "value": "1.00 to 0.60",
+          "source": "examples/compare.md, asserted in CI"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml: standard library only"
+        }
+      ],
+      "aliases": [
+        "rageval",
+        "rag evaluation",
+        "rag eval",
+        "llm evaluation",
+        "faithfulness",
+        "hallucination",
+        "groundedness",
+        "retrieval recall",
+        "regression test",
+        "eval harness",
+        "llm judge"
+      ]
+    },
+    {
       "slug": "depaudit",
       "name": "depaudit",
       "title": "Dependency Vulnerability Auditor",
@@ -1128,6 +1216,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "rageval",
             "depaudit",
             "alertdigest",
             "invoice-extractor",
@@ -1156,6 +1245,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "rageval",
             "depaudit",
             "alertdigest",
             "invoice-extractor",
@@ -1181,6 +1271,7 @@
           "name": "RAG with citations",
           "level": "evidenced",
           "projects": [
+            "rageval",
             "pdf-qa-rag"
           ]
         },
@@ -1203,7 +1294,10 @@
         },
         {
           "name": "LLM evaluation",
-          "level": "learning"
+          "level": "evidenced",
+          "projects": [
+            "rageval"
+          ]
         },
         {
           "name": "Anomaly detection (scikit-learn)",
@@ -1355,6 +1449,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "rageval",
             "depaudit",
             "alertdigest",
             "invoice-extractor",
