@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "depaudit",
+      "name": "depaudit",
+      "title": "Dependency Vulnerability Auditor",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Checks the Python and npm packages an app really ships against OSV.dev, and fails CI when something serious turns up.",
+      "blurb": "Reads requirements files, poetry.lock, uv.lock, Pipfile.lock and package-lock.json, queries OSV.dev in batches, scores each advisory with a CVSS 3.x calculator, and gives the smallest upgrade that fixes it. Risk can be accepted only with a reason and an expiry date, and results go to Markdown, JSON or SARIF.",
+      "repo": "https://github.com/nikbhtt/depaudit",
+      "stack": [
+        "Python",
+        "OSV.dev API",
+        "CVSS 3.x",
+        "packaging (PEP 440)",
+        "SARIF",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most teams pin dependencies once and never look again, so known-vulnerable versions ship for months. Tools that do check often stop at a count of vulnerabilities with no clear next step.",
+        "depaudit reads the lockfiles a team already commits, checks every pinned package against OSV.dev, and turns the result into a ranked list with one upgrade per package. On the synthetic demo it finds 1 critical, 1 high and 3 medium issues and exits 1, which is what a CI gate needs."
+      ],
+      "decisions": [
+        {
+          "what": "Use OSV.dev instead of a scraped list.",
+          "why": "OSV merges GitHub, PyPA and npm advisories with machine-readable affected ranges, so the fixed version comes from data, not guesswork."
+        },
+        {
+          "what": "Compute CVSS scores locally from the vector.",
+          "why": "Severity is consistent across sources, and it is tested against reference vectors from the FIRST specification."
+        },
+        {
+          "what": "Ignores need a reason and expire within 180 days.",
+          "why": "Accepting a risk is allowed, but it cannot quietly become permanent; expired ignores show up as warnings."
+        },
+        {
+          "what": "Disk cache with an offline mode.",
+          "why": "Repeat runs are fast and it still works in air-gapped CI."
+        }
+      ],
+      "next": [
+        {
+          "what": "Maven and Go module support.",
+          "why": "Covers the other lockfiles common in data and backend teams."
+        },
+        {
+          "what": "Reachability hints.",
+          "why": "Ranks advisories higher when the vulnerable function is actually imported."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "17",
+          "source": "pytest, run by GitHub Actions on Python 3.11 and 3.12"
+        },
+        {
+          "label": "CVSS reference vectors matched",
+          "value": "5 of 5",
+          "source": "base scores checked against the FIRST CVSS 3.1 examples"
+        },
+        {
+          "label": "Lockfile formats read",
+          "value": "5",
+          "source": "requirements.txt, poetry.lock, uv.lock, Pipfile.lock, package-lock.json"
+        },
+        {
+          "label": "Real advisories in the demo",
+          "value": "0",
+          "source": "depaudit/demo.py uses made-up acme-* packages and DEMO- advisories"
+        }
+      ],
+      "aliases": [
+        "depaudit",
+        "dependency audit",
+        "vulnerability scanner",
+        "osv",
+        "cve",
+        "sca",
+        "software composition analysis",
+        "supply chain",
+        "lockfile",
+        "npm audit",
+        "pip audit"
+      ]
+    },
+    {
       "slug": "alertdigest",
       "name": "alertdigest",
       "title": "Security Alert Summarizer",
@@ -1023,13 +1112,12 @@
   ],
   "planned": [
     {
-      "slug": "dependency-vuln-auditor",
-      "title": "Dependency vulnerability auditor",
+      "slug": "security-headers-checker",
+      "title": "Security headers checker",
       "areas": [
-        "security",
-        "data"
+        "security"
       ],
-      "why": "Teams ship known-vulnerable packages because nobody reads lockfiles; a CI gate that checks them against OSV catches it before release."
+      "why": "Many small sites ship without CSP, HSTS or safe cookie flags; a scored report with fixes lets owners close those gaps in an afternoon."
     }
   ],
   "skills": [
@@ -1040,6 +1128,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "depaudit",
             "alertdigest",
             "invoice-extractor",
             "mailtriage",
@@ -1067,6 +1156,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "depaudit",
             "alertdigest",
             "invoice-extractor",
             "mailtriage",
@@ -1205,6 +1295,7 @@
           "name": "SARIF and CI security gates",
           "level": "evidenced",
           "projects": [
+            "depaudit",
             "secretscan"
           ]
         },
@@ -1237,6 +1328,13 @@
           "projects": [
             "alertdigest"
           ]
+        },
+        {
+          "name": "Dependency and supply-chain auditing",
+          "level": "evidenced",
+          "projects": [
+            "depaudit"
+          ]
         }
       ]
     },
@@ -1257,6 +1355,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "depaudit",
             "alertdigest",
             "invoice-extractor",
             "mailtriage",
