@@ -38,6 +38,93 @@
   },
   "projects": [
     {
+      "slug": "mailtriage",
+      "name": "mailtriage",
+      "title": "Support Email Triage",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Sorts customer support emails into queues, pulls out order IDs and flags chargeback threats.",
+      "blurb": "Reads .eml files or a helpdesk CSV export, strips quoted replies and signatures, and routes each email to the right team with a priority and a written reason. Keyword rules decide the clear cases and a small TF-IDF model covers the rest, sending low-confidence guesses to a human instead of the wrong queue.",
+      "repo": "https://github.com/nikbhtt/mailtriage",
+      "stack": [
+        "Python",
+        "scikit-learn (TF-IDF + logistic regression)",
+        "FastAPI",
+        "email parsing",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small shops and SaaS teams often run support from one shared inbox. Someone reads every email each morning, decides whether it is a refund, a delivery problem or a billing issue, hunts for the order number and forwards it. A customer threatening a chargeback sits in the same pile as a question about sizes.",
+        "mailtriage does that first pass. It keeps only the text the customer actually wrote, extracts order, invoice and tracking numbers and amounts, classifies into six categories, and routes to a queue. Urgency words and VIP sender domains raise the priority, chargeback, legal or fraud threats go straight to escalations, and refund or shipping emails without an order ID are flagged so the first reply asks for it."
+      ],
+      "decisions": [
+        {
+          "what": "Rules first, model second.",
+          "why": "A support lead can read and edit a keyword list but can't audit a model, so the rules handle clear cases and the model only covers what they miss."
+        },
+        {
+          "what": "Low-confidence guesses go to a needs_human queue.",
+          "why": "An email in the wrong team's queue gets bounced back and loses a day. One a person looks at first doesn't."
+        },
+        {
+          "what": "Quoted history and signatures are stripped before anything else.",
+          "why": "Old order numbers further down a thread are the most common cause of a wrong ID."
+        },
+        {
+          "what": "An escalation overrides the category.",
+          "why": "A chargeback threat about a double charge is still a billing issue, but someone senior needs to see it first."
+        }
+      ],
+      "next": [
+        {
+          "what": "Retraining command for a labelled export from a real helpdesk.",
+          "why": "Moves the model from synthetic templates to the client's own wording."
+        },
+        {
+          "what": "Draft first replies per queue, using the extracted IDs.",
+          "why": "Cuts response time on the most common requests."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "17",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Categories",
+          "value": "6",
+          "source": "mailtriage/rules.py and mailtriage/synth.py"
+        },
+        {
+          "label": "Accuracy on 150 held-out synthetic emails",
+          "value": "1.00",
+          "source": "mailtriage evaluate (different seed, same templates; a pipeline check, not a real-inbox score)"
+        },
+        {
+          "label": "Customer data in the repo",
+          "value": "0",
+          "source": "all emails come from the seeded generator in mailtriage/synth.py"
+        }
+      ],
+      "aliases": [
+        "mailtriage",
+        "email triage",
+        "support inbox",
+        "helpdesk",
+        "ticket routing",
+        "order id",
+        "chargeback",
+        "customer support",
+        "classification",
+        "fastapi"
+      ]
+    },
+    {
       "slug": "outputguard",
       "name": "outputguard",
       "title": "LLM Output Validator",
@@ -777,6 +864,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "mailtriage",
             "outputguard",
             "auditchain",
             "promptguard",
@@ -801,6 +889,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "mailtriage",
             "outputguard",
             "auditchain",
             "promptguard",
@@ -850,6 +939,13 @@
           "level": "evidenced",
           "projects": [
             "log-anomaly-detector"
+          ]
+        },
+        {
+          "name": "Text classification (scikit-learn)",
+          "level": "evidenced",
+          "projects": [
+            "mailtriage"
           ]
         }
       ]
@@ -954,6 +1050,7 @@
           "name": "FastAPI",
           "level": "evidenced",
           "projects": [
+            "mailtriage",
             "sqlguard",
             "pdf-qa-rag"
           ]
@@ -962,6 +1059,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "mailtriage",
             "outputguard",
             "auditchain",
             "promptguard",
