@@ -211,6 +211,7 @@ const projects = layout({
   <div class="shelf-layout">
     <div>
       <div class="section-head" style="margin-bottom:1.5rem"><p class="label">Projects · the shelf</p><h1 style="font-size:var(--s-3xl);margin:.4rem 0 .5rem">Mission files</h1><p>Every project is a book.<span class="desk-only"> Rest on a spine to open it.</span></p></div>
+      <div class="shelf-nav desk-only" data-shelf-nav hidden><button class="shelf-btn" type="button" data-dir="-1" aria-label="Scroll shelf left">←</button><button class="shelf-btn" type="button" data-dir="1" aria-label="Scroll shelf right">→</button></div>
       <div class="shelf" data-shelf>${P.map(book).join('')}</div>
     </div>
     <aside class="shelf-side">
