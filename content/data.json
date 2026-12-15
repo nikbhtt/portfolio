@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "salesforecast",
+      "name": "salesforecast",
+      "title": "Backtested Sales Forecaster",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "Forecast weekly, daily or monthly sales with the model that actually beats \"same week last year\", proven on a rolling backtest before you trust it.",
+      "blurb": "A Python library, CLI and FastAPI service that turns a raw sales log into a clean series, backtests five models on rolling origins (no look-ahead), picks the one with the lowest scaled error against a seasonal-naive baseline, and returns the forecast with prediction intervals. It forecasts many SKUs in one run and can fail a pipeline when no model is good enough.",
+      "repo": "https://github.com/nikbhtt/salesforecast",
+      "stack": [
+        "Python",
+        "pandas",
+        "statsmodels (Holt-Winters ETS)",
+        "FastAPI",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small retailers, D2C brands and distributors usually forecast with a moving average or \"same week last year\" in a spreadsheet, and nobody measures whether it works. When a fancier model is tried, it is often judged on the data it was fitted to, so it looks great until next month's order goes wrong.",
+        "salesforecast does the measuring first. It sums same-period rows, fills empty periods with zero and rejects returns unless told otherwise, then trains on the past and scores on the next window, fold by fold. On the synthetic demo data (three years of weekly sales with trend and yearly seasonality) the seasonal ETS model wins with 83% lower MAE than seasonal naive; when nothing beats the baseline, the report says so."
+      ],
+      "decisions": [
+        {
+          "what": "Baselines are always in the table.",
+          "why": "Seasonal naive is what most teams already use, so every result is shown against it, and MASE puts each fold's error on that baseline's scale."
+        },
+        {
+          "what": "A fresh model for every fold.",
+          "why": "Each fold builds a new model and fits only on data before its test window; a test with a spy model proves nothing leaks from the future."
+        },
+        {
+          "what": "Models are only tried when there is enough history.",
+          "why": "Seasonal ETS needs two full seasons; trying it on less gives confident nonsense, so the candidate list depends on the training length."
+        },
+        {
+          "what": "Simple, documented intervals.",
+          "why": "Bounds come from in-sample residual spread widened by the square root of the horizon and clipped at zero, an honest approximation instead of a black box."
+        }
+      ],
+      "next": [
+        {
+          "what": "Holiday and promotion regressors.",
+          "why": "Festive-season and discount weeks drive most forecast misses for Indian retail; known events should be inputs, not noise."
+        },
+        {
+          "what": "Hierarchical reconciliation.",
+          "why": "SKU forecasts should add up to the store and region totals that planners actually order against."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest (24 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Lower MAE than seasonal naive on the demo data",
+          "value": "83%",
+          "source": "examples/forecast_report.md (synthetic seeded data, 3 folds of 8 weeks)"
+        },
+        {
+          "label": "Models compared on every run",
+          "value": "5",
+          "source": "salesforecast/models.py (naive, seasonal naive, moving average, damped ETS, seasonal ETS)"
+        },
+        {
+          "label": "Error metrics per model",
+          "value": "5",
+          "source": "salesforecast/backtest.py (MAE, RMSE, MAPE, MASE, bias)"
+        }
+      ],
+      "aliases": [
+        "salesforecast",
+        "sales forecast",
+        "forecasting",
+        "demand forecasting",
+        "time series",
+        "holt winters",
+        "ets",
+        "exponential smoothing",
+        "backtest",
+        "inventory planning",
+        "sku forecast",
+        "statsmodels"
+      ]
+    },
+    {
       "slug": "headercheck",
       "name": "headercheck",
       "title": "Security Headers Checker",
@@ -1677,6 +1767,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "salesforecast",
             "headercheck",
             "contractcheck",
             "jdmatch",
@@ -1712,6 +1803,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "salesforecast",
             "headercheck",
             "contractcheck",
             "jdmatch",
@@ -1798,6 +1890,13 @@
           "projects": [
             "jdmatch"
           ]
+        },
+        {
+          "name": "Time-series forecasting and backtesting",
+          "level": "evidenced",
+          "projects": [
+            "salesforecast"
+          ]
         }
       ]
     },
@@ -1808,6 +1907,7 @@
           "name": "pandas",
           "level": "evidenced",
           "projects": [
+            "salesforecast",
             "contractcheck",
             "csv-recon-pipeline"
           ]
@@ -1945,6 +2045,7 @@
           "name": "FastAPI",
           "level": "evidenced",
           "projects": [
+            "salesforecast",
             "jdmatch",
             "webhook-relay",
             "invoice-extractor",
@@ -1957,6 +2058,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "salesforecast",
             "headercheck",
             "contractcheck",
             "jdmatch",
