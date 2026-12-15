@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "sparkdq",
+      "name": "sparkdq",
+      "title": "Spark Data-Quality Checks",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-15",
+      "tagline": "YAML data-quality rules for Spark: one scan, a quarantine table for bad rows, and a non-zero exit before bad data reaches a dashboard.",
+      "blurb": "Declarative checks for Spark DataFrames: not-null, unique and composite keys, allowed values, ranges, regex, SQL expressions, foreign keys into another dataset, row counts and freshness. All row-level checks run in a single aggregation, failing rows go to a quarantine table labelled with the checks they broke, and the CLI writes JSON, Markdown or HTML reports with CI-friendly exit codes.",
+      "repo": "https://github.com/nikbhtt/sparkdq",
+      "stack": [
+        "Python",
+        "PySpark",
+        "YAML",
+        "Parquet",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Data pipelines rarely fail loudly. A duplicated batch, a null customer id or a new status code slips into the lake, and someone notices a week later from a wrong number on a dashboard. Hand-written asserts rescan the table once per rule, and full data-quality platforms take weeks to adopt.",
+        "sparkdq sits in between: one YAML file per dataset, plain PySpark, nothing to deploy. On the demo orders extract it catches all ten planted defects (duplicate keys, missing and orphan customer ids, a negative amount, typo'd statuses, a bad email and off-currency rows) in one pass, quarantines the bad rows and exits 1 so the job stops."
+      ],
+      "decisions": [
+        {
+          "what": "Every row-level check folds into one aggregation.",
+          "why": "Twenty rules cost one scan of the data, not twenty; sample rows are fetched only for checks that failed."
+        },
+        {
+          "what": "The suite is validated before Spark runs.",
+          "why": "A typo in a column name or a bad regex is a clear one-line error, not a JVM stack trace halfway through a job."
+        },
+        {
+          "what": "Nulls only fail not_null and expression checks.",
+          "why": "One missing value should be reported once, not three times by every rule that touches that column."
+        },
+        {
+          "what": "Quarantine instead of drop.",
+          "why": "Bad rows keep all their columns plus a list of the checks they broke, so whoever fixes the source knows exactly what is wrong."
+        }
+      ],
+      "next": [
+        {
+          "what": "Result history in a Delta or Parquet table.",
+          "why": "Trends in pass rates catch slow drift that a single run can't."
+        },
+        {
+          "what": "Statistical checks (distribution shift, null-rate jumps).",
+          "why": "Some breakages keep every row valid but change the shape of the data."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "20",
+          "source": "pytest on a real local Spark session, run by GitHub Actions on Python 3.10 and 3.12 with Java 17"
+        },
+        {
+          "label": "Check types",
+          "value": "9",
+          "source": "README: not_null, unique, in_set, between, regex, expression, references, row_count, freshness"
+        },
+        {
+          "label": "Demo defects caught",
+          "value": "10 of 10",
+          "source": "examples/report.md, asserted in CI (7 errors, 1 warning)"
+        },
+        {
+          "label": "Scans of the data for row-level checks",
+          "value": "1",
+          "source": "sparkdq/engine.py: one agg() for all row-level checks"
+        }
+      ],
+      "aliases": [
+        "sparkdq",
+        "spark data quality",
+        "data quality",
+        "pyspark",
+        "data validation",
+        "data contracts",
+        "great expectations alternative",
+        "quarantine",
+        "dq checks",
+        "data testing"
+      ]
+    },
+    {
       "slug": "rageval",
       "name": "rageval",
       "title": "RAG Evaluation Harness",
@@ -1216,6 +1302,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "sparkdq",
             "rageval",
             "depaudit",
             "alertdigest",
@@ -1245,6 +1332,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "sparkdq",
             "rageval",
             "depaudit",
             "alertdigest",
@@ -1352,13 +1440,17 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "sparkdq",
             "invoice-extractor",
             "csv-recon-pipeline"
           ]
         },
         {
           "name": "PySpark",
-          "level": "professional"
+          "level": "evidenced",
+          "projects": [
+            "sparkdq"
+          ]
         },
         {
           "name": "ETL pipelines",
@@ -1449,6 +1541,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "sparkdq",
             "rageval",
             "depaudit",
             "alertdigest",
