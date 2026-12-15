@@ -406,3 +406,23 @@ button.btn{font-family:inherit;cursor:pointer}
   .cover-in{position:relative;inset:auto;padding-top:3rem}
 }
 @media (max-width:560px){.skill{flex-direction:column-reverse;gap:.3rem}.skill>:not(div){align-self:flex-start}}
+
+/* Shelf v2: full-width scrolling shelf, the open book always gets real room */
+@media (min-width:1024px){
+  .shelf-layout{grid-template-columns:1fr;gap:1.5rem}
+  .shelf-side{grid-template-columns:1fr 1fr;align-items:start}
+  .shelf-layout>div{position:relative;min-width:0}
+  .shelf{position:relative;overflow-x:auto;overflow-y:hidden;gap:.5rem;padding-bottom:.75rem;scroll-behavior:smooth;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .book{flex:0 0 3.6rem;min-width:3.6rem;transition:flex-basis .55s cubic-bezier(.65,0,.35,1),border-color .3s}
+  .book.open{flex:0 0 min(32rem,62vw);flex-grow:0}
+  .spine{width:3.6rem;transition:opacity .2s .2s}
+  .book.open .spine{transition:opacity .12s 0s}
+  .cover{min-width:min(32rem,62vw);transition:opacity .15s}
+  .book.open .cover{transition:opacity .3s .3s}
+  .shelf-nav{position:absolute;right:0;top:2.6rem;display:flex;gap:.4rem}
+  .shelf-nav[hidden]{display:none}
+  .shelf-btn{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--rule-strong);background:var(--raised);color:var(--ink);font-size:1.05rem;cursor:pointer}
+  .shelf-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .shelf-btn:disabled{opacity:.35;cursor:default}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){.shelf{scroll-behavior:auto}.book,.spine,.cover{transition:none}}

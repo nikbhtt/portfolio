@@ -252,20 +252,46 @@ function sirena(root, S, reduce) {
       if (wide.matches && !on) cover.setAttribute('inert', ''); else cover.removeAttribute('inert');
     });
   }
+  var nav = document.querySelector('[data-shelf-nav]'), hold = 0;
+  function navSync() {
+    if (!nav) return;
+    var over = wide.matches && shelf.scrollWidth > shelf.clientWidth + 4;
+    nav.hidden = !over;
+    var bt = nav.querySelectorAll('button');
+    bt[0].disabled = shelf.scrollLeft < 4;
+    bt[1].disabled = shelf.scrollLeft + shelf.clientWidth > shelf.scrollWidth - 4;
+  }
+  // Once the open book has finished growing, slide the shelf so the whole book is in view.
+  function reveal(b) {
+    if (!wide.matches) return;
+    setTimeout(function () {
+      var l = b.offsetLeft, r = l + b.offsetWidth, vl = shelf.scrollLeft, vr = vl + shelf.clientWidth, to = null;
+      if (r > vr) to = r - shelf.clientWidth + 8; else if (l < vl) to = l - 8;
+      if (to !== null) { hold = Date.now() + 900; shelf.scrollTo({ left: Math.max(0, to) }); }
+      navSync();
+    }, 580);
+  }
   function open(b, focus) {
     if (b.classList.contains('open')) return;
     books.forEach(function (x) { x.classList.toggle('open', x === b); });
     sync();
+    reveal(b);
     if (focus) { var a = b.querySelector('.cover a'); if (a) setTimeout(function () { a.focus({ preventScroll: true }); }, 60); }
   }
+  if (nav) [].forEach.call(nav.querySelectorAll('button'), function (x) {
+    x.addEventListener('click', function () { shelf.scrollBy({ left: +x.getAttribute('data-dir') * shelf.clientWidth * 0.7 }); });
+  });
+  shelf.addEventListener('scroll', function () { clearTimeout(shelf._t); shelf._t = setTimeout(navSync, 80); }, { passive: true });
+  window.addEventListener('resize', navSync);
   books.forEach(function (b) {
     var sp = b.querySelector('.spine'), t;
-    sp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; t = setTimeout(function () { open(b, false); }, 120); });
+    sp.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch' || Date.now() < hold) return; t = setTimeout(function () { open(b, false); }, 120); });
     sp.addEventListener('pointerleave', function () { clearTimeout(t); });
     sp.addEventListener('click', function (e) { clearTimeout(t); open(b, e.detail === 0); });
   });
-  (wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync));
-  sync();
+  function both() { sync(); navSync(); }
+  (wide.addEventListener ? wide.addEventListener('change', both) : wide.addListener(both));
+  both();
 })();
 
 // Skills globe: plain Canvas 2D. Perspective, depth order and parallax dust make it read as a ball.
