@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 26 public projects, 503 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 27 public projects, 517 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 26 public projects, 503 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 27 public projects, 517 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 26 builds, 503 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 27 builds, 517 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">26</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">503</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">27</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">517</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -56,10 +56,10 @@
   <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
-<div class="readout ro1">AI<b>12 builds</b></div>
-<div class="readout ro2">Data<b>17 builds</b></div>
+<div class="readout ro1">AI<b>13 builds</b></div>
+<div class="readout ro2">Data<b>18 builds</b></div>
 <div class="readout ro3">Security<b>13 builds</b></div>
-<div class="readout ro4">CI<b>26/26 green</b></div>
+<div class="readout ro4">CI<b>27/27 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/llmcost.html" data-glyph="A">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/neardup.html" data-glyph="D">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span><span class="tag ai">AI</span></div>
+  <h3>Near-Duplicate Finder</h3>
+  <p>A dependency-free Python CLI that turns each record into shingles, compresses them with MinHash and buckets them with LSH, so only likely matches are compared. Every candidate is verified with exact Jaccard, then grouped into clusters with a keep/drop decision. It reads folders, CSV and JSONL, writes a cleaned CSV and can fail a CI job when a data drop contains duplicates.</p>
+  <div class="num"><span><b class="tabular">14</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/llmcost.html" data-glyph="A">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag data">Data</span></div>
   <h3>LLM API Cost Tracker</h3>
   <p>A dependency-free Python CLI that reads LLM usage logs (JSONL or CSV, nested usage objects included), prices every call with a dated rate table, and reports spend by day, model, feature and user. It forecasts month-end spend from a median run rate, raises budget, forecast, spike and unknown-model alerts, and can fail a CI job when spend crosses a line.</p>
@@ -81,13 +86,8 @@
   <h3>Dockerfile Hardening Linter</h3>
   <p>A dependency-free Python CLI that reads Dockerfiles and Containerfiles, including multi-stage builds and line continuations, and reports 14 kinds of risky instructions, each with a severity, the line and a one-line fix. It writes text, JSON or SARIF for GitHub code scanning, fails CI at a chosen severity and ships as a pre-commit hook.</p>
   <div class="num"><span><b class="tabular">15</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/receiptocr.html" data-glyph="A">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag data">Data</span></div>
-  <h3>Receipt OCR Pipeline</h3>
-  <p>A Python CLI and library that cleans receipt images, reads them with Tesseract, and parses merchant, GSTIN, date, line items, CGST/SGST/VAT, discount, round-off and total. It then reconciles quantity x price, items against subtotal and subtotal plus tax against total, re-reads the image with a different cleanup when the maths fails, and marks each receipt ok or review with reasons. Output is JSON, CSV or Markdown.</p>
-  <div class="num"><span><b class="tabular">21</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 26 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 27 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
