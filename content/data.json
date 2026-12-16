@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "neardup",
+      "name": "neardup",
+      "title": "Near-Duplicate Finder",
+      "areas": [
+        "data",
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Find re-posted listings, copied tickets and scraped-twice articles that exact-match dedupe misses, without comparing every record with every other.",
+      "blurb": "A dependency-free Python CLI that turns each record into shingles, compresses them with MinHash and buckets them with LSH, so only likely matches are compared. Every candidate is verified with exact Jaccard, then grouped into clusters with a keep/drop decision. It reads folders, CSV and JSONL, writes a cleaned CSV and can fail a CI job when a data drop contains duplicates.",
+      "repo": "https://github.com/nikbhtt/neardup",
+      "stack": [
+        "Python",
+        "MinHash",
+        "LSH",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "DISTINCT and drop_duplicates only catch identical rows. Real duplicates differ by case, punctuation, a typo, a reordered sentence or an added promo line, and checking every pair is too slow for large files, so they inflate counts, skew training data and clutter search.",
+        "On a seeded sample of 1,000 marketplace listings with 200 edited re-posts, neardup compares 210 candidate pairs instead of 499,500, finishes in under two seconds and reaches precision 1.000 and recall 0.996 at a 0.5 threshold."
+      ],
+      "decisions": [
+        {
+          "what": "Verify every candidate exactly.",
+          "why": "LSH is a filter, not a verdict; exact Jaccard on the shingles keeps hashing false positives out of the report."
+        },
+        {
+          "what": "Choose bands and rows from the threshold.",
+          "why": "Minimising the false-positive and false-negative areas puts the steep part of the LSH S-curve where the user asked, instead of a fixed split."
+        },
+        {
+          "what": "Publish a precision and recall table.",
+          "why": "The right threshold depends on the data, so the repo ships a labelled sample and an evaluation script rather than a single claim."
+        },
+        {
+          "what": "No dependencies, seeded hashing.",
+          "why": "Results are reproducible across runs and machines, and the tool drops into locked-down pipelines."
+        }
+      ],
+      "next": [
+        {
+          "what": "Persist the LSH index for incremental runs.",
+          "why": "Daily drops could be checked against history without rehashing everything."
+        },
+        {
+          "what": "Optional embedding similarity for paraphrases.",
+          "why": "Shingles miss rewrites that keep the meaning but change most of the words."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest (17 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Precision / recall",
+          "value": "1.000 / 0.996",
+          "source": "examples/evaluate.py at threshold 0.5 on the seeded 1,000-listing sample"
+        },
+        {
+          "label": "Pairs compared",
+          "value": "210 of 499,500",
+          "source": "LSH candidate pairs at the default 0.6 threshold"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "neardup",
+        "near duplicate",
+        "dedupe",
+        "deduplication",
+        "minhash",
+        "lsh",
+        "fuzzy matching",
+        "duplicate detection",
+        "jaccard"
+      ]
+    },
+    {
       "slug": "llmcost",
       "name": "llmcost",
       "title": "LLM API Cost Tracker",
@@ -2184,6 +2270,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "neardup",
             "llmcost",
             "dockerlint",
             "receiptocr",
@@ -2225,6 +2312,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "neardup",
             "llmcost",
             "dockerlint",
             "receiptocr",
@@ -2373,6 +2461,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "neardup",
             "llmcost",
             "receiptocr",
             "gstcheck",
@@ -2405,6 +2494,13 @@
           "level": "evidenced",
           "projects": [
             "gstcheck"
+          ]
+        },
+        {
+          "name": "Near-duplicate detection (MinHash, LSH)",
+          "level": "evidenced",
+          "projects": [
+            "neardup"
           ]
         }
       ]
@@ -2520,6 +2616,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "neardup",
             "llmcost",
             "dockerlint",
             "receiptocr",
