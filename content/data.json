@@ -38,6 +38,97 @@
   },
   "projects": [
     {
+      "slug": "receiptocr",
+      "name": "receiptocr",
+      "title": "Receipt OCR Pipeline",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Receipt photos to structured expense data, checked against the receipt's own arithmetic so a misread digit is flagged instead of booked.",
+      "blurb": "A Python CLI and library that cleans receipt images, reads them with Tesseract, and parses merchant, GSTIN, date, line items, CGST/SGST/VAT, discount, round-off and total. It then reconciles quantity x price, items against subtotal and subtotal plus tax against total, re-reads the image with a different cleanup when the maths fails, and marks each receipt ok or review with reasons. Output is JSON, CSV or Markdown.",
+      "repo": "https://github.com/nikbhtt/receiptocr",
+      "stack": [
+        "Python",
+        "Tesseract OCR",
+        "Pillow",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Expense claims and small-business bookkeeping start from a pile of receipt photos. Typing them in is slow, and plain OCR fails quietly: a 0 read as a 9 is still a believable number, and nobody notices until the month doesn't reconcile.",
+        "receiptocr straightens and cleans the image, runs Tesseract with per-line confidence, and parses the receipt with explainable rules. The receipt's own redundancy is the quality check: line amounts, subtotal, tax and total must agree. On the synthetic test set it reconciles clean, heavily speckled and tilted receipts, repairs a single misread digit in a unit price only when the subtotal proves the line amount, and catches a tampered total even when every character was read correctly."
+      ],
+      "decisions": [
+        {
+          "what": "The receipt is its own test oracle.",
+          "why": "OCR output can't be judged by looking at it, but a receipt carries amounts that must add up. Every check uses that redundancy, so errors are caught without a second human pass."
+        },
+        {
+          "what": "Re-read before giving up.",
+          "why": "If the numbers don't reconcile, the image is OCR'd again with a black-and-white threshold, then raw, and the reading with the fewest errors wins. Many blur and lighting misreads fix themselves this way."
+        },
+        {
+          "what": "Repair only when proven.",
+          "why": "A unit price is corrected only if one character differs and the subtotal independently confirms the line amount. Anything else goes to a human as 'review'."
+        },
+        {
+          "what": "Rules for parsing, Decimal for money.",
+          "why": "Receipt layouts are few and regular, rules are auditable line by line, and floats have no place in totals."
+        },
+        {
+          "what": "Synthetic receipts for tests.",
+          "why": "A renderer with noise, blur and rotation lets CI run real OCR end to end without anyone's private receipts."
+        }
+      ],
+      "next": [
+        {
+          "what": "Multi-column invoice layouts.",
+          "why": "Wholesale and B2B invoices put quantity, rate and tax in columns; that needs table detection rather than line rules."
+        },
+        {
+          "what": "LLM fallback for unusual layouts.",
+          "why": "When rules find no items, a small model could propose a structure that the same arithmetic checks then accept or reject."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "21",
+          "source": "pytest (33 cases with parameters, including real Tesseract runs on synthetic receipts), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Review flags",
+          "value": "10",
+          "source": "receiptocr/parse.py flag codes (total, subtotal and item maths, missing total, unit-price repair, low confidence, unreadable GSTIN, missing date, no items, negative total)"
+        },
+        {
+          "label": "Sample receipts reconciled",
+          "value": "2 of 3",
+          "source": "examples/report.md: two synthetic receipts pass, the third has a planted wrong total and is flagged TOTAL_MISMATCH"
+        },
+        {
+          "label": "Python dependencies",
+          "value": "1",
+          "source": "pyproject.toml (Pillow; Tesseract is called through its CLI)"
+        }
+      ],
+      "aliases": [
+        "receiptocr",
+        "receipt",
+        "receipts",
+        "ocr",
+        "tesseract",
+        "expense",
+        "expense claims",
+        "bookkeeping",
+        "receipt scanning",
+        "bill scanning"
+      ]
+    },
+    {
       "slug": "iaclint",
       "name": "iaclint",
       "title": "IaC Misconfiguration Linter",
@@ -1922,6 +2013,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "receiptocr",
             "iaclint",
             "gstcheck",
             "salesforecast",
@@ -1960,6 +2052,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "receiptocr",
             "iaclint",
             "gstcheck",
             "salesforecast",
@@ -2056,6 +2149,13 @@
           "projects": [
             "salesforecast"
           ]
+        },
+        {
+          "name": "OCR and document understanding (Tesseract)",
+          "level": "evidenced",
+          "projects": [
+            "receiptocr"
+          ]
         }
       ]
     },
@@ -2091,6 +2191,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "receiptocr",
             "gstcheck",
             "contractcheck",
             "sparkdq",
@@ -2233,6 +2334,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "receiptocr",
             "iaclint",
             "gstcheck",
             "salesforecast",
