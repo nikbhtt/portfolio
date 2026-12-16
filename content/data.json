@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "llmcost",
+      "name": "llmcost",
+      "title": "LLM API Cost Tracker",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Turn raw LLM usage logs into spend by feature, model and user, a month-end forecast and budget alerts before the bill arrives.",
+      "blurb": "A dependency-free Python CLI that reads LLM usage logs (JSONL or CSV, nested usage objects included), prices every call with a dated rate table, and reports spend by day, model, feature and user. It forecasts month-end spend from a median run rate, raises budget, forecast, spike and unknown-model alerts, and can fail a CI job when spend crosses a line.",
+      "repo": "https://github.com/nikbhtt/llmcost",
+      "stack": [
+        "Python",
+        "Decimal money maths",
+        "JSONL and CSV",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Teams adding LLM features usually find out what they cost when the invoice lands. Usage is scattered across logs, prices change mid-month, cached tokens are billed differently, and one runaway feature can eat the budget in a day.",
+        "llmcost prices each call with the rate that was in force on that day, so a mid-month price change is billed correctly. On the bundled sample of 25,041 calls it reports 41.27 spent so far, a forecast of 72.29 against an 80 budget, a support-bot feature heading over its own budget, a 3.3x spike on 14 Dec and a critical alert for a model with no price."
+      ],
+      "decisions": [
+        {
+          "what": "Money is Decimal, never float.",
+          "why": "Fractions of a cent per call add up across tens of thousands of calls; Decimal keeps totals exact and reconcilable."
+        },
+        {
+          "what": "Forecast from a median run rate by default.",
+          "why": "A single spike day inflates a mean and sets off false forecast alarms; the median reflects normal spend, and --method mean is there when wanted."
+        },
+        {
+          "what": "Rates carry an effective date.",
+          "why": "Providers change prices; each call is billed at the price valid on its day, not today's."
+        },
+        {
+          "what": "An unpriced model is a critical alert.",
+          "why": "Silently treating unknown usage as free is how costs go missing."
+        }
+      ],
+      "next": [
+        {
+          "what": "Per-team chargeback reports.",
+          "why": "Finance usually wants spend split by cost centre, not by feature name."
+        },
+        {
+          "what": "Read usage straight from provider usage exports.",
+          "why": "Saves a logging step for teams that do not log every call themselves."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "16",
+          "source": "pytest (21 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Alert types",
+          "value": "4",
+          "source": "budget, forecast, spike and unknown model (llmcost/analyze.py)"
+        },
+        {
+          "label": "Sample calls analysed",
+          "value": "25,041",
+          "source": "examples/make_sample.py (seeded, 1 to 16 Dec)"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "llmcost",
+        "llm cost",
+        "token cost",
+        "openai cost",
+        "ai spend",
+        "finops",
+        "budget alerts",
+        "cost forecast",
+        "llm billing"
+      ]
+    },
+    {
       "slug": "dockerlint",
       "name": "dockerlint",
       "title": "Dockerfile Hardening Linter",
@@ -2098,6 +2184,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "llmcost",
             "dockerlint",
             "receiptocr",
             "iaclint",
@@ -2138,6 +2225,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "llmcost",
             "dockerlint",
             "receiptocr",
             "iaclint",
@@ -2243,6 +2331,13 @@
           "projects": [
             "receiptocr"
           ]
+        },
+        {
+          "name": "LLM cost tracking, budgets and forecasting",
+          "level": "evidenced",
+          "projects": [
+            "llmcost"
+          ]
         }
       ]
     },
@@ -2278,6 +2373,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "llmcost",
             "receiptocr",
             "gstcheck",
             "contractcheck",
@@ -2424,6 +2520,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "llmcost",
             "dockerlint",
             "receiptocr",
             "iaclint",
