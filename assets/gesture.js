@@ -41,7 +41,12 @@
     '.gx-panel,.gx-invite{position:fixed;left:1.25rem;bottom:1.25rem;z-index:61;width:236px;border-radius:16px;',
     ' border:1px solid color-mix(in srgb,var(--accent) 40%,var(--rule));background:color-mix(in srgb,var(--raised) 94%,transparent);color:var(--ink);',
     ' box-shadow:0 10px 30px -12px rgba(0,0,0,.55),0 0 24px -10px var(--bright);backdrop-filter:blur(10px);font:var(--s-sm)/1.45 var(--sans);overflow:hidden}',
-    '.gx-panel[hidden],.gx-invite[hidden]{display:none}',
+    '.gx-panel[hidden],.gx-invite[hidden],.gx-pill[hidden]{display:none}',
+    '.gx-pill{position:fixed;left:1.25rem;bottom:1.25rem;z-index:61;display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .7rem .4rem .5rem;border-radius:999px;',
+    ' border:1px solid var(--rule-strong);background:color-mix(in srgb,var(--raised) 88%,transparent);color:var(--soft);font:600 var(--s-2xs)/1 var(--sans);',
+    ' cursor:pointer;opacity:.8;backdrop-filter:blur(8px);transition:opacity .2s,color .2s,border-color .2s}',
+    '.gx-pill:hover,.gx-pill:focus-visible{opacity:1;color:var(--accent);border-color:var(--accent)}',
+    '.gx-pill svg{width:16px;height:16px}',
     '.gx-view{position:relative;aspect-ratio:4/3;background:#000}',
     '.gx-view video,.gx-view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}',
     '.gx-view video{opacity:.55}',
@@ -63,7 +68,7 @@
     '.gx-toast.on{opacity:1}',
     /* style.css makes every body child position:relative;z-index:1, so restate these with a stronger selector */
     'body>.gx-cursor:not(#sky){position:fixed;z-index:9999}body>.gx-toast:not(#sky){position:fixed;z-index:9998}',
-    'body>.gx-panel:not(#sky),body>.gx-invite:not(#sky){position:fixed;z-index:61}body>.gx-live:not(#sky){position:absolute}',
+    'body>.gx-panel:not(#sky),body>.gx-invite:not(#sky),body>.gx-pill:not(#sky){position:fixed;z-index:61}body>.gx-live:not(#sky){position:absolute}',
     '@media (max-width:640px){.gx-panel{width:168px;left:.75rem;bottom:.75rem}.gx-help{display:none}.gx-invite{left:.75rem;right:.75rem;bottom:5rem;width:auto}}'
   ].join('\n');
   var st = document.createElement('style'); st.id = 'gx-style'; st.textContent = css; document.head.appendChild(st);
@@ -102,7 +107,11 @@
     '<h2>' + HAND.replace('<svg', '<svg width="18" height="18"') + 'Browse with your hands</h2>' +
     '<p>Allow the camera and move, click and scroll this site with hand gestures. Tracking runs in your browser; no video is recorded or sent.</p>' +
     '<div class="gx-acts"><button type="button" class="gx-go">Turn on camera</button><button type="button" class="gx-no">Not now</button></div>';
-  [cursor, toast, live, panel, invite].forEach(function (n) { document.body.appendChild(n); });
+  var pill = document.createElement('button');
+  pill.type = 'button'; pill.className = 'gx-pill'; pill.hidden = true;
+  pill.setAttribute('aria-label', 'Turn on hand gestures (uses your camera)');
+  pill.innerHTML = HAND + '<span>Gestures</span>';
+  [cursor, toast, live, panel, invite, pill].forEach(function (n) { document.body.appendChild(n); });
 
   var video = panel.querySelector('video'), cv = panel.querySelector('canvas'), cx = cv.getContext('2d');
   var stateEl = panel.querySelector('.gx-state'), help = panel.querySelector('.gx-help'), hb = panel.querySelector('.gx-hb');
@@ -110,7 +119,10 @@
   hb.addEventListener('click', function () { help.hidden = !help.hidden; hb.setAttribute('aria-expanded', String(!help.hidden)); ls('gx-help', help.hidden ? 'closed' : null); });
   panel.querySelector('.gx-stop').addEventListener('click', function () { stop(true); });
   invite.querySelector('.gx-go').addEventListener('click', function () { invite.hidden = true; ls('gx-invite', 'done'); start(); });
-  invite.querySelector('.gx-no').addEventListener('click', function () { invite.hidden = true; ls('gx-invite', 'no'); btn.focus(); });
+  invite.querySelector('.gx-no').addEventListener('click', function () { invite.hidden = true; ls('gx-invite', 'no'); syncPill(); pill.focus(); });
+  pill.addEventListener('click', function () { ls('gx-invite', 'done'); start(); });
+  // The small "Gestures" pill is the way back in whenever the camera is off and nothing else is showing.
+  function syncPill() { pill.hidden = !supported || running || starting || !panel.hidden || !invite.hidden; }
   btn.addEventListener('click', function () { if (running || starting) stop(true); else { invite.hidden = true; ls('gx-invite', 'done'); start(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (running || starting) && !document.querySelector('.sirena-dock.open')) stop(true); });
 
@@ -124,7 +136,7 @@
   function start() {
     if (!supported) { panel.hidden = false; say('Camera not available here'); return; }
     if (!window.isSecureContext) { panel.hidden = false; say('Needs HTTPS for camera'); return; }
-    starting = true; panel.hidden = false; btn.setAttribute('aria-pressed', 'true'); say('Waiting for camera…');
+    starting = true; panel.hidden = false; invite.hidden = true; syncPill(); btn.setAttribute('aria-pressed', 'true'); say('Waiting for camera…');
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
       .then(function (s) {
         stream = s; video.srcObject = s; return video.play();
@@ -168,7 +180,7 @@
   function stop(byUser) {
     cancelAnimationFrame(raf); running = false; starting = false; stopStream(); releasePinch(false); setHover(null);
     cursor.className = 'gx-cursor'; panel.hidden = true; btn.setAttribute('aria-pressed', 'false');
-    ss('gx', null); if (byUser) { flash('Gestures off'); btn.focus(); }
+    ss('gx', null); syncPill(); if (byUser) { flash('Gestures off'); pill.focus(); }
   }
 
   /* ---------- per-frame ---------- */
@@ -341,6 +353,8 @@
     // Same tab, next page: start again. Browsers that remember the permission start without asking.
     start();
   } else if (!ls('gx-invite') && window.isSecureContext) {
-    setTimeout(function () { if (!running && !starting) invite.hidden = false; }, 1800);
+    setTimeout(function () { if (!running && !starting) { invite.hidden = false; syncPill(); } }, 1800);
+  } else {
+    syncPill();
   }
 })();
