@@ -38,6 +38,177 @@
   },
   "projects": [
     {
+      "slug": "iaclint",
+      "name": "iaclint",
+      "title": "IaC Misconfiguration Linter",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Catch public buckets, open SSH, public databases, privileged pods and admin-everything IAM in Kubernetes YAML and Terraform plans, before they ship.",
+      "blurb": "A Python CLI that reads Kubernetes manifests and Terraform plan JSON and reports 19 kinds of risky settings, each with a severity, the exact resource and a one-line fix. It writes text, JSON or SARIF for GitHub code scanning, fails CI at a chosen severity, and supports written-down exceptions through an ignore file or an inline annotation.",
+      "repo": "https://github.com/nikbhtt/iaclint",
+      "stack": [
+        "Python",
+        "PyYAML",
+        "Terraform plan JSON",
+        "Kubernetes",
+        "SARIF 2.1.0",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most cloud incidents trace back to a setting someone forgot rather than a clever attack: an S3 bucket left public, SSH open to 0.0.0.0/0, a database marked publicly accessible, a container running privileged with the Docker socket mounted, or an IAM policy that allows every action. These are easy to spot in a pull request, but only if something points at them.",
+        "iaclint points at them. It walks Pods, Deployments, StatefulSets, DaemonSets, Jobs and CronJobs (including init containers) against the Pod Security Standards, and reads the resolved values in a Terraform plan, including child modules, for public storage, open ingress, unencrypted storage, over-broad IAM and IMDSv1. On the bundled risky examples it reports 18 findings; the hardened versions report none."
+      ],
+      "decisions": [
+        {
+          "what": "Scan the plan, not the .tf files.",
+          "why": "Variables, modules, count and for_each are already resolved in `terraform show -json`, so the checked values are the ones that will be applied, and no HCL parser is needed."
+        },
+        {
+          "what": "Severity follows real exposure.",
+          "why": "Port 443 to the internet is normal, port 22 is high and all ports is critical; a hostPath to the Docker socket is critical while an app log folder is medium."
+        },
+        {
+          "what": "Every finding carries a fix.",
+          "why": "A reviewer can act on 'set allowPrivilegeEscalation: false' straight away; a bare rule ID just slows the review down."
+        },
+        {
+          "what": "Exceptions are written down, never silent.",
+          "why": "Accepted risks go in an ignore file with a reason or an inline annotation, and suppressed findings are still counted in the summary."
+        }
+      ],
+      "next": [
+        {
+          "what": "Azure and GCP rule packs.",
+          "why": "Public storage accounts, open NSGs and public Cloud SQL are the same mistakes on other clouds."
+        },
+        {
+          "what": "Helm chart rendering.",
+          "why": "Most Kubernetes YAML arrives through Helm; rendering templates first would cover it without extra setup."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "18",
+          "source": "pytest (26 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Misconfiguration rules",
+          "value": "19",
+          "source": "iaclint/report.py (12 Kubernetes, 7 Terraform/AWS)"
+        },
+        {
+          "label": "Findings on the risky examples",
+          "value": "18",
+          "source": "examples/ (4 critical, 7 high, 4 medium, 3 low; hardened versions report 0)"
+        },
+        {
+          "label": "Output formats",
+          "value": "3",
+          "source": "iaclint/report.py (text, JSON, SARIF 2.1.0)"
+        }
+      ],
+      "aliases": [
+        "iaclint",
+        "iac linter",
+        "terraform security",
+        "kubernetes security",
+        "misconfiguration",
+        "cloud security",
+        "sarif",
+        "pod security"
+      ]
+    },
+    {
+      "slug": "gstcheck",
+      "name": "gstcheck",
+      "title": "GST Invoice Validator",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Catch GST invoice mistakes before filing: mistyped GSTINs, CGST/SGST on an inter-state sale, wrong tax maths, old rate slabs and duplicate invoice numbers.",
+      "blurb": "A dependency-free Python CLI and library that reads invoice lines from CSV or Excel and lists every problem a GST return or the buyer's GSTR-2B would trip over. It checks GSTIN check digits, place of supply, tax type, tax amounts, date-aware rate slabs, HSN/SAC codes, invoice numbering and totals, and reports them as Markdown, CSV or JSON with a CI-friendly exit code.",
+      "repo": "https://github.com/nikbhtt/gstcheck",
+      "stack": [
+        "Python (standard library)",
+        "pandas (optional, for Excel)",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small businesses and their accountants in India lose hours every month to the same invoice errors: a mistyped GSTIN, CGST and SGST charged where IGST was due, a tax amount that doesn't match the rate, a 12% rate used after the September 2025 slab change, or the same invoice number used twice in a year. They surface later as rejected returns and lost input tax credit.",
+        "gstcheck finds them before upload. It validates the base-36 GSTIN check digit (so a single-character typo is caught), compares supplier state with place of supply to decide between CGST+SGST and IGST, recomputes tax with a rupee rounding tolerance, and checks rates against the slabs in force on each invoice date. On the bundled sample with planted mistakes it reports 10 errors and 1 warning; the clean sample passes."
+      ],
+      "decisions": [
+        {
+          "what": "Rates depend on the invoice date.",
+          "why": "Slabs changed on 22 Sep 2025, so invoices before that are checked against the old slabs and historical data doesn't raise false alarms."
+        },
+        {
+          "what": "Errors and warnings are separate.",
+          "why": "Errors are what a return would reject; warnings such as a 4-digit SAC need a human look. --strict turns warnings into failures for teams that want a clean file."
+        },
+        {
+          "what": "Tolerance in rupees, not percent.",
+          "why": "Invoice totals are usually rounded to the nearest rupee, so a ₹1 default avoids noise without hiding real mistakes."
+        },
+        {
+          "what": "Offline and dependency-free.",
+          "why": "It runs anywhere an accounting export lands. Whether a valid GSTIN is still active needs the GST portal through a GSP, which is kept out of scope."
+        }
+      ],
+      "next": [
+        {
+          "what": "E-invoice JSON (IRN schema) input.",
+          "why": "Validating the payload before it goes to the IRP catches the same errors at the point of generation."
+        },
+        {
+          "what": "GSTR-2B reconciliation.",
+          "why": "Matching purchase invoices against the buyer's 2B is the other half of protecting input tax credit."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest (28 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Invoice checks",
+          "value": "16",
+          "source": "gstcheck/validate.py issue codes (GSTIN, place of supply, tax type, tax maths, rate, HSN/SAC, numbering, duplicates, totals and data hygiene)"
+        },
+        {
+          "label": "Problems found in the messy sample",
+          "value": "11",
+          "source": "examples/messy_report.md (10 errors, 1 warning on 8 synthetic invoice lines)"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml (pandas only as an optional extra for Excel)"
+        }
+      ],
+      "aliases": [
+        "gstcheck",
+        "gst",
+        "gstin",
+        "gst invoice",
+        "gstr-1",
+        "input tax credit",
+        "hsn",
+        "igst",
+        "cgst",
+        "india tax"
+      ]
+    },
+    {
       "slug": "salesforecast",
       "name": "salesforecast",
       "title": "Backtested Sales Forecaster",
@@ -1734,14 +1905,6 @@
   ],
   "planned": [
     {
-      "slug": "iac-misconfig-linter",
-      "title": "Infrastructure-as-code misconfiguration linter",
-      "areas": [
-        "security"
-      ],
-      "why": "Public storage buckets, 0.0.0.0/0 ingress and privileged containers are usually written into Terraform or Kubernetes YAML long before they reach production; catching them at review time is far cheaper."
-    },
-    {
       "slug": "phishing-url-classifier",
       "title": "Explainable phishing URL classifier",
       "areas": [
@@ -1749,14 +1912,6 @@
         "security"
       ],
       "why": "Help desks and mail filters need a fast first opinion on suspicious links, with the reasons shown so a person can trust or overrule it."
-    },
-    {
-      "slug": "gst-invoice-validator",
-      "title": "GST invoice validator",
-      "areas": [
-        "data"
-      ],
-      "why": "Wrong GSTINs, HSN codes or tax maths on Indian invoices cause rejected input-tax credit; checking a batch before filing avoids it."
     }
   ],
   "skills": [
@@ -1767,6 +1922,8 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "iaclint",
+            "gstcheck",
             "salesforecast",
             "headercheck",
             "contractcheck",
@@ -1803,6 +1960,8 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "iaclint",
+            "gstcheck",
             "salesforecast",
             "headercheck",
             "contractcheck",
@@ -1932,6 +2091,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "gstcheck",
             "contractcheck",
             "sparkdq",
             "invoice-extractor",
@@ -1954,6 +2114,13 @@
           "level": "evidenced",
           "projects": [
             "contractcheck"
+          ]
+        },
+        {
+          "name": "GST invoice validation (GSTIN checksum, tax rules)",
+          "level": "evidenced",
+          "projects": [
+            "gstcheck"
           ]
         }
       ]
@@ -1981,6 +2148,7 @@
           "name": "SARIF and CI security gates",
           "level": "evidenced",
           "projects": [
+            "iaclint",
             "depaudit",
             "secretscan"
           ]
@@ -2035,6 +2203,13 @@
           "projects": [
             "headercheck"
           ]
+        },
+        {
+          "name": "Cloud and Kubernetes config hardening",
+          "level": "evidenced",
+          "projects": [
+            "iaclint"
+          ]
         }
       ]
     },
@@ -2058,6 +2233,8 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "iaclint",
+            "gstcheck",
             "salesforecast",
             "headercheck",
             "contractcheck",
