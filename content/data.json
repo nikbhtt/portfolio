@@ -38,6 +38,91 @@
   },
   "projects": [
     {
+      "slug": "dockerlint",
+      "name": "dockerlint",
+      "title": "Dockerfile Hardening Linter",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Catch root containers, secrets baked into images, curl-pipe-to-shell installs and unpinned base images before a Dockerfile is merged.",
+      "blurb": "A dependency-free Python CLI that reads Dockerfiles and Containerfiles, including multi-stage builds and line continuations, and reports 14 kinds of risky instructions, each with a severity, the line and a one-line fix. It writes text, JSON or SARIF for GitHub code scanning, fails CI at a chosen severity and ships as a pre-commit hook.",
+      "repo": "https://github.com/nikbhtt/dockerlint",
+      "stack": [
+        "Python",
+        "Docker",
+        "SARIF 2.1.0",
+        "pre-commit",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Container images often leak risk through a handful of habits: the final stage still runs as root, an API key sits in an ENV or ARG line and ends up in the image history, an installer is piped from curl straight into sh, or the base image floats on :latest so builds change without anyone noticing.",
+        "dockerlint parses each instruction the way Docker does (escape directive, continuations, stage aliases) and checks only the final stage for runtime issues such as USER and HEALTHCHECK. On the bundled risky Dockerfile it reports 12 findings; the hardened version with a .dockerignore reports none."
+      ],
+      "decisions": [
+        {
+          "what": "No dependencies at all.",
+          "why": "A security gate that pulls a dozen packages is itself a supply-chain risk; the standard library is enough to parse a Dockerfile."
+        },
+        {
+          "what": "Judge the final stage for runtime rules.",
+          "why": "A builder stage running as root is normal; only the stage that becomes the shipped image needs a non-root USER."
+        },
+        {
+          "what": "Every finding carries a fix.",
+          "why": "'Add USER 10001 after installing packages' is something a reviewer can apply immediately."
+        },
+        {
+          "what": "Exceptions are inline and visible.",
+          "why": "A '# dockerlint ignore=DL003' comment documents an accepted risk right where it lives, instead of a hidden global switch."
+        }
+      ],
+      "next": [
+        {
+          "what": "Check base images against a vulnerability feed.",
+          "why": "Pinning a tag says nothing about whether that image has known CVEs."
+        },
+        {
+          "what": "Rule for COPY of whole build contexts without .dockerignore entries for .env files.",
+          "why": "Copying a local .env into an image is one of the most common real secret leaks."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest (30 cases with parameters), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Hardening rules",
+          "value": "14",
+          "source": "dockerlint/rules.py (DL001 to DL014)"
+        },
+        {
+          "label": "Findings on the risky example",
+          "value": "12",
+          "source": "examples/bad/Dockerfile (6 high, 4 medium, 2 low; the hardened example reports 0)"
+        },
+        {
+          "label": "Runtime dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "dockerlint",
+        "dockerfile",
+        "docker security",
+        "container security",
+        "hadolint",
+        "devsecops",
+        "sarif",
+        "container hardening"
+      ]
+    },
+    {
       "slug": "receiptocr",
       "name": "receiptocr",
       "title": "Receipt OCR Pipeline",
@@ -2013,6 +2098,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "dockerlint",
             "receiptocr",
             "iaclint",
             "gstcheck",
@@ -2052,6 +2138,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "dockerlint",
             "receiptocr",
             "iaclint",
             "gstcheck",
@@ -2233,6 +2320,7 @@
           "name": "Secret detection",
           "level": "evidenced",
           "projects": [
+            "dockerlint",
             "outputguard",
             "secretscan"
           ]
@@ -2249,6 +2337,7 @@
           "name": "SARIF and CI security gates",
           "level": "evidenced",
           "projects": [
+            "dockerlint",
             "iaclint",
             "depaudit",
             "secretscan"
@@ -2306,9 +2395,10 @@
           ]
         },
         {
-          "name": "Cloud and Kubernetes config hardening",
+          "name": "Cloud, container and Kubernetes config hardening",
           "level": "evidenced",
           "projects": [
+            "dockerlint",
             "iaclint"
           ]
         }
@@ -2334,6 +2424,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "dockerlint",
             "receiptocr",
             "iaclint",
             "gstcheck",
