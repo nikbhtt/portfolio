@@ -38,6 +38,91 @@
   },
   "projects": [
     {
+      "slug": "schemadrift",
+      "name": "schemadrift",
+      "title": "Schema Drift Detector",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Stop a daily data load when the upstream file quietly changed shape: renamed or dropped columns, type changes, empty columns and new duplicates.",
+      "blurb": "A dependency-free Python CLI that snapshots each CSV, SQLite or parquet drop (inferred types, null rates, uniqueness, row count), compares it with the last good snapshot, and grades every change as breaking, warning or info. It exits non-zero so a scheduler or CI job halts the load, keeps the last good baseline when a drop fails, and can write a Slack or Teams alert payload.",
+      "repo": "https://github.com/nikbhtt/schemadrift",
+      "stack": [
+        "Python",
+        "stdlib csv and sqlite3",
+        "pyarrow (optional)",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Pipelines rarely fail loudly. An upstream team renames customer_id to customerId, drops a column, or a form change leaves email empty, and the load still succeeds while reports go wrong for days.",
+        "On the bundled two-day synthetic orders export with six planted changes, schemadrift reports all six with the right severity: a rename and a dropped column as breaking, an email null spike, duplicate order IDs and PIN codes turning into strings as warnings, and a new coupon column as info."
+      ],
+      "decisions": [
+        {
+          "what": "Its own type inference instead of pandas.",
+          "why": "CSV has no types and pandas guesses differ by version. Values are typed on a small lattice, so CSV and SQLite snapshots compare cleanly, and leading-zero values such as PIN codes stay strings."
+        },
+        {
+          "what": "Conservative rename detection.",
+          "why": "A dropped and an added column are paired only with the same type and a name similarity of at least 0.75, best match first, so unrelated columns are never merged."
+        },
+        {
+          "what": "Severity by downstream impact.",
+          "why": "integer to float is safe, a widening to string keeps values but breaks numeric loaders, and a narrowing or dropped column is breaking. --fail-on picks the level that stops the job."
+        },
+        {
+          "what": "Failing drops never become the baseline.",
+          "why": "check stores a snapshot only when the drop passes, so tomorrow is still compared with the last good shape unless --keep-on-fail is given."
+        }
+      ],
+      "next": [
+        {
+          "what": "Value-range and category drift.",
+          "why": "Schema checks miss a currency column switching from rupees to paise; distribution checks catch that."
+        },
+        {
+          "what": "Data-contract file.",
+          "why": "Let teams pin required columns and types in YAML and review changes in pull requests."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "18",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Planted changes found",
+          "value": "6 / 6",
+          "source": "schemadrift diff on examples/make_drops.py output (2 x 5,000 rows)"
+        },
+        {
+          "label": "Change types graded",
+          "value": "9",
+          "source": "dropped, renamed, added, type narrowed/widened, null spike, lost uniqueness, reordered, row drop"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml; pyarrow only for parquet"
+        }
+      ],
+      "aliases": [
+        "schemadrift",
+        "schema drift",
+        "schema change detection",
+        "data contract",
+        "schema evolution",
+        "column rename detection",
+        "data quality",
+        "pipeline monitoring",
+        "csv schema check"
+      ]
+    },
+    {
       "slug": "docrouter",
       "name": "docrouter",
       "title": "Document Router",
@@ -2447,6 +2532,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "schemadrift",
             "docrouter",
             "sigmatest",
             "neardup",
@@ -2491,6 +2577,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "schemadrift",
             "docrouter",
             "sigmatest",
             "neardup",
@@ -2644,6 +2731,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "schemadrift",
             "neardup",
             "llmcost",
             "receiptocr",
@@ -2669,6 +2757,7 @@
           "name": "Data contracts and schema evolution",
           "level": "evidenced",
           "projects": [
+            "schemadrift",
             "contractcheck"
           ]
         },
@@ -2807,6 +2896,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "schemadrift",
             "docrouter",
             "sigmatest",
             "neardup",
