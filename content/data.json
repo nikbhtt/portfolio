@@ -38,6 +38,90 @@
   },
   "projects": [
     {
+      "slug": "mailauthaudit",
+      "name": "mailauthaudit",
+      "title": "Email Authentication Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Find the SPF, DKIM and DMARC mistakes that let attackers spoof a company's domain or send its real mail to spam, from DNS records alone.",
+      "blurb": "A dependency-free Python CLI that reads a DNS zone file, JSON or CSV export, audits every mail domain's SPF, DMARC and DKIM records against the RFCs, counts SPF DNS lookups the way receivers do, and grades each domain A to F with a plain fix for every finding. It exits non-zero so a CI job can block a bad DNS change before it goes live.",
+      "repo": "https://github.com/nikbhtt/mailauthaudit",
+      "stack": [
+        "Python",
+        "stdlib DER key parsing",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small companies often add one more include to SPF for a new email tool, leave DMARC at p=none for years, or keep a 512-bit DKIM key. Mail then lands in spam or the domain can be spoofed, and nobody notices until a customer is phished.",
+        "On the bundled example zone with three domains, mailauthaudit grades acme-mail F (12 SPF lookups against a limit of 10, a 512-bit DKIM key, DMARC at p=none), the parked domain C because it can still be spoofed, and acme-retail A."
+      ],
+      "decisions": [
+        {
+          "what": "Works offline from exported records.",
+          "why": "Teams can audit a zone file or a DNS provider export in CI without network access, and the same records give the same grade every time."
+        },
+        {
+          "what": "SPF lookups counted like a receiver.",
+          "why": "include, a, mx, ptr, exists and redirect each count, nested includes are followed, and a loop is cut per path, so the count matches the RFC 7208 limit of 10 that causes permerror."
+        },
+        {
+          "what": "DKIM key size read from the key itself.",
+          "why": "The public key is parsed from its DER bytes, so a 512 or 1024-bit key is flagged without trusting any label in the record."
+        },
+        {
+          "what": "Parked domains get a null-SPF fix.",
+          "why": "A domain with no MX should publish v=spf1 -all and p=reject, which is the most common gap attackers use."
+        }
+      ],
+      "next": [
+        {
+          "what": "Live DNS mode.",
+          "why": "Resolve records directly for teams without a zone export, with the offline mode kept for CI."
+        },
+        {
+          "what": "DMARC aggregate report parsing.",
+          "why": "Show which senders still fail before moving DMARC to quarantine or reject."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "SPF lookups caught",
+          "value": "12 / 10",
+          "source": "acme-mail in examples/acme.zone, over the RFC 7208 limit"
+        },
+        {
+          "label": "Example domains graded",
+          "value": "A, C, F",
+          "source": "mailauthaudit examples/acme.zone"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "mailauthaudit",
+        "email authentication",
+        "spf",
+        "dkim",
+        "dmarc",
+        "email spoofing",
+        "dns audit",
+        "spf lookup limit",
+        "email deliverability"
+      ]
+    },
+    {
       "slug": "schemadrift",
       "name": "schemadrift",
       "title": "Schema Drift Detector",
@@ -2561,7 +2645,8 @@
             "sqlguard",
             "api-ingest-duckdb",
             "csv-recon-pipeline",
-            "pdf-qa-rag"
+            "pdf-qa-rag",
+            "mailauthaudit"
           ]
         },
         {
@@ -2606,7 +2691,8 @@
             "sqlguard",
             "api-ingest-duckdb",
             "csv-recon-pipeline",
-            "pdf-qa-rag"
+            "pdf-qa-rag",
+            "mailauthaudit"
           ]
         }
       ]
@@ -2873,6 +2959,13 @@
           "projects": [
             "sigmatest"
           ]
+        },
+        {
+          "name": "Email authentication (SPF, DKIM, DMARC)",
+          "level": "evidenced",
+          "projects": [
+            "mailauthaudit"
+          ]
         }
       ]
     },
@@ -2925,7 +3018,8 @@
             "sqlguard",
             "api-ingest-duckdb",
             "csv-recon-pipeline",
-            "pdf-qa-rag"
+            "pdf-qa-rag",
+            "mailauthaudit"
           ]
         },
         {
