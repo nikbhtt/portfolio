@@ -38,6 +38,94 @@
   },
   "projects": [
     {
+      "slug": "docrouter",
+      "name": "docrouter",
+      "title": "Document Router",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Sort a shared inbox automatically: invoices, contracts, resumes, ID proofs and bank statements go to the right folder, and anything unclear goes to a person.",
+      "blurb": "A Python CLI that trains a TF-IDF and logistic regression model from folders of example documents, reads text, HTML and email files, and explains each prediction with the words that drove it. Routing is a dry run by default; files below a confidence threshold, near-empty files, exact duplicates and unsupported types each get their own folder, and every decision is logged to CSV.",
+      "repo": "https://github.com/nikbhtt/docrouter",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "TF-IDF",
+        "Logistic regression",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Accounts and HR desks open attachments all day just to decide where they belong. Most of those calls are easy, but a wrongly filed ID proof or contract is costly, so a useful tool has to know when it is unsure.",
+        "On a seeded synthetic corpus of 600 documents with OCR-style typos and fragments, the held-out accuracy is 0.987. At the default 0.6 threshold, 94.7% of test documents are routed automatically and all of those are correct; the rest go to a review folder."
+      ],
+      "decisions": [
+        {
+          "what": "A review queue instead of forced answers.",
+          "why": "A filing mistake costs more than a manual look, so the threshold trades coverage for precision and the evaluation reports both."
+        },
+        {
+          "what": "Words only, never numbers.",
+          "why": "The tokenizer keeps alphabetic tokens only, so ID numbers, account numbers and amounts never become features or show up in an explanation."
+        },
+        {
+          "what": "Model stored as JSON, not pickle.",
+          "why": "Loading a pickle can run arbitrary code. The JSON model is checked for consistency on load and can be diffed in git."
+        },
+        {
+          "what": "Dry run by default, never overwrite.",
+          "why": "Routing prints the plan first; files are copied unless --move is given, and name clashes get a suffix."
+        }
+      ],
+      "next": [
+        {
+          "what": "OCR front end for scanned PDFs and photos.",
+          "why": "Most real inboxes contain scans, which are text-free until OCR runs."
+        },
+        {
+          "what": "Learn from review decisions.",
+          "why": "Files a person sorts out of the review folder are the best new training examples."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "13",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Held-out accuracy",
+          "value": "0.987",
+          "source": "docrouter evaluate on the seeded 600-document synthetic corpus (150 test)"
+        },
+        {
+          "label": "Auto-routed / correct",
+          "value": "94.7% / 100%",
+          "source": "test documents at or above the 0.6 confidence threshold"
+        },
+        {
+          "label": "Document types",
+          "value": "5",
+          "source": "invoice, contract, resume, ID proof, bank statement in examples/make_corpus.py"
+        }
+      ],
+      "aliases": [
+        "docrouter",
+        "document router",
+        "document classification",
+        "document classifier",
+        "inbox sorting",
+        "invoice classification",
+        "tfidf",
+        "logistic regression",
+        "explainable ai",
+        "document routing"
+      ]
+    },
+    {
       "slug": "sigmatest",
       "name": "sigmatest",
       "title": "Detection Rule Tester",
@@ -2359,6 +2447,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "docrouter",
             "sigmatest",
             "neardup",
             "llmcost",
@@ -2402,6 +2491,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "docrouter",
             "sigmatest",
             "neardup",
             "llmcost",
@@ -2480,6 +2570,7 @@
           "name": "Text classification (scikit-learn)",
           "level": "evidenced",
           "projects": [
+            "docrouter",
             "mailtriage"
           ]
         },
@@ -2487,6 +2578,7 @@
           "name": "Document extraction (PDF, LLM fallback)",
           "level": "evidenced",
           "projects": [
+            "docrouter",
             "invoice-extractor"
           ]
         },
@@ -2715,6 +2807,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "docrouter",
             "sigmatest",
             "neardup",
             "llmcost",
