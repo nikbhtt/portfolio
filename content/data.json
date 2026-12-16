@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "sigmatest",
+      "name": "sigmatest",
+      "title": "Detection Rule Tester",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-16",
+      "tagline": "Unit tests for detection rules: prove each rule catches the attack it was written for and stays quiet on normal activity, before it reaches the SIEM.",
+      "blurb": "A Python CLI that loads Sigma-style YAML rules, runs named match and no_match log events against them and reports failures like a test suite, with JUnit output for CI. It also flags rules with no tests, selections that never fire in any test (usually a mistyped field), tests pointing at deleted rules, unused or undefined selections, and missing ATT&CK tags, and it can scan a JSONL log to count hits per rule.",
+      "repo": "https://github.com/nikbhtt/sigmatest",
+      "stack": [
+        "Python",
+        "PyYAML",
+        "Sigma rules",
+        "MITRE ATT&CK",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Detection rules usually get tested by waiting: a typo in a field name or a filter that is too wide only shows up when a real attack goes unnoticed or the alert queue floods. Code gets unit tests before release; rules rarely do.",
+        "The repo ships 8 example rules across Windows process creation, Linux sshd and AWS CloudTrail (8 ATT&CK techniques) with 32 test cases, all passing in CI. Scanning a generated log of 2,000 events with 8 planted attacks flags exactly those 8 and nothing else."
+      ],
+      "decisions": [
+        {
+          "what": "Test both sides of every rule.",
+          "why": "A rule that matches everything passes every match case, so no_match cases are what catch noisy rules. One-sided tests are reported as a warning."
+        },
+        {
+          "what": "Report selections that never fire.",
+          "why": "If a selection is false in every test event, either the tests are thin or a field name is wrong; both are worth knowing before deployment."
+        },
+        {
+          "what": "Write my own small matcher instead of a SIEM backend.",
+          "why": "Tests run in milliseconds with one dependency, so they fit in any CI job. Converting rules to vendor queries is left to existing tools."
+        },
+        {
+          "what": "Rules and test cases written from scratch.",
+          "why": "The examples describe behaviour in plain words and use documentation IP ranges, so the repo carries no third-party rule content."
+        }
+      ],
+      "next": [
+        {
+          "what": "Field mapping profiles.",
+          "why": "The same rule could then be tested against Sysmon, Windows Security and EDR field names."
+        },
+        {
+          "what": "Replay real exported logs as no_match fixtures.",
+          "why": "A day of normal production logs is the best false-positive test there is."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Rule test cases",
+          "value": "32 / 32 pass",
+          "source": "sigmatest test examples/rules --tests examples/rule_tests"
+        },
+        {
+          "label": "ATT&CK techniques covered",
+          "value": "8",
+          "source": "attack.tNNNN tags on the example rules"
+        },
+        {
+          "label": "Sample scan",
+          "value": "8 of 8 planted, 0 false hits",
+          "source": "2,000-event log from examples/make_events.py"
+        }
+      ],
+      "aliases": [
+        "sigmatest",
+        "sigma",
+        "sigma rules",
+        "detection rules",
+        "detection engineering",
+        "detection as code",
+        "siem",
+        "att&ck",
+        "mitre",
+        "rule testing",
+        "threat detection"
+      ]
+    },
+    {
       "slug": "neardup",
       "name": "neardup",
       "title": "Near-Duplicate Finder",
@@ -2270,6 +2359,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "sigmatest",
             "neardup",
             "llmcost",
             "dockerlint",
@@ -2312,6 +2402,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "sigmatest",
             "neardup",
             "llmcost",
             "dockerlint",
@@ -2539,6 +2630,7 @@
           "name": "Log-based threat detection",
           "level": "evidenced",
           "projects": [
+            "sigmatest",
             "alertdigest",
             "log-anomaly-detector"
           ]
@@ -2593,6 +2685,13 @@
             "dockerlint",
             "iaclint"
           ]
+        },
+        {
+          "name": "Detection-as-code (Sigma rule testing)",
+          "level": "evidenced",
+          "projects": [
+            "sigmatest"
+          ]
         }
       ]
     },
@@ -2616,6 +2715,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "sigmatest",
             "neardup",
             "llmcost",
             "dockerlint",
