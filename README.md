@@ -38,3 +38,13 @@ Design approach adapted from a public portfolio build guide (structure, honesty 
 
 - **Projects** is a bookshelf: each project is a book; resting on a spine for 120ms (or clicking it) opens the cover. Covers have no images: a constellation seeded from the project slug over a slow aurora. Under 768px the covers stack as cards.
 - **Skills** is a Canvas 2D globe: perspective, depth order and parallax dust, drag to turn with inertia, click a skill to open its group. Learning items orbit on a dashed ring. The panel lists the same skills as real text.
+
+## Hand gestures (opt-in camera)
+
+A hand button in the nav bar (and a one-time invite card, bottom-left) turns on gesture control. The browser asks for the camera; once allowed, a small preview shows the tracked hand and the site follows it on every page in that tab.
+
+- Move your hand: cursor. Pinch thumb and index: click (pinch and move drags the skills globe). Resting the cursor on a book spine opens it.
+- Fist and move: grab-scroll (sideways on the bookshelf). Thumb up / down: scroll.
+- Open palm swipe left / right: next / previous page. Victory sign: SIRENA. Rock sign: theme. Esc or Stop: camera off.
+
+Tracking is MediaPipe Gesture Recognizer (Apache 2.0), run in the browser as WebAssembly. The runtime loads from jsDelivr and the model from Google's storage, both version-pinned and fetched only after a visitor turns gestures on (about 23 MB, cached afterwards). No video leaves the browser. The camera needs HTTPS (Vercel) or localhost. Code: `assets/gesture.js`.

@@ -80,6 +80,7 @@ ${dock()}
 <script src="${base}assets/site-data.js" defer></script>
 <script src="${base}assets/sky.js" defer></script>
 <script src="${base}assets/hud.js" defer></script>
+<script src="${base}assets/gesture.js" defer></script>
 </body>
 </html>
 `;
