@@ -38,6 +38,97 @@
   },
   "projects": [
     {
+      "slug": "clausewatch",
+      "name": "clausewatch",
+      "title": "Contract Clause Extractor and Renewal Tracker",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Pull renewal, termination, liability and payment terms out of a folder of contracts, flag the risky ones and list the opt-out deadlines coming up.",
+      "blurb": "A Python CLI that splits contracts (text, Markdown or PDF) into clauses and extracts the terms that cost money: initial term and auto-renewal, notice periods, termination for convenience and cure periods, the liability cap and its type, and payment days and late interest. Every value quotes the sentence it came from. Rules handle the common wordings; an optional LLM fills only missing key fields, and its answer is accepted only if its quote really appears in the clause. A policy file decides what is risky for your side (customer or supplier), and a deadline report rolls renewals forward to the next one you can still stop.",
+      "repo": "https://github.com/nikbhtt/clausewatch",
+      "stack": [
+        "Python",
+        "Regex clause parsing",
+        "Optional LLM fallback",
+        "pdfplumber",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small companies sign dozens of SaaS, hosting, agency and vendor contracts without a lawyer reading each one. The surprises are predictable: an auto-renewal that needed 90 days' notice, a supplier that can leave on 30 days while you cannot, a liability cap worth a few months of fees, and 2% a month late interest.",
+        "On four synthetic contracts, the rules alone extract 36 of 38 labelled fields with no wrong values; the two misses are a renewal clause written so that only a model can read it, and the fallback fills it. Run as of 1 September 2026, the deadline report lists the two opt-out dates due within 90 days, and the marketing agreement is flagged high risk."
+      ],
+      "decisions": [
+        {
+          "what": "Every value carries its source sentence.",
+          "why": "A reviewer can check a flagged term in seconds instead of rereading the contract."
+        },
+        {
+          "what": "The LLM only fills gaps, and must quote the clause.",
+          "why": "Answers whose quote is not in the clause, whose field does not belong to the topic or whose number is out of range are rejected, so the model cannot invent terms."
+        },
+        {
+          "what": "Renewal dates roll forward to one you can still stop.",
+          "why": "Reporting a notice date that has already passed is useless; the report shows the next renewal and the date notice must be sent by."
+        },
+        {
+          "what": "Risk depends on which side you are.",
+          "why": "A short supplier termination right is a risk for a customer and a protection for a supplier, so the policy file sets the side and thresholds and rejects unknown keys."
+        }
+      ],
+      "next": [
+        {
+          "what": "Governing law, indemnity and data-protection clauses.",
+          "why": "These are the next terms a buyer usually checks before signing."
+        },
+        {
+          "what": "Calendar export of deadlines.",
+          "why": "An .ics file would put each notice date straight into the team calendar."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "17",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Fields extracted by rules alone",
+          "value": "36 of 38",
+          "source": "examples/evaluate.py against examples/truth.json (synthetic contracts), 0 wrong values"
+        },
+        {
+          "label": "Example contracts",
+          "value": "4",
+          "source": "SaaS subscription, cloud hosting MSA, data annotation SOW and marketing agency (synthetic)"
+        },
+        {
+          "label": "Upcoming opt-out deadlines found",
+          "value": "2",
+          "source": "clausewatch examples/contracts --as-of 2026-09-01 --due-within 90; asserted in CI"
+        }
+      ],
+      "aliases": [
+        "clausewatch",
+        "contract extraction",
+        "contract review",
+        "clause extraction",
+        "auto renewal",
+        "renewal tracker",
+        "termination notice",
+        "liability cap",
+        "payment terms",
+        "contract risk",
+        "legal tech",
+        "llm extraction",
+        "document extraction"
+      ]
+    },
+    {
       "slug": "evtxtriage",
       "name": "evtxtriage",
       "title": "Windows Event Log Triage",
@@ -3383,6 +3474,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "clausewatch",
             "evtxtriage",
             "reviewpulse",
             "ticketmatch",
@@ -3438,6 +3530,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "clausewatch",
             "evtxtriage",
             "reviewpulse",
             "ticketmatch",
@@ -3541,6 +3634,7 @@
           "name": "Document extraction (PDF, LLM fallback)",
           "level": "evidenced",
           "projects": [
+            "clausewatch",
             "docrouter",
             "invoice-extractor"
           ]
@@ -3592,6 +3686,13 @@
           "level": "evidenced",
           "projects": [
             "reviewpulse"
+          ]
+        },
+        {
+          "name": "Contract term extraction and renewal deadline tracking",
+          "level": "evidenced",
+          "projects": [
+            "clausewatch"
           ]
         }
       ]
@@ -3841,6 +3942,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "clausewatch",
             "evtxtriage",
             "reviewpulse",
             "ticketmatch",
