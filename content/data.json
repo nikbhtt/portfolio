@@ -38,6 +38,89 @@
   },
   "projects": [
     {
+      "slug": "sshdaudit",
+      "name": "sshdaudit",
+      "title": "SSH Server Config Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Find the SSH settings that are really in effect on a server, and the ones that quietly undo your hardening.",
+      "blurb": "A Python CLI that reads sshd_config the way sshd does (first value wins, Include files read in place, Match blocks) or takes saved sshd -T output, then checks root and password logins, weak ciphers, MACs and key exchange, forwarding, limits and logging. It scores each server, writes Markdown, JSON or SARIF, and can generate a drop-in file that fixes what it found.",
+      "repo": "https://github.com/nikbhtt/sshdaudit",
+      "stack": [
+        "Python",
+        "pytest",
+        "SARIF",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "SSH hardening checklists grep for lines, but sshd keeps the first value it reads. A cloud-init drop-in, an Include at the top of the file or a Match User block can turn password logins back on while the main file says no.",
+        "On the bundled legacy config, sshdaudit scores 2/100 with 4 high findings, catches a Match block that re-enables passwords for one user, and flags 3 lines that are silently ignored. The hardened example scores 100/A."
+      ],
+      "decisions": [
+        {
+          "what": "Parse like sshd, not like grep.",
+          "why": "First value wins, Include globs are expanded where they appear, and Match blocks are checked separately, so findings point at the line that really applies."
+        },
+        {
+          "what": "Judge missing settings against OpenSSH defaults.",
+          "why": "A config that never mentions PasswordAuthentication still allows passwords, so silence is reported too."
+        },
+        {
+          "what": "Accept sshd -T output.",
+          "why": "It is what sshd itself resolved, so a fleet can be audited from saved text files without logging in to each host again."
+        },
+        {
+          "what": "Fix snippet goes first.",
+          "why": "Because the first value wins, the generated 00-hardening.conf is meant to be included before everything else, and the header says how to test it with sshd -t."
+        }
+      ],
+      "next": [
+        {
+          "what": "Evaluate Match criteria.",
+          "why": "Answer what applies to a given user and source address, like sshd -T -C does."
+        },
+        {
+          "what": "Client-compatibility check.",
+          "why": "Warn when a recommended algorithm list would lock out the oldest clients in use."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "27",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Legacy example score",
+          "value": "2 / 100",
+          "source": "sshdaudit examples/legacy_sshd_config"
+        },
+        {
+          "label": "Ignored lines caught",
+          "value": "3",
+          "source": "examples/legacy_sshd_config with its sshd_config.d drop-ins"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "sshdaudit",
+        "ssh hardening",
+        "sshd_config",
+        "ssh audit",
+        "openssh",
+        "linux hardening",
+        "cis benchmark ssh",
+        "sarif"
+      ]
+    },
+    {
       "slug": "settlerecon",
       "name": "settlerecon",
       "title": "Payment Settlement Reconciler",
@@ -2786,6 +2869,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "sshdaudit",
             "settlerecon",
             "meetingactions",
             "schemadrift",
@@ -2834,6 +2918,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "sshdaudit",
             "settlerecon",
             "meetingactions",
             "schemadrift",
@@ -3077,6 +3162,7 @@
           "name": "SARIF and CI security gates",
           "level": "evidenced",
           "projects": [
+            "sshdaudit",
             "dockerlint",
             "iaclint",
             "depaudit",
@@ -3156,6 +3242,13 @@
           "projects": [
             "mailauthaudit"
           ]
+        },
+        {
+          "name": "SSH server hardening (sshd_config, crypto, Match blocks)",
+          "level": "evidenced",
+          "projects": [
+            "sshdaudit"
+          ]
         }
       ]
     },
@@ -3179,6 +3272,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "sshdaudit",
             "schemadrift",
             "docrouter",
             "sigmatest",
