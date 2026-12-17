@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "reviewpulse",
+      "name": "reviewpulse",
+      "title": "Review Aspect Sentiment and Complaint Tracker",
+      "areas": [
+        "data",
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "See what customers complain about each week (delivery, price, quality and more) and get alerted when a complaint suddenly jumps.",
+      "blurb": "A Python CLI that splits product reviews into clauses, tags each clause with the aspect it talks about and its sentiment, and rolls the results into a weekly trend table, jump alerts and the top complaint phrases with example review ids. The lexicon handles negation, intensifiers, phrases and words whose meaning depends on the aspect. A TF-IDF and logistic regression clause model is trained on the shop's own star ratings and only fills gaps where the wording has no sentiment words, and every row records which source decided it.",
+      "repo": "https://github.com/nikbhtt/reviewpulse",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "Aspect-based sentiment",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "A star rating says that a customer is unhappy, not why. 'Love the bottle but delivery took ten days' is a 4-star review with a delivery complaint inside it. When a shop switches courier or raises a price, the reviews change within a week, but the average rating barely moves and whole-review sentiment lets the praise and the complaint cancel out.",
+        "On a synthetic six-week export of 270 reviews with two planted problems, reviewpulse alerts on the delivery jump in the week it starts (65% negative against a 13% baseline) and, per product, on the steel bottle's price complaints (73% against 10%). Scored against the generator's ground truth it finds every aspect mention and labels 98.2% of them correctly."
+      ],
+      "decisions": [
+        {
+          "what": "Clauses, not reviews.",
+          "why": "Mixed reviews are the useful ones; splitting on contrast words keeps 'love it but delivery was late' from averaging out to nothing."
+        },
+        {
+          "what": "Wording beats stars.",
+          "why": "A 5-star review that says delivery was late is still a delivery complaint, so the rating is the last resort and only when the review is about one thing."
+        },
+        {
+          "what": "The model learns from the shop's own ratings.",
+          "why": "Single-clause rated reviews are free training labels in the shop's own vocabulary, and the model needs 15 of each class or it isn't used."
+        },
+        {
+          "what": "Alerts on jumps, not levels.",
+          "why": "An aspect that is always a bit negative shouldn't page anyone; a week 20 points worse than its recent baseline should."
+        }
+      ],
+      "next": [
+        {
+          "what": "Accuracy on real labelled reviews.",
+          "why": "The synthetic score checks the pipeline; 100 hand-labelled reviews from a real shop would show where the lexicon needs work."
+        },
+        {
+          "what": "Multilingual and Hinglish reviews.",
+          "why": "Many Indian shops get reviews in mixed Hindi and English, which the English lexicon reads poorly."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "16",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Label accuracy (synthetic)",
+          "value": "98.2%",
+          "source": "examples/evaluate.py on 381 aspect mentions; templated data, so a pipeline check, not real-world accuracy"
+        },
+        {
+          "label": "Planted problems found",
+          "value": "2 of 2",
+          "source": "delivery jump (overall) and steel bottle price jump (per product) in the six-week example"
+        },
+        {
+          "label": "Reviews in the example",
+          "value": "270",
+          "source": "examples/build_example.py (synthetic, six weeks, three products)"
+        }
+      ],
+      "aliases": [
+        "reviewpulse",
+        "review sentiment",
+        "aspect based sentiment",
+        "customer review analysis",
+        "complaint tracking",
+        "product review analytics",
+        "sentiment trend alerts",
+        "voice of customer",
+        "ecommerce reviews"
+      ]
+    },
+    {
       "slug": "ticketmatch",
       "name": "ticketmatch",
       "title": "Support Ticket Matcher",
@@ -3210,6 +3296,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "reviewpulse",
             "ticketmatch",
             "accesshunt",
             "txncat",
@@ -3263,6 +3350,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "reviewpulse",
             "ticketmatch",
             "accesshunt",
             "txncat",
@@ -3355,6 +3443,7 @@
           "name": "Text classification (scikit-learn)",
           "level": "evidenced",
           "projects": [
+            "reviewpulse",
             "docrouter",
             "mailtriage"
           ]
@@ -3407,6 +3496,13 @@
           "level": "evidenced",
           "projects": [
             "ticketmatch"
+          ]
+        },
+        {
+          "name": "Aspect-based sentiment and complaint trend alerts",
+          "level": "evidenced",
+          "projects": [
+            "reviewpulse"
           ]
         }
       ]
@@ -3648,6 +3744,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "reviewpulse",
             "ticketmatch",
             "accesshunt",
             "txncat",
