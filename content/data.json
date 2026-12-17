@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "ticketmatch",
+      "name": "ticketmatch",
+      "title": "Support Ticket Matcher",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Find duplicate support tickets, spot incident spikes, and suggest a cited reply for each open ticket from past resolutions.",
+      "blurb": "A Python CLI and library that reads a helpdesk CSV export, cleans each ticket (greetings, quoted history, signatures, emails, phones and URLs removed), and normalises error codes and order ids. A hybrid index of stemmed word TF-IDF, character 4-grams and an optional embedding model finds duplicates among open tickets and groups incidents linked by duplicates or a shared error code. Solved tickets are indexed as question plus resolution, so each open ticket gets a suggested reply that cites the solved tickets it came from, or is marked as needing a human when nothing matches well enough. A pluggable LLM answerer is validated for JSON and citations and falls back to the extractive answer.",
+      "repo": "https://github.com/nikbhtt/ticketmatch",
+      "stack": [
+        "Python",
+        "TF-IDF and character n-grams",
+        "Retrieval with citations",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "A small support team answers the same few questions all week, and when a release breaks something, twenty tickets about the same crash arrive in an hour, each worded differently. Agents retype answers that already exist in solved tickets and notice the spike late, and a generic chatbot answer can't be checked against anything.",
+        "On a synthetic 34-ticket helpdesk export (15 solved, 19 open), ticketmatch marks 7 duplicates, finds one 8-ticket incident around error E1043, and suggests a cited reply for 15 open tickets, all pointing at the right past answer. The 4 tickets with no good match, including a bulk order and a data-deletion request, are sent to a human instead of getting a guess."
+      ],
+      "decisions": [
+        {
+          "what": "Solved tickets are answers, not duplicates.",
+          "why": "A new ticket matching last week's solved one is a known issue with a ready reply; calling it a duplicate would hide it from the queue."
+        },
+        {
+          "what": "Shared error codes link tickets.",
+          "why": "'Shows ERR-1043 then closes' and 'crash on launch, code 1043' share few words but are the same incident."
+        },
+        {
+          "what": "Citations are validated, not trusted.",
+          "why": "The LLM path can only cite tickets that were retrieved; anything else falls back to the extractive answer with a note."
+        },
+        {
+          "what": "Abstain below the bar.",
+          "why": "A blank reply marked 'needs a human' is better than a confident wrong one."
+        }
+      ],
+      "next": [
+        {
+          "what": "Helpdesk connectors.",
+          "why": "Reading tickets straight from a helpdesk API would remove the CSV export step."
+        },
+        {
+          "what": "Threshold calibration report.",
+          "why": "A small labelled sample from the team's own week of tickets would show how the defaults should move."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Duplicates found",
+          "value": "7 of 19 open",
+          "source": "examples/build_example.py (synthetic, 34 tickets)"
+        },
+        {
+          "label": "Cited replies suggested",
+          "value": "15",
+          "source": "same sample, all citing the right solved ticket"
+        },
+        {
+          "label": "Incident cluster",
+          "value": "8 tickets, E1043",
+          "source": "same sample, linked by duplicates and a shared error code"
+        }
+      ],
+      "aliases": [
+        "ticketmatch",
+        "support ticket deduplication",
+        "duplicate ticket detection",
+        "helpdesk automation",
+        "ticket clustering",
+        "suggested replies",
+        "rag with citations",
+        "customer support ai",
+        "incident spike detection"
+      ]
+    },
+    {
       "slug": "accesshunt",
       "name": "accesshunt",
       "title": "Web Access Log Threat Hunter",
@@ -3124,6 +3210,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "ticketmatch",
             "accesshunt",
             "txncat",
             "llmredteam",
@@ -3176,6 +3263,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "ticketmatch",
             "accesshunt",
             "txncat",
             "llmredteam",
@@ -3224,6 +3312,7 @@
           "name": "RAG with citations",
           "level": "evidenced",
           "projects": [
+            "ticketmatch",
             "rageval",
             "pdf-qa-rag"
           ]
@@ -3311,6 +3400,13 @@
           "level": "evidenced",
           "projects": [
             "meetingactions"
+          ]
+        },
+        {
+          "name": "Support ticket deduplication and cited reply suggestion",
+          "level": "evidenced",
+          "projects": [
+            "ticketmatch"
           ]
         }
       ]
@@ -3552,6 +3648,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "ticketmatch",
             "accesshunt",
             "txncat",
             "llmredteam",
