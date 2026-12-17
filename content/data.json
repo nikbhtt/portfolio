@@ -38,6 +38,176 @@
   },
   "projects": [
     {
+      "slug": "settlerecon",
+      "name": "settlerecon",
+      "title": "Payment Settlement Reconciler",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Check that every rupee a payment gateway says it settled reached the bank, and that its fees and GST were right.",
+      "blurb": "A Python CLI that takes a Razorpay, Cashfree or PayU style settlement report and a bank statement as CSV, matches payouts by UTR and then by amount and date, checks MDR fees and 18% GST on fees, and reports the money at risk with a ranked list of findings. It exits non-zero so a month-end job can stop when something is wrong.",
+      "repo": "https://github.com/nikbhtt/settlerecon",
+      "stack": [
+        "Python",
+        "Decimal arithmetic",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Finance teams are meant to tick every gateway settlement against the bank statement each month, usually in Excel. Short payouts, card MDR charged above contract, MDR on UPI, wrong GST on fees and double credits slip through.",
+        "On a synthetic month with 8 planted problems, settlerecon finds all 8 and reports ₹55,027.42 at risk, including a missing ₹53,462.78 payout and a card fee charged at 2.36% against a contracted 2%."
+      ],
+      "decisions": [
+        {
+          "what": "UTR first, then amount and date.",
+          "why": "Bank narrations usually carry the UTR; when they do not, an exact net amount inside the settlement window is a safe fallback."
+        },
+        {
+          "what": "Money in Decimal, not float.",
+          "why": "Indian grouping, ₹ and Rs, Cr/Dr and bracketed negatives are parsed into exact paise so totals reconcile to the rupee."
+        },
+        {
+          "what": "Headers found by scoring.",
+          "why": "Bank exports start with account details, so the header row is the line that matches the most known column names, not line one."
+        },
+        {
+          "what": "Pending is not missing.",
+          "why": "A payout inside its T+N window is reported as pending, so the report is not full of false alarms mid-month."
+        }
+      ],
+      "next": [
+        {
+          "what": "Gateway-specific presets.",
+          "why": "Ship column maps and MDR tables for the common Indian gateways."
+        },
+        {
+          "what": "Refund and chargeback ledger.",
+          "why": "Explain short settlements by matching them to the adjustments that caused them."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "29",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Planted problems found",
+          "value": "8 / 8",
+          "source": "examples/build_example.py"
+        },
+        {
+          "label": "Money at risk flagged",
+          "value": "₹55,027",
+          "source": "settlerecon examples/settlements.csv examples/bank.csv"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "settlerecon",
+        "payment reconciliation",
+        "settlement reconciliation",
+        "razorpay reconciliation",
+        "bank reconciliation",
+        "mdr",
+        "gst on fees",
+        "utr matching",
+        "payment gateway"
+      ]
+    },
+    {
+      "slug": "meetingactions",
+      "name": "meetingactions",
+      "title": "Meeting Action Extractor",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Turn a Teams, Zoom or Meet transcript into action items with an owner, a due date and calendar reminders.",
+      "blurb": "A Python CLI that reads WebVTT, SRT or plain transcripts, finds every task that was actually agreed, works out who owns it and when it is due, and exports Markdown, CSV, JSON and an .ics calendar file. Rules run offline with no dependencies; only borderline items can go to an LLM, and its reply is validated before it is used.",
+      "repo": "https://github.com/nikbhtt/meetingactions",
+      "stack": [
+        "Python",
+        "RFC 5545 iCalendar",
+        "OpenAI-compatible LLM (optional)",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Tasks get lost when \"Meera, can you update the dashboard before Monday?\" and \"Sure, will do\" sit minutes apart in a 40-minute transcript. LLM-only summaries can invent owners or drop a task someone clearly accepted.",
+        "On the bundled weekly sync, meetingactions finds 6 tasks with owners, resolves \"by Friday\" and \"15 Jan\" against the meeting date, follows a task that is declined and reassigned, and leaves out screen-sharing chatter, negations and hedged ideas."
+      ],
+      "decisions": [
+        {
+          "what": "Rules first, LLM only for the grey zone.",
+          "why": "Items scored between 0.40 and 0.75 can be sent for a second opinion; everything else is decided offline, so cost stays low and results are repeatable."
+        },
+        {
+          "what": "The LLM reply is validated.",
+          "why": "An owner who was not in the meeting, an unknown item id or malformed JSON is ignored and the rule-based answer stands."
+        },
+        {
+          "what": "Owners come from the conversation.",
+          "why": "\"I'll\" means the speaker, \"Meera, can you\" means Meera, a yes after \"we need to\" means whoever said yes, and a reassignment moves the task."
+        },
+        {
+          "what": "Every item keeps its quote and timestamp.",
+          "why": "Anyone can check a task against what was actually said before acting on it."
+        }
+      ],
+      "next": [
+        {
+          "what": "Speaker diarisation input.",
+          "why": "Accept raw audio transcripts where speakers are only labelled Speaker 1 and Speaker 2."
+        },
+        {
+          "what": "Push to task trackers.",
+          "why": "Create Jira, Linear or Planner tasks directly from the reviewed list."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "40",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Tasks found in example",
+          "value": "6",
+          "source": "meetingactions examples/weekly-sync-2026-12-17.vtt"
+        },
+        {
+          "label": "Transcript formats",
+          "value": "VTT, SRT, text",
+          "source": "meetingactions/transcript.py"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "meetingactions",
+        "meeting action items",
+        "meeting transcript",
+        "action item extraction",
+        "teams transcript",
+        "zoom transcript",
+        "meeting minutes",
+        "ics calendar",
+        "task extraction"
+      ]
+    },
+    {
       "slug": "mailauthaudit",
       "name": "mailauthaudit",
       "title": "Email Authentication Auditor",
@@ -2616,6 +2786,8 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "settlerecon",
+            "meetingactions",
             "schemadrift",
             "docrouter",
             "sigmatest",
@@ -2662,6 +2834,8 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "settlerecon",
+            "meetingactions",
             "schemadrift",
             "docrouter",
             "sigmatest",
@@ -2712,6 +2886,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "meetingactions",
             "alertdigest",
             "outputguard",
             "promptguard",
@@ -2782,6 +2957,13 @@
           "projects": [
             "llmcost"
           ]
+        },
+        {
+          "name": "Meeting transcript action extraction",
+          "level": "evidenced",
+          "projects": [
+            "meetingactions"
+          ]
         }
       ]
     },
@@ -2817,6 +2999,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "settlerecon",
             "schemadrift",
             "neardup",
             "llmcost",
@@ -2859,6 +3042,13 @@
           "level": "evidenced",
           "projects": [
             "neardup"
+          ]
+        },
+        {
+          "name": "Payment settlement reconciliation (UTR, MDR, GST on fees)",
+          "level": "evidenced",
+          "projects": [
+            "settlerecon"
           ]
         }
       ]
