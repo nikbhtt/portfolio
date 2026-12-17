@@ -38,6 +38,91 @@
   },
   "projects": [
     {
+      "slug": "txncat",
+      "name": "txncat",
+      "title": "Bank Statement Categorizer",
+      "areas": [
+        "data",
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Turn a raw Indian bank statement CSV into categorized spend, recurring debits and a short review queue, with a reason for every row.",
+      "blurb": "A Python CLI that reads HDFC/ICICI/SBI-style CSV exports, strips UPI handles, reference numbers and IFSC codes to find the real payee, and categorizes each row with your corrections first, then ordered rules, then a character n-gram similarity fallback for merchant variants the rules miss. Low-confidence rows go to a review queue with the best guess. It also writes a monthly category summary, month-over-month changes and recurring debits with the next expected date.",
+      "repo": "https://github.com/nikbhtt/txncat",
+      "stack": [
+        "Python",
+        "TF-IDF (character n-grams)",
+        "CSV",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Bank narrations mix channel codes, reference numbers, UPI handles and payee names, so small businesses, accountants and anyone keeping a budget end up tagging rows by hand. Keyword rules catch most rows but miss variants like AMAZONPAY or ZEPTONOW, and a black-box model can't say why it chose a category.",
+        "On a synthetic 66-row, three-month statement, built-in rules categorize 58 rows, the similarity fallback places 6 merchant variants, and 2 unknown payees go to review. One user rule and one correction clear the queue, and the CI run fails the build if more than 5% would need review."
+      ],
+      "decisions": [
+        {
+          "what": "Rules before models.",
+          "why": "Most transactions repeat, so an ordered rule is exact, cheap and auditable; the fallback only handles what is left."
+        },
+        {
+          "what": "Character n-grams instead of an embedding model.",
+          "why": "Merchant variants are spelling variants, so 3-gram TF-IDF catches AMAZONPAY vs AMAZON PAY with no download, no GPU and deterministic output."
+        },
+        {
+          "what": "Compare debits only with debits.",
+          "why": "A payment out should never inherit 'Salary' because the names look alike."
+        },
+        {
+          "what": "A review queue instead of a forced guess.",
+          "why": "Rows below the threshold keep their best guess and reason, and one correction fixes that payee from then on."
+        }
+      ],
+      "next": [
+        {
+          "what": "PDF statement import.",
+          "why": "Many banks only email PDFs, so a table extractor in front of the loader would remove a manual step."
+        },
+        {
+          "what": "Excel report output.",
+          "why": "Accountants want the monthly summary and review queue as sheets, not CSV."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Rows categorized by rules",
+          "value": "58 of 66",
+          "source": "examples/statement.csv (synthetic), built-in rules only"
+        },
+        {
+          "label": "Variants placed by similarity",
+          "value": "6",
+          "source": "examples/statement.csv, AMAZONPAY and ZEPTONOW rows"
+        },
+        {
+          "label": "Recurring debits found",
+          "value": "6",
+          "source": "examples/statement.csv: rent, SIP, ATM, electricity, Netflix, Spotify"
+        }
+      ],
+      "aliases": [
+        "txncat",
+        "bank statement categorizer",
+        "transaction categorization",
+        "expense categorization",
+        "upi narration parsing",
+        "budget categories",
+        "recurring payments",
+        "subscriptions finder"
+      ]
+    },
+    {
       "slug": "llmredteam",
       "name": "llmredteam",
       "title": "LLM Red-Team Regression Suite",
@@ -2953,6 +3038,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "txncat",
             "llmredteam",
             "sshdaudit",
             "settlerecon",
@@ -3003,6 +3089,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "txncat",
             "llmredteam",
             "sshdaudit",
             "settlerecon",
@@ -3223,6 +3310,13 @@
           "projects": [
             "settlerecon"
           ]
+        },
+        {
+          "name": "Bank statement categorization (rules, n-gram similarity, recurring debits)",
+          "level": "evidenced",
+          "projects": [
+            "txncat"
+          ]
         }
       ]
     },
@@ -3362,6 +3456,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "txncat",
             "llmredteam",
             "sshdaudit",
             "schemadrift",
