@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Aspect Sentiment and Complaint Tracker · Nikhil Bhatt</title>
+<meta name="description" content="See what customers complain about each week (delivery, price, quality and more) and get alerted when a complaint suddenly jumps.">
+<meta property="og:title" content="Review Aspect Sentiment and Complaint Tracker · Nikhil Bhatt">
+<meta property="og:description" content="See what customers complain about each week (delivery, price, quality and more) and get alerted when a complaint suddenly jumps.">
+<meta name="theme-color" content="#edf2f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-float">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><b></b><b></b></i>Nikhil Bhatt</a>
+    <div class="tabs"><span class="pill" aria-hidden="true"></span><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../about.html">About</a></li></ul></div>
+    <div class="tools">
+      <a class="icon-btn gh-btn" href="https://github.com/nikbhtt" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+      <a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Hire me <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="case">
+  <a class="back" href="../projects.html"><span aria-hidden="true">←</span> All projects</a>
+  <div class="tagrow" style="margin-top:1.5rem"><span class="status">Shipped</span><span class="label">2026-12-17</span><span class="tag data">Data</span><span class="tag ai">AI</span></div>
+  <h1>Review Aspect Sentiment and Complaint Tracker</h1>
+  <p class="tagline">See what customers complain about each week (delivery, price, quality and more) and get alerted when a complaint suddenly jumps.</p>
+  <ul class="stack"><li>Python</li><li>scikit-learn</li><li>Aspect-based sentiment</li><li>pytest</li><li>GitHub Actions</li></ul>
+  <p style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--rule)"><a class="link" href="https://github.com/nikbhtt/reviewpulse" target="_blank" rel="noopener">Code and CI on GitHub →<span class="sr"> (opens in a new tab)</span></a></p>
+  <h2>Measured</h2>
+  <div class="metrics"><div class="card metric"><span class="label">Automated tests</span><b class="tabular">16</b><small>pytest, run by GitHub Actions on Python 3.10 and 3.12</small></div><div class="card metric"><span class="label">Label accuracy (synthetic)</span><b class="tabular">98.2%</b><small>examples/evaluate.py on 381 aspect mentions; templated data, so a pipeline check, not real-world accuracy</small></div><div class="card metric"><span class="label">Planted problems found</span><b class="tabular">2 of 2</b><small>delivery jump (overall) and steel bottle price jump (per product) in the six-week example</small></div><div class="card metric"><span class="label">Reviews in the example</span><b class="tabular">270</b><small>examples/build_example.py (synthetic, six weeks, three products)</small></div></div>
+  <h2>What it is</h2>
+  <div class="prose"><p>A star rating says that a customer is unhappy, not why. 'Love the bottle but delivery took ten days' is a 4-star review with a delivery complaint inside it. When a shop switches courier or raises a price, the reviews change within a week, but the average rating barely moves and whole-review sentiment lets the praise and the complaint cancel out.</p><p>On a synthetic six-week export of 270 reviews with two planted problems, reviewpulse alerts on the delivery jump in the week it starts (65% negative against a 13% baseline) and, per product, on the steel bottle's price complaints (73% against 10%). Scored against the generator's ground truth it finds every aspect mention and labels 98.2% of them correctly.</p></div>
+  <h2>Decisions worth defending</h2><div class="decision"><h3>Clauses, not reviews.</h3><p>Mixed reviews are the useful ones; splitting on contrast words keeps 'love it but delivery was late' from averaging out to nothing.</p></div><div class="decision"><h3>Wording beats stars.</h3><p>A 5-star review that says delivery was late is still a delivery complaint, so the rating is the last resort and only when the review is about one thing.</p></div><div class="decision"><h3>The model learns from the shop's own ratings.</h3><p>Single-clause rated reviews are free training labels in the shop's own vocabulary, and the model needs 15 of each class or it isn't used.</p></div><div class="decision"><h3>Alerts on jumps, not levels.</h3><p>An aspect that is always a bit negative shouldn't page anyone; a week 20 points worse than its recent baseline should.</p></div>
+  <h2>Not built yet</h2><p class="prose" style="margin-bottom:.5rem">Planned work, with the reason it is next. None of this exists today.</p><div class="decision"><h3>Accuracy on real labelled reviews.</h3><p>The synthetic score checks the pipeline; 100 hand-labelled reviews from a real shop would show where the lexicon needs work.</p></div><div class="decision"><h3>Multilingual and Hinglish reviews.</h3><p>Many Indian shops get reviews in mixed Hindi and English, which the English lexicon reads poorly.</p></div>
+  <p class="prose" style="margin-top:2.5rem;font-size:var(--s-sm)">Open-source demo project, built from scratch on public or synthetic data.</p>
+</article>
+</main>
+<div class="band-invert footer-band">
+<svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 80V44C240 8 480 0 720 22s480 46 720 6v52z"/><path class="glow" d="M0 44C240 8 480 0 720 22s480 46 720 6"/><path class="line" d="M0 44C240 8 480 0 720 22s480 46 720 6"/></svg>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="ticket" data-tilt="5">
+      <span class="label">Open channel</span>
+      <h2>Have a problem worth automating?</h2>
+      <p>Send the problem, a sample of the data and what done looks like. I reply with a scoped plan, usually within a day.</p>
+      <span class="clock">Gurugram · <span data-clock>--:--</span> IST</span>
+    </div>
+    <div>
+      <div class="keys">
+        <a class="key" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Upwork<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="https://github.com/nikbhtt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>GitHub<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Projects</a>
+      </div>
+    </div>
+    <p class="colophon">Hand-written HTML, CSS and JavaScript, generated from one data file by a small Node script. No frameworks, no trackers, no cookies. A script checks every text colour pair for WCAG AA contrast.</p>
+  </div>
+</footer>
+</div>
+<div class="sirena-dock">
+  <section class="console sirena-panel" id="sirena" role="dialog" aria-modal="false" aria-labelledby="sirena-title" hidden>
+    <div class="console-head"><span class="orb" aria-hidden="true"></span><div><h2 id="sirena-title">SIRENA</h2><p>Portfolio assistant</p></div><span class="status-dot">ONLINE</span><button class="sirena-x" type="button" aria-label="Close SIRENA"><span aria-hidden="true">×</span></button></div>
+    <div class="log" role="log" aria-live="polite" aria-label="Conversation with SIRENA"></div>
+    <div class="chips"><button class="chip" type="button">Show me the projects</button><button class="chip" type="button">Security work</button><button class="chip" type="button">AI work</button><button class="chip" type="button">Data pipelines</button><button class="chip" type="button">How do you work?</button><button class="chip" type="button">How do I hire you?</button></div>
+    <form class="ask"><label class="sr" for="sirena-q">Ask SIRENA</label><input id="sirena-q" autocomplete="off" placeholder="Ask about projects, skills, hiring…"><button type="submit">Send</button></form>
+    <p class="console-note">SIRENA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page.</p>
+  </section>
+  <button class="sirena-fab" type="button" aria-expanded="false" aria-controls="sirena"><span class="orb" aria-hidden="true"></span><span class="fab-txt">Ask SIRENA</span></button>
+</div>
+<script>window.SITE_BASE="../"</script>
+<script src="../assets/site-data.js" defer></script>
+<script src="../assets/sky.js" defer></script>
+<script src="../assets/hud.js" defer></script>
+<script src="../assets/gesture.js" defer></script>
+</body>
+</html>
