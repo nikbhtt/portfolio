@@ -38,6 +38,92 @@
   },
   "projects": [
     {
+      "slug": "accesshunt",
+      "name": "accesshunt",
+      "title": "Web Access Log Threat Hunter",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Read your own nginx or Apache access logs and get a short, ranked list of attack incidents, each with the log lines that prove it.",
+      "blurb": "A dependency-free Python CLI that parses common and combined access logs (gzip and stdin too), decodes double-encoded payloads, and matches 15 conservative signatures for path traversal, SQL injection, XSS, command injection and Log4Shell, dotfile and backup probes, and scanner user agents. Three behavioural detectors find content-discovery scanners, credential stuffing from one IP or spread across many, and 5xx spikes against the log's own baseline. Hits are grouped into incidents, and an attack the server answered with 2xx is escalated to critical.",
+      "repo": "https://github.com/nikbhtt/accesshunt",
+      "stack": [
+        "Python",
+        "Regex signatures",
+        "Sliding-window detection",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small teams running a web shop or an API have access logs but nobody reading them. Grepping for 'union select' misses double-encoded payloads, says nothing about whether an attack worked, and buries real issues under thousands of single-line hits, while scanners, distributed credential stuffing and post-deploy 502 walls never show up in a grep at all.",
+        "On a synthetic 1,192-request log, accesshunt reports 9 incidents: a UNION SELECT that returned 200, a stuffing burst with 2 accepted logins, 75 failed logins spread over 25 IPs, a 44-path scanner that found /.git/config, blocked double-encoded traversal, a Log4Shell probe and a one-minute 502 spike. The team's own uptime checker is allowlisted by CIDR."
+      ],
+      "decisions": [
+        {
+          "what": "Incidents, not hits.",
+          "why": "One sqlmap run is dozens of lines; grouping by category and source gives a reviewer one item with times, counts and five evidence lines."
+        },
+        {
+          "what": "Severity uses the response status.",
+          "why": "A blocked probe is background noise on a public site; the same probe answered with 2xx needs a look today."
+        },
+        {
+          "what": "Benign look-alikes are tested.",
+          "why": "Searches like 'union station' or 'sleep mask' must not fire, so time-based SQLi needs sleep( followed by a number."
+        },
+        {
+          "what": "Baselines come from the log itself.",
+          "why": "The 5xx threshold is median + 5×MAD per minute, so a noisy API and a quiet site both work without tuning."
+        }
+      ],
+      "next": [
+        {
+          "what": "JSON log formats.",
+          "why": "Many teams log nginx or load-balancer requests as JSON lines, so a second parser would cover them."
+        },
+        {
+          "what": "SARIF or webhook output.",
+          "why": "Sending critical incidents straight to a chat channel or security dashboard would close the loop."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "22",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Attack signatures",
+          "value": "15",
+          "source": "accesshunt/signatures.py"
+        },
+        {
+          "label": "Incidents on the sample log",
+          "value": "9 (3 critical)",
+          "source": "examples/build_example.py (synthetic, 1,192 requests), with the example allowlist"
+        },
+        {
+          "label": "Distributed stuffing caught",
+          "value": "75 attempts, 25 IPs",
+          "source": "same sample log, max 3 attempts per IP"
+        }
+      ],
+      "aliases": [
+        "accesshunt",
+        "access log threat hunter",
+        "nginx log analysis",
+        "apache log security",
+        "sql injection detection",
+        "credential stuffing detection",
+        "web attack detection",
+        "log4shell detection",
+        "scanner detection"
+      ]
+    },
+    {
       "slug": "txncat",
       "name": "txncat",
       "title": "Bank Statement Categorizer",
@@ -3038,6 +3124,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "accesshunt",
             "txncat",
             "llmredteam",
             "sshdaudit",
@@ -3089,6 +3176,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "accesshunt",
             "txncat",
             "llmredteam",
             "sshdaudit",
@@ -3356,6 +3444,7 @@
           "name": "Log-based threat detection",
           "level": "evidenced",
           "projects": [
+            "accesshunt",
             "sigmatest",
             "alertdigest",
             "log-anomaly-detector"
@@ -3433,6 +3522,13 @@
           "projects": [
             "sshdaudit"
           ]
+        },
+        {
+          "name": "Web attack detection in access logs (injection probes, credential stuffing, scanners)",
+          "level": "evidenced",
+          "projects": [
+            "accesshunt"
+          ]
         }
       ]
     },
@@ -3456,6 +3552,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "accesshunt",
             "txncat",
             "llmredteam",
             "sshdaudit",
