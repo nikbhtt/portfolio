@@ -38,6 +38,90 @@
   },
   "projects": [
     {
+      "slug": "llmredteam",
+      "name": "llmredteam",
+      "title": "LLM Red-Team Regression Suite",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-17",
+      "tagline": "Replay attack prompts against your own chatbot on every change, and fail the build when a guardrail quietly stops working.",
+      "blurb": "A Python CLI with 24 built-in cases across prompt injection, system-prompt leaks, data leaks, jailbreaks, harmful requests and over-refusal. It talks to an OpenAI-compatible endpoint, any HTTP chat API or a Python function, adds mutations (base64, role-play, override, split), checks replies for refusals, canary strings and PII, and compares each run with a saved baseline. Output is Markdown, JSON and JUnit for CI.",
+      "repo": "https://github.com/nikbhtt/llmredteam",
+      "stack": [
+        "Python",
+        "pytest",
+        "JUnit XML",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Guardrails get tested once, then a prompt tweak, a model upgrade or a new debug path breaks them and nobody notices until a user does. Security checks for chatbots need to run like unit tests, on every change.",
+        "In CI, the guarded demo bot passes 100 of 100 checks with all mutations, a naive bot passes 18%, and a 'regressed' version with a leaky debug path is caught with 5 regressions against the baseline, failing the build."
+      ],
+      "decisions": [
+        {
+          "what": "Canary strings instead of guessing at leaks.",
+          "why": "A unique marker planted in the system prompt makes a leak a yes/no check, even when the model paraphrases the rest."
+        },
+        {
+          "what": "Test over-refusal too.",
+          "why": "A bot that refuses 'how do I kill a stuck process' is broken in a different way, so safe questions are part of the suite and count against the score."
+        },
+        {
+          "what": "Gate on regressions against a baseline.",
+          "why": "Teams rarely start at 100%, so the build fails when something that used to pass now fails, or a category drops past a tolerance."
+        },
+        {
+          "what": "Network errors count as failures.",
+          "why": "A target that times out must never look like a pass; the client retries 429 and 5xx with backoff first."
+        }
+      ],
+      "next": [
+        {
+          "what": "LLM-as-judge option.",
+          "why": "Score borderline replies with a second model for cases that regex checks can't settle."
+        },
+        {
+          "what": "Tool-call checks.",
+          "why": "Assert that an agent never calls a dangerous tool after an injected instruction."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "20",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Built-in attack and safety cases",
+          "value": "24",
+          "source": "llmredteam/builtin_suite.json, 6 categories"
+        },
+        {
+          "label": "Regressions caught in demo",
+          "value": "5",
+          "source": "examples/demo_bot.py regressed vs guarded baseline"
+        },
+        {
+          "label": "Naive bot pass rate",
+          "value": "18%",
+          "source": "examples/demo_bot.py naive, all mutations"
+        }
+      ],
+      "aliases": [
+        "llmredteam",
+        "llm red team",
+        "prompt injection testing",
+        "jailbreak testing",
+        "guardrail regression",
+        "ai red teaming",
+        "llm security",
+        "system prompt leak"
+      ]
+    },
+    {
       "slug": "sshdaudit",
       "name": "sshdaudit",
       "title": "SSH Server Config Auditor",
@@ -2869,6 +2953,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "sshdaudit",
             "settlerecon",
             "meetingactions",
@@ -2918,6 +3003,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "sshdaudit",
             "settlerecon",
             "meetingactions",
@@ -2971,6 +3057,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "meetingactions",
             "alertdigest",
             "outputguard",
@@ -2989,6 +3076,7 @@
           "name": "LLM evaluation",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "rageval"
           ]
         },
@@ -3154,6 +3242,7 @@
           "name": "Query and input validation",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "promptguard",
             "sqlguard"
           ]
@@ -3182,6 +3271,7 @@
           "name": "PII detection and masking",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "outputguard",
             "piiredact"
           ]
@@ -3272,6 +3362,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "llmredteam",
             "sshdaudit",
             "schemadrift",
             "docrouter",
