@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 41 public projects, 805 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 42 public projects, 824 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 41 public projects, 805 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 42 public projects, 824 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 41 builds, 805 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 42 builds, 824 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">41</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">805</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">42</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">824</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -57,9 +57,9 @@
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
 <div class="readout ro1">AI<b>20 builds</b></div>
-<div class="readout ro2">Data<b>29 builds</b></div>
+<div class="readout ro2">Data<b>30 builds</b></div>
 <div class="readout ro3">Security<b>19 builds</b></div>
-<div class="readout ro4">CI<b>41/41 green</b></div>
+<div class="readout ro4">CI<b>42/42 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/clausewatch.html" data-glyph="A">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/reorderplan.html" data-glyph="D">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
+  <h3>Inventory Reorder Planner</h3>
+  <p>A Python CLI that reads a POS or ERP sales export and a stock file, works out daily demand and its variability per SKU, and sets safety stock, reorder points and order-up-to levels for a chosen service level. Orders are rounded to MOQ and case pack and grouped by supplier in an Excel purchase list. Ranked alerts flag stock that is already out, stock that will run out before a new order can arrive, dead stock and overstock, and the exit code lets a nightly job page someone.</p>
+  <div class="num"><span><b class="tabular">19</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/clausewatch.html" data-glyph="A">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag data">Data</span></div>
   <h3>Contract Clause Extractor and Renewal Tracker</h3>
   <p>A Python CLI that splits contracts (text, Markdown or PDF) into clauses and extracts the terms that cost money: initial term and auto-renewal, notice periods, termination for convenience and cure periods, the liability cap and its type, and payment days and late interest. Every value quotes the sentence it came from. Rules handle the common wordings; an optional LLM fills only missing key fields, and its answer is accepted only if its quote really appears in the clause. A policy file decides what is risky for your side (customer or supplier), and a deadline report rolls renewals forward to the next one you can still stop.</p>
@@ -81,13 +86,8 @@
   <h3>Windows Event Log Triage</h3>
   <p>A dependency-free Python CLI that reads Windows events exported as JSON (flat PowerShell records or evtx_dump style, mixed freely) and looks for the signs that matter in the first hour of an incident: failed-logon bursts split into password spray and brute force, a successful logon from the same address afterwards, new members of privileged groups, new services that run PowerShell, encoded commands or binaries from user-writable folders, and cleared logs. Findings on one host that happen close together are linked into an attack chain, and every finding lists the record ids behind it.</p>
   <div class="num"><span><b class="tabular">14</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/reviewpulse.html" data-glyph="D">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span><span class="tag ai">AI</span></div>
-  <h3>Review Aspect Sentiment and Complaint Tracker</h3>
-  <p>A Python CLI that splits product reviews into clauses, tags each clause with the aspect it talks about and its sentiment, and rolls the results into a weekly trend table, jump alerts and the top complaint phrases with example review ids. The lexicon handles negation, intensifiers, phrases and words whose meaning depends on the aspect. A TF-IDF and logistic regression clause model is trained on the shop's own star ratings and only fills gaps where the wording has no sentiment words, and every row records which source decided it.</p>
-  <div class="num"><span><b class="tabular">16</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 41 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 42 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
