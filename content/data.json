@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "churnlens",
+      "name": "churnlens",
+      "title": "Customer Churn Explainer",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Score which customers are likely to leave, say why in plain words, and rank who to call first by revenue at risk.",
+      "blurb": "A Python CLI for subscription businesses. It checks a customer table for ID, leaky and sensitive columns, trains a logistic regression on a stratified hold-out split and compares it with gradient boosting, reports AUC, lift and calibration, and checks a sensitive column such as gender for gaps. It then scores current customers into a retention list ranked by revenue at risk, with three plain-language reasons and a suggested action each, and writes a model card a manager can read.",
+      "repo": "https://github.com/nikbhtt/churnlens",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "NumPy",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Retention teams get a churn score with no reason attached, so they cannot tell what to say on the call, and models often score well only because a column such as cancel_date leaks the answer.",
+        "On 3,000 synthetic customers with known churn drivers, churnlens reaches a hold-out AUC of 0.819 (gradient boosting: 0.789) and 3.38x lift in the top 10%, finds contract, tenure, support tickets, logins and price increases as the top drivers, keeps gender out of the model with no fairness gap flagged, and ranks 400 current customers with 21 at high risk."
+      ],
+      "decisions": [
+        {
+          "what": "An explainable model first.",
+          "why": "Logistic log-odds are linear, so each score splits exactly into one contribution per column; the reasons add up to the score instead of approximating it."
+        },
+        {
+          "what": "Leakage and sensitive columns are dropped before training.",
+          "why": "IDs, columns named like cancel or end date, free text and marked sensitive columns never reach the model, and the model card lists each one with the reason."
+        },
+        {
+          "what": "Checked against a stronger model.",
+          "why": "Gradient boosting runs on the same hold-out split, so the card shows how much accuracy the simpler model gives up."
+        },
+        {
+          "what": "Ranked by money, not only probability.",
+          "why": "Probability times monthly revenue times a horizon puts a likely-to-leave large account above a small one."
+        }
+      ],
+      "next": [
+        {
+          "what": "Uplift view.",
+          "why": "Use past retention offers to estimate who an offer actually helps, not only who is at risk."
+        },
+        {
+          "what": "Drift check.",
+          "why": "Warn when the customers being scored no longer look like the training data."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "13",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Hold-out ROC AUC (example)",
+          "value": "0.819",
+          "source": "churnlens train on examples/make_data.py output"
+        },
+        {
+          "label": "Lift in top 10% (example)",
+          "value": "3.38x",
+          "source": "churnlens metrics.json"
+        },
+        {
+          "label": "Planted drivers recovered",
+          "value": "5 of top 5",
+          "source": "tests/test_model.py and model_card.md"
+        }
+      ],
+      "aliases": [
+        "churnlens",
+        "customer churn",
+        "churn prediction",
+        "churn model",
+        "retention",
+        "explainable ai",
+        "reason codes",
+        "model card",
+        "fairness check",
+        "saas churn",
+        "subscription analytics",
+        "customer lifetime value"
+      ]
+    },
+    {
       "slug": "vulnprio",
       "name": "vulnprio",
       "title": "Vulnerability Scan Prioritizer",
@@ -3917,6 +4006,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "churnlens",
             "vulnprio",
             "xlreport",
             "weeklydigest",
@@ -3979,6 +4069,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "churnlens",
             "vulnprio",
             "xlreport",
             "weeklydigest",
@@ -4155,6 +4246,13 @@
           "level": "evidenced",
           "projects": [
             "weeklydigest"
+          ]
+        },
+        {
+          "name": "Explainable churn modelling (reason codes, model cards, fairness checks)",
+          "level": "evidenced",
+          "projects": [
+            "churnlens"
           ]
         }
       ]
@@ -4436,6 +4534,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "churnlens",
             "vulnprio",
             "xlreport",
             "weeklydigest",
