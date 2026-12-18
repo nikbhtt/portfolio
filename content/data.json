@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "vulnprio",
+      "name": "vulnprio",
+      "title": "Vulnerability Scan Prioritizer",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Merge Nessus, Trivy and other scanner exports into one ranked worklist with owners, due dates and proof of what got fixed.",
+      "blurb": "A Python CLI that reads Nessus CSV, Trivy JSON and a generic CSV layout, merges the same CVE on the same asset across scanners, and scores each finding from CVSS, the CISA Known Exploited Vulnerabilities catalog, EPSS, internet exposure and asset criticality. Priorities P1 to P4 come from explicit rules with the reasons listed. A small state file tracks first-seen dates, SLA due dates, overdue items, confirmed fixes and reopened findings across runs, and never marks a finding fixed just because its asset was not scanned. Outputs are a ranked CSV, per-owner tickets and a Markdown summary, with a CI gate.",
+      "repo": "https://github.com/nikbhtt/vulnprio",
+      "stack": [
+        "Python",
+        "CISA KEV",
+        "EPSS",
+        "CVSS",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small security teams get hundreds of scanner rows a week. The same CVE shows up once per scanner, everything above CVSS 7 looks equally urgent, and nobody can say which fixes actually landed or which are overdue.",
+        "On two synthetic scan weeks for 5 assets plus one unknown host, vulnprio merges 14 findings into 13 in week 1, with 6 at P1. In week 2 it confirms 4 fixes (1 within SLA), flags Log4j on two assets as overdue, keeps an un-scanned printer's finding open, and fails the CI gate."
+      ],
+      "decisions": [
+        {
+          "what": "Rules over a black-box score.",
+          "why": "Each finding lists the reasons that raised it, such as KEV, EPSS, internet-facing or a critical asset, so an owner can see why it is P1."
+        },
+        {
+          "what": "No evidence means no fix.",
+          "why": "A finding is closed only when its asset appears in this run's scans without it; Nessus info rows and Trivy artifact names record coverage."
+        },
+        {
+          "what": "Merge on asset plus CVE.",
+          "why": "The same CVE on the same machine is one problem whichever scanner saw it; findings without a CVE fall back to scanner check and port or package."
+        },
+        {
+          "what": "Offline and deterministic.",
+          "why": "KEV and EPSS are passed as files and the run date is a flag, so the same inputs always give the same report and tests never touch the network."
+        }
+      ],
+      "next": [
+        {
+          "what": "More scanner formats.",
+          "why": "Native parsers for OpenVAS XML, Qualys CSV and AWS Inspector findings."
+        },
+        {
+          "what": "Ticket sync.",
+          "why": "Open and close Jira or GitHub issues per owner from tickets.json."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "19",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Scanner formats read",
+          "value": "3",
+          "source": "vulnprio/ingest.py (Nessus CSV, Trivy JSON, generic CSV)"
+        },
+        {
+          "label": "Example fixes confirmed in week 2",
+          "value": "4 (1 within SLA)",
+          "source": "examples/scans and tests/test_cli.py"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "vulnprio",
+        "vulnerability management",
+        "vulnerability prioritization",
+        "nessus",
+        "trivy",
+        "cisa kev",
+        "epss",
+        "cvss",
+        "remediation sla",
+        "patch prioritization",
+        "risk based",
+        "scanner dedupe"
+      ]
+    },
+    {
       "slug": "xlreport",
       "name": "xlreport",
       "title": "Excel Report Builder",
@@ -3827,6 +3917,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "vulnprio",
             "xlreport",
             "weeklydigest",
             "iamaudit",
@@ -3888,6 +3979,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "vulnprio",
             "xlreport",
             "weeklydigest",
             "iamaudit",
@@ -4099,6 +4191,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "vulnprio",
             "reorderplan",
             "settlerecon",
             "schemadrift",
@@ -4313,6 +4406,13 @@
           "projects": [
             "iamaudit"
           ]
+        },
+        {
+          "name": "Vulnerability management (risk-based prioritization with KEV and EPSS, remediation SLAs)",
+          "level": "evidenced",
+          "projects": [
+            "vulnprio"
+          ]
         }
       ]
     },
@@ -4336,6 +4436,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "vulnprio",
             "xlreport",
             "weeklydigest",
             "iamaudit",
