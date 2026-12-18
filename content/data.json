@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "catalogclean",
+      "name": "catalogclean",
+      "title": "Product Attribute Extractor",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Turn messy marketplace product titles into clean brand, category, size, pack, colour and material fields, with a review queue for anything uncertain.",
+      "blurb": "A Python CLI that learns a brand lexicon and a naive Bayes category classifier from a clean reference catalog, then extracts brand, category, size, pack quantity, colour and material from noisy marketplace titles with rules that know marketplace spelling. Every value gets a confidence score, a per-category schema says which fields are required, and uncertain rows go to a review queue with their reasons instead of into the catalog. No dependencies.",
+      "repo": "https://github.com/nikbhtt/catalogclean",
+      "stack": [
+        "Python",
+        "naive Bayes",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Supplier and seller titles such as 'Hot Sale quillo Water Bottle 750ML SS x4 Navy' have to be split into fields before products can be filtered, compared or listed on another channel. By hand it does not scale, and a fully automatic pass quietly writes wrong values into the catalog.",
+        "On 300 noisy synthetic titles from 10 invented brands, catalogclean auto-accepts 211 rows and sends 89 to review, and none of the auto-accepted rows has a wrong value. The example data shares the extractor's vocabulary, so these numbers show how it copes with noise, not how it does on a real catalog."
+      ],
+      "decisions": [
+        {
+          "what": "Review queue instead of silent guesses.",
+          "why": "Missing required fields and low-confidence values go to a person with a reason, so the clean output stays trustworthy."
+        },
+        {
+          "what": "Learn what differs per business.",
+          "why": "Brands and categories come from the business's own catalog. Sizes, units and pack counts are universal, so they are rules."
+        },
+        {
+          "what": "One canonical form per value.",
+          "why": "Litres become millilitres, 'gry' becomes Grey and '30w/32l' becomes 30W x 32L, so values group and filter correctly."
+        },
+        {
+          "what": "Measured against labels.",
+          "why": "With a labelled sample, it reports precision and recall per attribute and can hold back a feed when too many rows need review."
+        }
+      ],
+      "next": [
+        {
+          "what": "Word sizes and typo tolerance.",
+          "why": "Read sizes written as words (Large) and match colour typos, the two gaps the evaluation shows."
+        },
+        {
+          "what": "Optional LLM fallback for the review queue.",
+          "why": "Suggest values for queued rows only, keeping the rules as the trusted first pass."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "26",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Example titles",
+          "value": "300",
+          "source": "examples/marketplace_titles.csv (synthetic)"
+        },
+        {
+          "label": "Auto-accepted / sent to review",
+          "value": "211 / 89",
+          "source": "catalogclean extract on the example"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "catalogclean",
+        "catalog",
+        "product catalog",
+        "product attributes",
+        "attribute extraction",
+        "product titles",
+        "ecommerce",
+        "e-commerce",
+        "marketplace",
+        "catalog cleanup",
+        "product data",
+        "naive bayes",
+        "text classification"
+      ]
+    },
+    {
       "slug": "rulesift",
       "name": "rulesift",
       "title": "Firewall Rule Analyzer",
@@ -4185,6 +4274,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "catalogclean",
             "rulesift",
             "slaclock",
             "churnlens",
@@ -4250,6 +4340,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "catalogclean",
             "rulesift",
             "slaclock",
             "churnlens",
@@ -4436,6 +4527,13 @@
           "level": "evidenced",
           "projects": [
             "churnlens"
+          ]
+        },
+        {
+          "name": "Product attribute extraction and catalog normalisation (rules + naive Bayes, review queue)",
+          "level": "evidenced",
+          "projects": [
+            "catalogclean"
           ]
         }
       ]
@@ -4731,6 +4829,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "catalogclean",
             "rulesift",
             "slaclock",
             "churnlens",
