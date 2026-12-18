@@ -38,6 +38,94 @@
   },
   "projects": [
     {
+      "slug": "iamaudit",
+      "name": "iamaudit",
+      "title": "Cloud IAM Policy Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Find the AWS users, groups and roles that can do far more than they should, and get a least-privilege fix for each.",
+      "blurb": "A Python CLI that reads the IAM export you can pull from your own AWS account (or plain policy documents before they are deployed), works out what each user can really do once groups and managed policies are added together, and flags admin-equivalent grants, privilege-escalation paths, roles anyone can assume, cross-account trust without an external ID, wide secret reads and privileged identities nobody has used in months. It scores each principal, writes Markdown, JSON or SARIF for GitHub code scanning, and fails CI when a high-risk grant appears. Offline and read-only: it never calls AWS.",
+      "repo": "https://github.com/nikbhtt/iamaudit",
+      "stack": [
+        "Python",
+        "AWS IAM policy semantics",
+        "SARIF 2.1.0",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "IAM drifts quietly. A developer group gets s3:* \"for now\", a CI user may publish new versions of its own policy, a vendor role is created without an external ID and a break-glass admin sits unused for half a year. The console shows policies one at a time, not what someone ends up with.",
+        "On a synthetic account with 13 principals, iamaudit finds all 13 planted problems, including a role that any AWS account can assume, three privilege-escalation paths, an unused admin user and a codebuild role with PowerUserAccess that was never used, and gives the account a score of 79/100."
+      ],
+      "decisions": [
+        {
+          "what": "Effective access, not single policies.",
+          "why": "A user's inline, attached and group policies are combined before escalation checks, because escalation often needs two permissions that live in different places."
+        },
+        {
+          "what": "Group grants reported once.",
+          "why": "A wide grant on a group is reported on the group, not copied onto every member, so a 40-person team does not produce 40 identical findings."
+        },
+        {
+          "what": "Default policy versions only.",
+          "why": "An old managed-policy version with s3:* is not in effect, so it is not reported."
+        },
+        {
+          "what": "Conditions lower severity, they do not hide findings.",
+          "why": "A Condition usually narrows a grant, so the finding drops one level and shows the condition for a human to judge."
+        }
+      ],
+      "next": [
+        {
+          "what": "Permission boundaries and SCPs.",
+          "why": "Subtract organisation-level and boundary limits so findings reflect the final effective permissions."
+        },
+        {
+          "what": "Access Advisor data.",
+          "why": "Suggest exact action lists from the services each principal actually used in the last 90 days."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "17",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Planted problems found",
+          "value": "13 / 13",
+          "source": "examples/account-authorization-details.json and tests/test_loader_cli.py"
+        },
+        {
+          "label": "Checks",
+          "value": "9 rules",
+          "source": "iamaudit/audit.py"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "iamaudit",
+        "iam",
+        "aws iam",
+        "least privilege",
+        "privilege escalation",
+        "cloud security",
+        "iam policy review",
+        "access review",
+        "passrole",
+        "assume role",
+        "sarif",
+        "aws security"
+      ]
+    },
+    {
       "slug": "reorderplan",
       "name": "reorderplan",
       "title": "Inventory Reorder Planner",
@@ -3562,6 +3650,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "iamaudit",
             "reorderplan",
             "clausewatch",
             "evtxtriage",
@@ -3619,6 +3708,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "iamaudit",
             "reorderplan",
             "clausewatch",
             "evtxtriage",
@@ -3913,6 +4003,7 @@
           "name": "SARIF and CI security gates",
           "level": "evidenced",
           "projects": [
+            "iamaudit",
             "sshdaudit",
             "dockerlint",
             "iaclint",
@@ -3979,6 +4070,7 @@
           "name": "Cloud, container and Kubernetes config hardening",
           "level": "evidenced",
           "projects": [
+            "iamaudit",
             "dockerlint",
             "iaclint"
           ]
@@ -4017,6 +4109,13 @@
           "projects": [
             "evtxtriage"
           ]
+        },
+        {
+          "name": "AWS IAM least-privilege review (escalation paths, role trust, stale access)",
+          "level": "evidenced",
+          "projects": [
+            "iamaudit"
+          ]
         }
       ]
     },
@@ -4040,6 +4139,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "iamaudit",
             "reorderplan",
             "clausewatch",
             "evtxtriage",
