@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "slaclock",
+      "name": "slaclock",
+      "title": "Ticket SLA Reporter",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Measure helpdesk SLAs in business hours, with time zones, holidays and on-hold time, and see breaches and at-risk tickets by priority and team.",
+      "blurb": "A Python CLI that reads a Zendesk, Freshdesk, Jira Service Management or plain CSV ticket export and a small JSON policy. It counts first-response and resolution time in each team's working hours and time zone, skips holidays, runs urgent tickets on a 24x7 clock, and stops the resolution clock while a ticket waits on the customer. Each clock is met, breached, breached while open, at risk or on track. Output is an Excel workbook, a Markdown summary and a per-ticket CSV, plus a CI gate on compliance.",
+      "repo": "https://github.com/nikbhtt/slaclock",
+      "stack": [
+        "Python",
+        "zoneinfo",
+        "openpyxl",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Helpdesk exports give wall-clock times, but SLAs are agreed in business hours. A Friday-evening ticket is not late on Saturday, holidays do not count, teams keep different hours in different time zones, and waiting on the customer should pause the clock. Doing this in a spreadsheet each month is slow and error-prone.",
+        "On a synthetic December export of 240 tickets across three teams, slaclock reports 98.3% first-response and 91.8% resolution compliance, lists 22 breaches and 1 ticket at risk, and shows the 4-hour 24x7 target for P1 as the clear problem at 47.4%."
+      ],
+      "decisions": [
+        {
+          "what": "Exact calendar arithmetic.",
+          "why": "Working time is counted window by window in each calendar's own time zone, so holidays and offsets are exact and adding then counting the same minutes round-trips."
+        },
+        {
+          "what": "Pauses stop only resolution.",
+          "why": "Waiting on the customer does not excuse a late first reply, so on-hold time comes off the resolution clock and moves its due time out."
+        },
+        {
+          "what": "Bad rows are reported, not hidden.",
+          "why": "Duplicate ids, unreadable dates, replies before creation and priorities with no target are listed with line numbers."
+        },
+        {
+          "what": "Reads real export headers.",
+          "why": "Common Zendesk, Freshdesk and Jira column names are matched automatically, with --map for anything else."
+        }
+      ],
+      "next": [
+        {
+          "what": "Helpdesk API pull.",
+          "why": "Read tickets and status history straight from the Zendesk or Freshdesk API instead of a CSV export."
+        },
+        {
+          "what": "Trend view.",
+          "why": "Compare compliance week over week and flag teams that are slipping."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "19",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Example tickets checked",
+          "value": "240",
+          "source": "examples/tickets.csv (synthetic)"
+        },
+        {
+          "label": "Example breaches found",
+          "value": "22",
+          "source": "slaclock report on the bundled example"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "1",
+          "source": "pyproject.toml (openpyxl)"
+        }
+      ],
+      "aliases": [
+        "slaclock",
+        "sla",
+        "sla report",
+        "helpdesk sla",
+        "business hours",
+        "zendesk",
+        "freshdesk",
+        "jira service management",
+        "ticket sla",
+        "support metrics",
+        "sla breach",
+        "first response time",
+        "resolution time"
+      ]
+    },
+    {
       "slug": "churnlens",
       "name": "churnlens",
       "title": "Customer Churn Explainer",
@@ -4006,6 +4095,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "slaclock",
             "churnlens",
             "vulnprio",
             "xlreport",
@@ -4069,6 +4159,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "slaclock",
             "churnlens",
             "vulnprio",
             "xlreport",
@@ -4363,6 +4454,13 @@
           "projects": [
             "xlreport"
           ]
+        },
+        {
+          "name": "Helpdesk SLA reporting (business-hours calendars, time zones, paused time)",
+          "level": "evidenced",
+          "projects": [
+            "slaclock"
+          ]
         }
       ]
     },
@@ -4534,6 +4632,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "slaclock",
             "churnlens",
             "vulnprio",
             "xlreport",
