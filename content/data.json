@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "xlreport",
+      "name": "xlreport",
+      "title": "Excel Report Builder",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Describe a recurring Excel pack once in YAML and SQL, then rebuild it from fresh exports in one command.",
+      "blurb": "A Python CLI that loads CSV exports or a SQLite database, runs one SQL query per sheet and writes the workbook a finance or sales team expects: a Summary sheet with KPIs and links, formatted tables with live =SUM() totals, red and green highlights, native Excel charts, and a Data notes sheet that records every source, query and cleaning step. Messy exports such as Indian digit grouping, currency symbols, accounting negatives and N/A values are cleaned on load, and the SQL runs read-only with bound parameters.",
+      "repo": "https://github.com/nikbhtt/xlreport",
+      "stack": [
+        "Python",
+        "SQL (SQLite)",
+        "openpyxl",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Many teams rebuild the same weekly or monthly Excel pack by hand: paste exports into a template, drag formulas, fix number formats and redraw charts. It takes an hour, breaks when a column moves, and nobody can say afterwards where a number came from.",
+        "On the bundled synthetic month of 107 order lines and 4 regional targets, xlreport builds a Summary with 3 KPIs (net revenue 9,62,984.88 from 101 orders) and 4 report sheets with revenue against target, top customers, a daily trend and the order lines, plus a Data notes sheet."
+      ],
+      "decisions": [
+        {
+          "what": "Totals are live formulas.",
+          "why": "A =SUM() totals row keeps working when someone edits or filters the sheet, unlike a pasted number."
+        },
+        {
+          "what": "SQL is read-only and parameterised.",
+          "why": "A SQLite authorizer blocks writes, ATTACH and PRAGMA, only one SELECT per query is allowed, and values like the month are bound, never pasted into SQL."
+        },
+        {
+          "what": "Cleaning is recorded, not hidden.",
+          "why": "Values converted from formats like 1,23,456.00 or (1,200.00), and headers that were renamed, are listed on the Data notes sheet."
+        },
+        {
+          "what": "Specs fail early with clear messages.",
+          "why": "xlreport check validates the YAML and runs every query, and a wrong column name lists the columns that do exist."
+        }
+      ],
+      "next": [
+        {
+          "what": "Scheduled delivery.",
+          "why": "Email or upload the workbook straight from a nightly job."
+        },
+        {
+          "what": "More sources.",
+          "why": "Read Postgres or Parquet directly in addition to CSV and SQLite."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "25",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Sheets in example workbook",
+          "value": "6",
+          "source": "examples/monthly-sales.yml (Summary, 4 report sheets, Data notes)"
+        },
+        {
+          "label": "Chart types",
+          "value": "4",
+          "source": "xlreport/spec.py (bar, column, line, pie)"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "2 (openpyxl, PyYAML)",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "xlreport",
+        "excel report",
+        "excel automation",
+        "report builder",
+        "openpyxl",
+        "monthly report",
+        "mis report",
+        "sales report",
+        "spreadsheet automation",
+        "yaml spec",
+        "excel charts",
+        "sql report"
+      ]
+    },
+    {
       "slug": "weeklydigest",
       "name": "weeklydigest",
       "title": "Weekly Team Digest Bot",
@@ -3738,6 +3827,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "xlreport",
             "weeklydigest",
             "iamaudit",
             "reorderplan",
@@ -3788,6 +3878,7 @@
           "name": "SQL",
           "level": "evidenced",
           "projects": [
+            "xlreport",
             "webhook-relay",
             "sqlguard",
             "api-ingest-duckdb"
@@ -3797,6 +3888,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "xlreport",
             "weeklydigest",
             "iamaudit",
             "reorderplan",
@@ -4073,6 +4165,13 @@
           "projects": [
             "reorderplan"
           ]
+        },
+        {
+          "name": "Excel report automation (openpyxl, formula totals, charts)",
+          "level": "evidenced",
+          "projects": [
+            "xlreport"
+          ]
         }
       ]
     },
@@ -4237,6 +4336,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "xlreport",
             "weeklydigest",
             "iamaudit",
             "reorderplan",
