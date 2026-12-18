@@ -38,6 +38,94 @@
   },
   "projects": [
     {
+      "slug": "reorderplan",
+      "name": "reorderplan",
+      "title": "Inventory Reorder Planner",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Tell a small store or distributor what to reorder today, how much, and from which supplier, from a sales export and a stock snapshot.",
+      "blurb": "A Python CLI that reads a POS or ERP sales export and a stock file, works out daily demand and its variability per SKU, and sets safety stock, reorder points and order-up-to levels for a chosen service level. Orders are rounded to MOQ and case pack and grouped by supplier in an Excel purchase list. Ranked alerts flag stock that is already out, stock that will run out before a new order can arrive, dead stock and overstock, and the exit code lets a nightly job page someone.",
+      "repo": "https://github.com/nikbhtt/reorderplan",
+      "stack": [
+        "Python",
+        "Inventory statistics (safety stock, ROP)",
+        "openpyxl",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small retailers usually reorder by feel. Fast movers run out while a purchase order is still in transit, and slow movers tie up cash for months, even though the POS export already holds the data to do better.",
+        "On 8 weeks of synthetic sales for a tea and kitchenware store, reorderplan proposes 4 orders worth 1,30,740 across 2 suppliers, catches the SKU that is already out of stock, two that will run out before a new order could land, one that depends on an open PO, a dead-stock line and an overstocked kettle, and warns about a SKU that sells but is missing from the stock file."
+      ],
+      "decisions": [
+        {
+          "what": "Plain statistics a buyer can check.",
+          "why": "Safety stock is z times the square root of lead-time demand variance plus lead-time variability; every number in the workbook can be checked with a calculator, and an Assumptions sheet records the policy used."
+        },
+        {
+          "what": "Order rounding follows supplier rules.",
+          "why": "Quantities are raised to the MOQ and rounded up to whole cases, so the purchase list can be sent to a supplier as it is."
+        },
+        {
+          "what": "New SKUs are not diluted.",
+          "why": "A product launched 20 days ago is averaged over its own life, with a 14-day floor, instead of the full 56-day window."
+        },
+        {
+          "what": "Honest about weak spots.",
+          "why": "SKUs that sell on too few days for the normal model, or have very short history, are flagged for a human instead of being given false precision."
+        }
+      ],
+      "next": [
+        {
+          "what": "Seasonality and promotions.",
+          "why": "Weight recent weeks and known promotion days so festive peaks do not leave shelves empty."
+        },
+        {
+          "what": "Direct connectors.",
+          "why": "Read Shopify, Tally or Zoho Inventory exports without a manual CSV step."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "19",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Planted stock problems caught",
+          "value": "7 / 7",
+          "source": "examples/build_example.py and tests/test_cli.py"
+        },
+        {
+          "label": "Purchase value proposed in example",
+          "value": "1,30,740",
+          "source": "reorderplan examples/sales.csv examples/stock.csv"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "1 (openpyxl)",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "reorderplan",
+        "inventory",
+        "reorder point",
+        "safety stock",
+        "purchase planning",
+        "stockout",
+        "dead stock",
+        "overstock",
+        "inventory planning",
+        "purchase order",
+        "moq",
+        "demand planning"
+      ]
+    },
+    {
       "slug": "clausewatch",
       "name": "clausewatch",
       "title": "Contract Clause Extractor and Renewal Tracker",
@@ -3474,6 +3562,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "reorderplan",
             "clausewatch",
             "evtxtriage",
             "reviewpulse",
@@ -3530,6 +3619,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "reorderplan",
             "clausewatch",
             "evtxtriage",
             "reviewpulse",
@@ -3729,6 +3819,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "reorderplan",
             "settlerecon",
             "schemadrift",
             "neardup",
@@ -3786,6 +3877,13 @@
           "level": "evidenced",
           "projects": [
             "txncat"
+          ]
+        },
+        {
+          "name": "Inventory planning (safety stock, reorder points, purchase lists)",
+          "level": "evidenced",
+          "projects": [
+            "reorderplan"
           ]
         }
       ]
@@ -3942,6 +4040,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "reorderplan",
             "clausewatch",
             "evtxtriage",
             "reviewpulse",
