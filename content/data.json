@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "rulesift",
+      "name": "rulesift",
+      "title": "Firewall Rule Analyzer",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Find firewall rules that never apply, duplicate others, open too much, or expose admin and database ports to the internet.",
+      "blurb": "A Python CLI that reads a generic firewall CSV export, AWS security group JSON or an Azure NSG and works out, with exact address and port set arithmetic, which rules are shadowed by an earlier rule, which are duplicates or fully redundant, which allow any-to-any or thousands of ports, and which leave SSH, RDP, SMB or databases reachable from the internet. It writes a severity-ranked Markdown, CSV and JSON report with a fix for each finding, and a CI gate. No dependencies.",
+      "repo": "https://github.com/nikbhtt/rulesift",
+      "stack": [
+        "Python",
+        "ipaddress",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Rule bases grow for years. A block added below an older allow never fires, temporary rules stay, and RDP ends up open to the world. Reviews are usually done by eye in a spreadsheet, which misses these cases because they depend on rule order and on one rule's addresses and ports containing another's.",
+        "On a synthetic 26-row edge firewall export, rulesift reads 25 rules, reports one row with an invalid CIDR, and finds 4 critical, 3 high and 1 medium issue, including a default deny that never applies because a forgotten allow-any-any sits above it."
+      ],
+      "decisions": [
+        {
+          "what": "Exact set arithmetic.",
+          "why": "Addresses are collapsed CIDR sets with IPv4 and IPv6 kept apart, and ports are merged ranges, so one rule covers another only if protocol, direction, sources, destinations and ports all contain it."
+        },
+        {
+          "what": "Order comes from the export.",
+          "why": "Priority or order columns decide evaluation, not row position. AWS security groups are treated as unordered allow lists, so only redundancy applies there."
+        },
+        {
+          "what": "Dead rules are not scored twice.",
+          "why": "A shadowed or duplicate rule is not also reported as exposed or unused, which keeps the list focused on what to change."
+        },
+        {
+          "what": "Defensive only.",
+          "why": "It reads exports of rules you own and never connects to devices or scans hosts."
+        }
+      ],
+      "next": [
+        {
+          "what": "Multi-rule shadowing.",
+          "why": "Detect a rule covered by the union of several earlier rules, not just by one."
+        },
+        {
+          "what": "More vendor formats.",
+          "why": "Read GCP firewall and common appliance exports directly."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "20",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Rule formats read",
+          "value": "3",
+          "source": "CSV, AWS security groups, Azure NSG"
+        },
+        {
+          "label": "Example critical findings",
+          "value": "4",
+          "source": "rulesift check examples/edge_firewall.csv"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "rulesift",
+        "firewall",
+        "firewall rules",
+        "firewall audit",
+        "firewall review",
+        "security group",
+        "aws security group",
+        "azure nsg",
+        "nsg",
+        "shadowed rules",
+        "redundant rules",
+        "open ports",
+        "rdp exposed",
+        "network security"
+      ]
+    },
+    {
       "slug": "slaclock",
       "name": "slaclock",
       "title": "Ticket SLA Reporter",
@@ -4095,6 +4185,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "rulesift",
             "slaclock",
             "churnlens",
             "vulnprio",
@@ -4159,6 +4250,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "rulesift",
             "slaclock",
             "churnlens",
             "vulnprio",
@@ -4609,6 +4701,13 @@
           "projects": [
             "vulnprio"
           ]
+        },
+        {
+          "name": "Firewall and security group rule review (shadowed, redundant and exposed rules)",
+          "level": "evidenced",
+          "projects": [
+            "rulesift"
+          ]
         }
       ]
     },
@@ -4632,6 +4731,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "rulesift",
             "slaclock",
             "churnlens",
             "vulnprio",
