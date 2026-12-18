@@ -38,6 +38,94 @@
   },
   "projects": [
     {
+      "slug": "weeklydigest",
+      "name": "weeklydigest",
+      "title": "Weekly Team Digest Bot",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-18",
+      "tagline": "Turn a folder of team updates into a one-page weekly digest where every line points back to the note it came from.",
+      "blurb": "A Python CLI that reads a folder of stand-up notes and status files, picks the week, merges the same work reported by two people, ranks the highlights, works out how long each blocker has been open across earlier weeks, and writes a digest in Markdown, email-ready HTML or JSON. An LLM can write the opening summary, but its answer is only used when every sentence cites real item numbers; otherwise the tool falls back to an extractive summary and says why. Zero dependencies, and it runs from cron or a scheduled GitHub Actions job.",
+      "repo": "https://github.com/nikbhtt/weeklydigest",
+      "stack": [
+        "Python",
+        "TF-IDF ranking",
+        "Near-duplicate merging",
+        "OpenAI-compatible LLM API (optional)",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Every Friday someone copies a dozen status notes into one summary. Work reported by two people shows up twice, a blocker that has been \"still waiting\" for three weeks looks new, and it is easy to write things nobody actually reported.",
+        "On the bundled synthetic week, weeklydigest reads 5 updates from 4 people across 3 projects, merges the duplicate report of the same release, and flags the refunds blocker as open for 11 days because it first appeared in the previous week's notes."
+      ],
+      "decisions": [
+        {
+          "what": "Every line is traceable.",
+          "why": "Each digest item carries its file and line, so a manager can check any claim in seconds."
+        },
+        {
+          "what": "The LLM must cite or it is ignored.",
+          "why": "A model summary is accepted only when every sentence cites existing item numbers; an uncited or invented sentence falls back to the extractive summary with a warning."
+        },
+        {
+          "what": "No guessing dates.",
+          "why": "Files without a date in front matter or the file name are reported, not dated by modification time, which changes when files are copied."
+        },
+        {
+          "what": "Blockers are aged across weeks.",
+          "why": "A blocker is matched to earlier reports by wording or ticket key, so a long-running blocker is flagged as stale instead of looking new every week."
+        }
+      ],
+      "next": [
+        {
+          "what": "Delivery steps.",
+          "why": "Send the HTML digest to Slack or email straight from the scheduled job."
+        },
+        {
+          "what": "Embedding-based merging.",
+          "why": "Catch duplicates that are worded very differently and share no ticket key."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Output formats",
+          "value": "3",
+          "source": "weeklydigest/render.py (Markdown, HTML, JSON)"
+        },
+        {
+          "label": "Stale blocker found",
+          "value": "open 11 days",
+          "source": "examples/digest-2026-W51.md and tests/test_digest.py"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "weeklydigest",
+        "digest bot",
+        "weekly digest",
+        "status report",
+        "standup summary",
+        "team updates",
+        "blockers",
+        "llm summary",
+        "citations",
+        "scheduled report"
+      ]
+    },
+    {
       "slug": "iamaudit",
       "name": "iamaudit",
       "title": "Cloud IAM Policy Auditor",
@@ -3650,6 +3738,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "weeklydigest",
             "iamaudit",
             "reorderplan",
             "clausewatch",
@@ -3708,6 +3797,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "weeklydigest",
             "iamaudit",
             "reorderplan",
             "clausewatch",
@@ -3771,6 +3861,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "weeklydigest",
             "llmredteam",
             "meetingactions",
             "alertdigest",
@@ -3873,6 +3964,13 @@
           "level": "evidenced",
           "projects": [
             "clausewatch"
+          ]
+        },
+        {
+          "name": "Team status digests (duplicate merging, blocker ageing, cited LLM summaries)",
+          "level": "evidenced",
+          "projects": [
+            "weeklydigest"
           ]
         }
       ]
@@ -4139,6 +4237,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "weeklydigest",
             "iamaudit",
             "reorderplan",
             "clausewatch",
