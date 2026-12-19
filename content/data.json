@@ -38,6 +38,97 @@
   },
   "projects": [
     {
+      "slug": "keygate",
+      "name": "keygate",
+      "title": "API Key Gateway",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Put API keys, per-client rate limits and quotas in front of an internal or partner API, with logs that never contain a key and alerts when someone abuses it.",
+      "blurb": "A small FastAPI gateway that sits in front of an existing API. Keys are stored only as SHA-256 hashes and checked in constant time; revoked keys are refused. Each plan has a token-bucket rate limit and an optional daily quota, and 429 responses carry Retry-After and X-RateLimit headers. Routes are allowlisted by method and path, optionally per key. The key header is stripped before forwarding, and request IDs and the client IP are added. Every request gets a JSON log line with secret-looking query values redacted. An IP that keeps sending bad keys is blocked for a while, and alerts fire for key guessing, repeated rate limiting and exhausted quotas. A report command summarises traffic and rejections per key.",
+      "repo": "https://github.com/nikbhtt/keygate",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "httpx",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Teams that open an internal API to a few partners or a mobile app often end up with one shared key, no limits and no record of who called what. One client's retry loop can then take the API down, a leaked key works forever, and nobody notices someone guessing keys.",
+        "keygate adds per-client keys, limits and an audit trail without an API management platform. In a simulated day of 869 requests, the steady partner never hit a limit, a trial client's tight retry loop was held to its plan and stopped at its daily quota of 100, a revoked key was refused, and an IP guessing keys was blocked after 10 tries, even when it then sent a valid key. Five alerts were raised and no API key appeared in the request log."
+      ],
+      "decisions": [
+        {
+          "what": "Hashes only in the config.",
+          "why": "A leaked config file or backup does not leak working keys; a plaintext value in key_sha256 is rejected at load time."
+        },
+        {
+          "what": "Token bucket plus a separate daily quota.",
+          "why": "The bucket absorbs short bursts from normal clients, while the quota caps total use on trial or free plans."
+        },
+        {
+          "what": "Block by IP after repeated bad keys.",
+          "why": "Key guessing stops early, and the block holds even if the attacker switches to a valid key from the same address."
+        },
+        {
+          "what": "Alerts are rate limited too.",
+          "why": "At most one alert per key per window, and one quota alert per key per day, so the alert channel stays readable."
+        }
+      ],
+      "next": [
+        {
+          "what": "Shared counters in Redis.",
+          "why": "Run several gateway instances behind a load balancer with one set of limits."
+        },
+        {
+          "what": "Key rotation with overlap.",
+          "why": "Let a client hold an old and a new key for a grace period before the old one is disabled."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "12",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Requests in the demo day",
+          "value": "869",
+          "source": "examples/demo.py, fake upstream and clock"
+        },
+        {
+          "label": "Alerts raised (demo)",
+          "value": "5",
+          "source": "3 rate limited, 1 quota, 1 key guessing"
+        },
+        {
+          "label": "API keys in the request log",
+          "value": "0",
+          "source": "checked by a test"
+        }
+      ],
+      "aliases": [
+        "keygate",
+        "api gateway",
+        "api key",
+        "api keys",
+        "rate limit",
+        "rate limiting",
+        "throttling",
+        "quota",
+        "token bucket",
+        "fastapi",
+        "api security",
+        "abuse",
+        "brute force",
+        "partner api",
+        "reverse proxy"
+      ]
+    },
+    {
       "slug": "shifthours",
       "name": "shifthours",
       "title": "Attendance Hours Calculator",
@@ -4820,6 +4911,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "keygate",
             "shifthours",
             "callqa",
             "trailhunt",
@@ -4893,6 +4985,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "keygate",
             "shifthours",
             "callqa",
             "trailhunt",
@@ -5419,6 +5512,13 @@
           "projects": [
             "trailhunt"
           ]
+        },
+        {
+          "name": "API gateway security (hashed keys, rate limits, quotas, abuse blocking)",
+          "level": "evidenced",
+          "projects": [
+            "keygate"
+          ]
         }
       ]
     },
@@ -5429,6 +5529,7 @@
           "name": "FastAPI",
           "level": "evidenced",
           "projects": [
+            "keygate",
             "salesforecast",
             "jdmatch",
             "webhook-relay",
@@ -5442,6 +5543,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "keygate",
             "shifthours",
             "callqa",
             "trailhunt",
