@@ -38,6 +38,101 @@
   },
   "projects": [
     {
+      "slug": "rbacwho",
+      "name": "rbacwho",
+      "title": "Kubernetes RBAC Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Point it at exported Kubernetes RBAC and see who is cluster-admin, who can read secrets, exec into pods or grant themselves more, and answer \"who can do X here?\" in one command.",
+      "blurb": "A command-line auditor for Kubernetes access rights that works on files, so it needs no cluster access. It reads Roles, ClusterRoles and their bindings from YAML or JSON exports (multi-document files and kubectl List output), resolves aggregated ClusterRoles, and works out every grant per subject and namespace. Sixteen checks flag cluster-admin bindings, rights given to everyone who can log in, wildcard verbs and resources, secret reads, bind/escalate/impersonate, edits to role bindings, pod exec, nodes/proxy, service accounts that can create workloads, the default service account holding a role, bindings to roles that do not exist, and roles nobody uses. A who-can command lists every subject that can perform a verb on a resource in a namespace, with the binding and role that grant it. Reports come as text, Markdown with a who-can matrix, CSV and JSON, and --fail-on stops a CI job.",
+      "repo": "https://github.com/nikbhtt/rbacwho",
+      "stack": [
+        "Python",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Kubernetes access grows one binding at a time: a contractor gets cluster-admin in one namespace to fix something, CI gets permission to edit role bindings, monitoring gets nodes/proxy. Nobody can then say who is able to read the payments database password.",
+        "rbacwho answers that from the exported RBAC files. On a made-up shop cluster with 12 roles and 11 bindings it found 8 critical, 6 high, 4 medium and 2 low findings, and showed that 6 subjects can read secrets in the payments namespace and 4 can exec into its pods, each with the binding that allows it."
+      ],
+      "decisions": [
+        {
+          "what": "Works on exported files, not a live cluster.",
+          "why": "An auditor or a reviewer can run it on what the team hands over, without credentials, and the same files can be checked in CI on every change."
+        },
+        {
+          "what": "Named secrets are reported separately.",
+          "why": "Reading one named secret is a normal pattern for an app; reading every secret is not, so the first is low and the second is critical."
+        },
+        {
+          "what": "Built-in system: bindings are skipped by default.",
+          "why": "They belong to Kubernetes itself and would bury the real findings; --include-system brings them back."
+        },
+        {
+          "what": "who-can shows the path, not just the name.",
+          "why": "To remove access you need to know which binding and which role gave it."
+        }
+      ],
+      "next": [
+        {
+          "what": "Read straight from a cluster with kubectl.",
+          "why": "Skip the export step for teams that can run it with read access."
+        },
+        {
+          "what": "Compare two exports.",
+          "why": "Show which access was added between two releases."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Check types",
+          "value": "16",
+          "source": "cluster-admin, public subjects, wildcards, secrets, bind/escalate/impersonate, RBAC writes, pod exec, nodes/proxy, workloads, default SA, dangling, empty, unused"
+        },
+        {
+          "label": "Example cluster",
+          "value": "12 roles, 11 bindings",
+          "source": "examples/cluster (fictional shop cluster)"
+        },
+        {
+          "label": "Findings on the example",
+          "value": "8 critical, 6 high, 4 medium, 2 low",
+          "source": "rbacwho audit examples/cluster"
+        },
+        {
+          "label": "Report formats",
+          "value": "4",
+          "source": "text, Markdown with who-can matrix, CSV, JSON"
+        }
+      ],
+      "aliases": [
+        "rbacwho",
+        "kubernetes rbac",
+        "rbac",
+        "k8s",
+        "kubernetes",
+        "who can",
+        "cluster-admin",
+        "rolebinding",
+        "clusterrole",
+        "access review",
+        "secrets access",
+        "privilege escalation",
+        "service account",
+        "kubectl auth can-i",
+        "least privilege"
+      ]
+    },
+    {
       "slug": "tablecheck",
       "name": "tablecheck",
       "title": "Warehouse Data Tests",
@@ -5100,6 +5195,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "rbacwho",
             "tablecheck",
             "apinbox",
             "keygate",
@@ -5177,6 +5273,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "rbacwho",
             "tablecheck",
             "apinbox",
             "keygate",
@@ -5649,6 +5746,7 @@
           "name": "Cloud, container and Kubernetes config hardening",
           "level": "evidenced",
           "projects": [
+            "rbacwho",
             "iamaudit",
             "dockerlint",
             "iaclint"
@@ -5731,6 +5829,13 @@
           "projects": [
             "keygate"
           ]
+        },
+        {
+          "name": "Kubernetes RBAC auditing (cluster-admin, wildcards, secret access, escalation paths)",
+          "level": "evidenced",
+          "projects": [
+            "rbacwho"
+          ]
         }
       ]
     },
@@ -5755,6 +5860,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "rbacwho",
             "tablecheck",
             "apinbox",
             "keygate",
