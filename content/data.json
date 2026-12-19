@@ -38,6 +38,102 @@
   },
   "projects": [
     {
+      "slug": "trailhunt",
+      "name": "trailhunt",
+      "title": "CloudTrail Threat Hunter",
+      "areas": [
+        "security",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Read raw AWS CloudTrail files and find the attack story: root use, logins without MFA, password spraying, admin grants, logging switched off, public buckets.",
+      "blurb": "A Python CLI that reads CloudTrail exports (.json, .jsonl, .json.gz or a whole folder) and runs ten explainable detection rules: root account use, console logins without MFA, failed-login bursts per IP, access keys created for other users, admin-level policy grants (parsed, not string-matched), CloudTrail, GuardDuty, Config or flow-log tampering, activity in regions you don't use, access-denied bursts, security groups opened to the internet, and S3 buckets made public. Findings are chained into scored incidents per identity and written as text, JSON or a markdown incident report, with an exit code that can gate a nightly job. Standard library only.",
+      "repo": "https://github.com/nikbhtt/trailhunt",
+      "stack": [
+        "Python",
+        "AWS CloudTrail",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Many small AWS accounts have CloudTrail switched on and nobody reading it. GuardDuty adds cost and its findings are hard to explain, and a SIEM is too much for a five-person team. The logs that would show an account takeover are already sitting in S3.",
+        "trailhunt reads those files offline and tells the story. On a synthetic day with 167 events it finds the whole attack chain (password spraying, a login without MFA, recon, a key created for another user, AdministratorAccess attached, logging stopped, a GPU instance in a new region, SSH opened to the internet and a bucket made public) as 9 findings in 2 incidents, while the quiet baseline day of 142 events produces none."
+      ],
+      "decisions": [
+        {
+          "what": "Ten readable rules instead of a model.",
+          "why": "Every finding names the events behind it, so an analyst can confirm it in the AWS console in a minute and explain it to an auditor."
+        },
+        {
+          "what": "Parse IAM and bucket policies.",
+          "why": "A policy is admin only if a statement allows Action \"*\", and public only if it allows Principal \"*\"; a wildcard in Resource alone does not trigger a false alarm."
+        },
+        {
+          "what": "Ignore failed calls in change rules.",
+          "why": "A denied StopLogging did not stop logging; denied calls are counted separately as a recon signal."
+        },
+        {
+          "what": "Incidents chained per identity.",
+          "why": "Findings for the same identity less than an hour apart are grouped and scored, so the report reads as a timeline rather than a pile of alerts."
+        }
+      ],
+      "next": [
+        {
+          "what": "Per-user baselines.",
+          "why": "Learn each identity's usual regions, hours and API calls across weeks of logs and flag departures."
+        },
+        {
+          "what": "Link incidents across identities.",
+          "why": "Join incidents that share a source IP or a created access key, so a pivot to a second user shows up as one story."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "13",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Detection rules",
+          "value": "10",
+          "source": "trailhunt/rules.py"
+        },
+        {
+          "label": "Findings on the attack day (critical / high)",
+          "value": "9 (2 / 5)",
+          "source": "trailhunt scan examples/incident.json"
+        },
+        {
+          "label": "Findings on the quiet day",
+          "value": "0",
+          "source": "trailhunt scan examples/baseline.json"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "trailhunt",
+        "cloudtrail",
+        "aws cloudtrail",
+        "aws security",
+        "threat hunting",
+        "incident response",
+        "account takeover",
+        "root account",
+        "mfa",
+        "iam",
+        "guardduty alternative",
+        "s3 public bucket",
+        "security group",
+        "cloud audit logs",
+        "detection rules"
+      ]
+    },
+    {
       "slug": "semcache",
       "name": "semcache",
       "title": "LLM Semantic Cache",
@@ -4543,6 +4639,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "trailhunt",
             "semcache",
             "jwtlint",
             "etlflow",
@@ -4613,6 +4710,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "trailhunt",
             "semcache",
             "jwtlint",
             "etlflow",
@@ -4985,6 +5083,7 @@
           "name": "Log-based threat detection",
           "level": "evidenced",
           "projects": [
+            "trailhunt",
             "evtxtriage",
             "accesshunt",
             "sigmatest",
@@ -5019,6 +5118,7 @@
           "name": "Alert correlation and triage",
           "level": "evidenced",
           "projects": [
+            "trailhunt",
             "alertdigest"
           ]
         },
@@ -5084,6 +5184,7 @@
           "name": "AWS IAM least-privilege review (escalation paths, role trust, stale access)",
           "level": "evidenced",
           "projects": [
+            "trailhunt",
             "iamaudit"
           ]
         },
@@ -5106,6 +5207,13 @@
           "level": "evidenced",
           "projects": [
             "jwtlint"
+          ]
+        },
+        {
+          "name": "Cloud audit log threat hunting (CloudTrail rules, incident timelines)",
+          "level": "evidenced",
+          "projects": [
+            "trailhunt"
           ]
         }
       ]
@@ -5130,6 +5238,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "trailhunt",
             "semcache",
             "jwtlint",
             "etlflow",
