@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 59 public projects, 1106 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 60 public projects, 1116 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 59 public projects, 1106 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 60 public projects, 1116 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 59 builds, 1106 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 60 builds, 1116 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">59</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1106</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">60</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1116</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -58,8 +58,8 @@
 </svg>
 <div class="readout ro1">AI<b>26 builds</b></div>
 <div class="readout ro2">Data<b>44 builds</b></div>
-<div class="readout ro3">Security<b>26 builds</b></div>
-<div class="readout ro4">CI<b>59/59 green</b></div>
+<div class="readout ro3">Security<b>27 builds</b></div>
+<div class="readout ro4">CI<b>60/60 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/tablecheck.html" data-glyph="D">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/rbacwho.html" data-glyph="S">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
+  <h3>Kubernetes RBAC Auditor</h3>
+  <p>A command-line auditor for Kubernetes access rights that works on files, so it needs no cluster access. It reads Roles, ClusterRoles and their bindings from YAML or JSON exports (multi-document files and kubectl List output), resolves aggregated ClusterRoles, and works out every grant per subject and namespace. Sixteen checks flag cluster-admin bindings, rights given to everyone who can log in, wildcard verbs and resources, secret reads, bind/escalate/impersonate, edits to role bindings, pod exec, nodes/proxy, service accounts that can create workloads, the default service account holding a role, bindings to roles that do not exist, and roles nobody uses. A who-can command lists every subject that can perform a verb on a resource in a namespace, with the binding and role that grant it. Reports come as text, Markdown with a who-can matrix, CSV and JSON, and --fail-on stops a CI job.</p>
+  <div class="num"><span><b class="tabular">10</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/tablecheck.html" data-glyph="D">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
   <h3>Warehouse Data Tests</h3>
   <p>A small dbt-style test runner without a dbt project. Tests are declared per table and column in YAML: not_null, unique, accepted_values, relationships, range, unique_combination, expression, row_count and freshness, each with optional severity, where filter and name. Every test becomes one SQL query that returns the failing rows; the count and the first rows are reported. Table and column names are validated and quoted, and values are bound as parameters. A test that cannot run is reported as an error while the rest still run. Output goes to the console, JSON and JUnit XML, and the exit code stops the pipeline. Works on DuckDB and SQLite.</p>
@@ -81,13 +86,8 @@
   <h3>AP Invoice Email Intake</h3>
   <p>Reads a mailbox export (.eml), labels each mail as invoice, credit note, reminder, vendor statement, remittance advice or noise, and pulls out invoice number, total due, currency, dates, Net terms, PO and GSTIN from bodies, text/CSV/HTML attachments and PDF text. Each value keeps the line it came from. Invoices are checked against a vendor master (lookalike domains, Reply-To to another domain, bank-change requests, GSTIN mismatch, urgency) and against the batch and the ledger for duplicates. Clean invoices go to a due-date-sorted queue; everything else goes to a review list with reasons. An optional LLM labels unclear mail and fills missing fields only with values found in the email.</p>
   <div class="num"><span><b class="tabular">10</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/keygate.html" data-glyph="S">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
-  <h3>API Key Gateway</h3>
-  <p>A small FastAPI gateway that sits in front of an existing API. Keys are stored only as SHA-256 hashes and checked in constant time; revoked keys are refused. Each plan has a token-bucket rate limit and an optional daily quota, and 429 responses carry Retry-After and X-RateLimit headers. Routes are allowlisted by method and path, optionally per key. The key header is stripped before forwarding, and request IDs and the client IP are added. Every request gets a JSON log line with secret-looking query values redacted. An IP that keeps sending bad keys is blocked for a while, and alerts fire for key guessing, repeated rate limiting and exhausted quotas. A report command summarises traffic and rejections per key.</p>
-  <div class="num"><span><b class="tabular">12</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 59 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 60 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
