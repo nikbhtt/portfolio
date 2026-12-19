@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "etlflow",
+      "name": "etlflow",
+      "title": "Daily ETL with Prefect",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Load a partner's daily CSV drops into a database every morning: retries for a flaky source, row-level rejects, safe re-runs and one-command backfills.",
+      "blurb": "A Python ETL orchestrated with Prefect for the classic one-file-per-day feed. Extract retries only transient errors, validation keeps bad rows in a rejects table with the CSV line and a reason, and a day with too many rejects is held back. Each day is replaced in one transaction and logged in a run manifest with the file's SHA-256, so re-running is safe and unchanged files are skipped. A backfill command loads any date range, carries on past missing or broken days and exits non-zero so a scheduler can alert.",
+      "repo": "https://github.com/nikbhtt/etlflow",
+      "stack": [
+        "Python",
+        "Prefect",
+        "SQLite",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Marketplaces, logistics partners and payment gateways often send one CSV per business day. Files arrive late or not at all, get re-sent with corrections, carry a few bad rows, and sometimes rename a column without notice. A cron script that just appends rows doubles data on a re-run and fails the whole day on one bad line.",
+        "On a synthetic week of drops, etlflow loads 408 rows across 5 days, keeps 5 bad rows as rejects with reasons, marks the missing day as missing, holds back the day whose column was renamed, and skips every unchanged day on a second run."
+      ],
+      "decisions": [
+        {
+          "what": "Plain-Python core, thin Prefect layer.",
+          "why": "Parsing, validation, transforms and loads have no Prefect import, so they are unit-tested directly. Prefect only adds retries, logging and the flow structure."
+        },
+        {
+          "what": "Idempotency in the database.",
+          "why": "A run manifest stores each loaded file's SHA-256, which survives restarts and behaves the same from the CLI, a deployment or a test."
+        },
+        {
+          "what": "Replace the whole partition.",
+          "why": "Delete and re-insert the day in one transaction, so a corrected file also removes orders the partner dropped. An upsert would leave them behind."
+        },
+        {
+          "what": "Retry only what can recover.",
+          "why": "A retry condition stops retries for a missing file or a broken header, so they fail fast instead of waiting through every retry."
+        }
+      ],
+      "next": [
+        {
+          "what": "SFTP and S3 sources.",
+          "why": "The source is pluggable already; add real adapters with credentials from environment variables."
+        },
+        {
+          "what": "Postgres target and a Prefect deployment.",
+          "why": "Swap SQLite for Postgres with COPY, and ship a deployment with a daily schedule and a failure notification."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Example week: loaded / missing / held back",
+          "value": "5 / 1 / 1 days",
+          "source": "etlflow backfill on examples/make_data.py output (synthetic)"
+        },
+        {
+          "label": "Rows loaded / rejected",
+          "value": "408 / 5",
+          "source": "etlflow backfill on the example week"
+        },
+        {
+          "label": "Retries on a transient read error",
+          "value": "3",
+          "source": "etlflow/flows.py extract task"
+        }
+      ],
+      "aliases": [
+        "etlflow",
+        "etl",
+        "prefect",
+        "orchestration",
+        "workflow",
+        "pipeline",
+        "data pipeline",
+        "backfill",
+        "idempotent",
+        "retries",
+        "daily feed",
+        "csv ingestion",
+        "sftp drops",
+        "scheduler"
+      ]
+    },
+    {
       "slug": "catalogclean",
       "name": "catalogclean",
       "title": "Product Attribute Extractor",
@@ -4274,6 +4364,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "etlflow",
             "catalogclean",
             "rulesift",
             "slaclock",
@@ -4330,6 +4421,7 @@
           "name": "SQL",
           "level": "evidenced",
           "projects": [
+            "etlflow",
             "xlreport",
             "webhook-relay",
             "sqlguard",
@@ -4340,6 +4432,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "etlflow",
             "catalogclean",
             "rulesift",
             "slaclock",
@@ -4570,6 +4663,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "etlflow",
             "vulnprio",
             "reorderplan",
             "settlerecon",
@@ -4650,6 +4744,13 @@
           "level": "evidenced",
           "projects": [
             "slaclock"
+          ]
+        },
+        {
+          "name": "Workflow orchestration (Prefect retries, idempotent loads, backfills)",
+          "level": "evidenced",
+          "projects": [
+            "etlflow"
           ]
         }
       ]
@@ -4829,6 +4930,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "etlflow",
             "catalogclean",
             "rulesift",
             "slaclock",
