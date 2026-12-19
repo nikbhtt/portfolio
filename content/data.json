@@ -38,6 +38,95 @@
   },
   "projects": [
     {
+      "slug": "semcache",
+      "name": "semcache",
+      "title": "LLM Semantic Cache",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Stop paying twice for the same question: a semantic cache in front of LLM calls that never serves one customer's answer to another.",
+      "blurb": "A Python library and CLI that sits in front of LLM calls. An exact match after normalising the text, or a close embedding match above a threshold, returns the stored answer instead of a new call. Guards refuse a match when order numbers, email addresses, quoted text or negation differ. Tenants and models are isolated in the lookup itself, answers expire after a TTL, and each tenant has an LRU size limit. A replay command estimates hit rate and dollars saved from a real prompt log, and a sweep command picks the threshold from intent labels.",
+      "repo": "https://github.com/nikbhtt/semcache",
+      "stack": [
+        "Python",
+        "NumPy",
+        "SQLite",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Support bots and internal assistants get the same questions all day, worded a little differently, and every one is a paid LLM call. A semantic cache cuts that cost, but a naive one is dangerous: 'where is order 1042' and 'where is order 7731' look almost identical to an embedding model, so the cache hands one customer another customer's answer.",
+        "semcache adds guards for exactly that case. On the synthetic support log in the repo (400 prompts, 2 tenants), a 0.60 threshold without guards answers 22% of cache hits with the wrong intent; with guards on, the same threshold gives a 72.8% hit rate with no wrong answers."
+      ],
+      "decisions": [
+        {
+          "what": "Guards before thresholds.",
+          "why": "Raising the threshold to avoid wrong answers also throws away good hits. Vetoing matches whose numbers, emails, quoted text or negation differ blocks the risky cases directly."
+        },
+        {
+          "what": "Isolation inside the query.",
+          "why": "Tenant and model are part of the SQL lookup, so a bug in later filtering can never leak another tenant's answer."
+        },
+        {
+          "what": "Tune on your own logs.",
+          "why": "The sweep command replays labelled prompts and reports hit rate against wrong-answer rate, so the threshold is chosen from data with an error budget."
+        },
+        {
+          "what": "No model download by default.",
+          "why": "A hashing embedder (words, bigrams, character trigrams) runs anywhere with NumPy; any embeddings function can be plugged in for deeper paraphrases."
+        }
+      ],
+      "next": [
+        {
+          "what": "pgvector and Redis backends.",
+          "why": "Share one cache across app servers and scale past a few hundred thousand entries per tenant."
+        },
+        {
+          "what": "Streaming responses.",
+          "why": "Cache streamed completions and replay them as a stream so cached and live answers look the same to the client."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Example hit rate at 0.60 (guards on)",
+          "value": "72.8%",
+          "source": "semcache replay examples/support_log.jsonl --threshold 0.6"
+        },
+        {
+          "label": "Wrong-intent hits at 0.60 (guards off / on)",
+          "value": "22.2% / 0%",
+          "source": "semcache sweep examples/support_log.jsonl, with and without --no-guards"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "1 (NumPy)",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "semcache",
+        "semantic cache",
+        "llm cache",
+        "prompt cache",
+        "cache llm calls",
+        "reduce llm cost",
+        "embedding cache",
+        "llm cost saving",
+        "gpt cache",
+        "response cache",
+        "tenant isolation",
+        "cache hit rate"
+      ]
+    },
+    {
       "slug": "jwtlint",
       "name": "jwtlint",
       "title": "JWT Security Auditor",
@@ -4454,6 +4543,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "semcache",
             "jwtlint",
             "etlflow",
             "catalogclean",
@@ -4523,6 +4613,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "semcache",
             "jwtlint",
             "etlflow",
             "catalogclean",
@@ -4608,6 +4699,7 @@
           "name": "Embeddings and vector search",
           "level": "evidenced",
           "projects": [
+            "semcache",
             "pdf-qa-rag"
           ]
         },
@@ -4669,6 +4761,7 @@
           "name": "LLM cost tracking, budgets and forecasting",
           "level": "evidenced",
           "projects": [
+            "semcache",
             "llmcost"
           ]
         },
@@ -4719,6 +4812,13 @@
           "level": "evidenced",
           "projects": [
             "catalogclean"
+          ]
+        },
+        {
+          "name": "Semantic caching for LLM calls (thresholds, entity guards, tenant isolation)",
+          "level": "evidenced",
+          "projects": [
+            "semcache"
           ]
         }
       ]
@@ -5030,6 +5130,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "semcache",
             "jwtlint",
             "etlflow",
             "catalogclean",
