@@ -38,6 +38,98 @@
   },
   "projects": [
     {
+      "slug": "tablecheck",
+      "name": "tablecheck",
+      "title": "Warehouse Data Tests",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Write your data expectations once in YAML and check every load: missing values, duplicates, orphan keys, unknown statuses and stale tables, with the bad rows shown and JUnit output for CI.",
+      "blurb": "A small dbt-style test runner without a dbt project. Tests are declared per table and column in YAML: not_null, unique, accepted_values, relationships, range, unique_combination, expression, row_count and freshness, each with optional severity, where filter and name. Every test becomes one SQL query that returns the failing rows; the count and the first rows are reported. Table and column names are validated and quoted, and values are bound as parameters. A test that cannot run is reported as an error while the rest still run. Output goes to the console, JSON and JUnit XML, and the exit code stops the pipeline. Works on DuckDB and SQLite.",
+      "repo": "https://github.com/nikbhtt/tablecheck",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "SQLite",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small data teams load tables every day and usually learn that something broke when a dashboard looks wrong: an order for a customer that does not exist, a duplicated order ID, a new status nobody mapped, or a load that quietly stopped.",
+        "tablecheck runs those checks after each load and fails the pipeline with the offending rows in the log. On a made-up shop warehouse with six planted problems (duplicate order, orphan customer, unknown status, negative amount, duplicate line, duplicate email), all six were found, plus a missing email reported as a warning, from 17 tests."
+      ],
+      "decisions": [
+        {
+          "what": "Every test is a query for the failing rows.",
+          "why": "The same SQL gives the count and the sample rows, so a failure always shows what is wrong, not only that something is."
+        },
+        {
+          "what": "Names checked, values bound.",
+          "why": "Table and column names must be plain identifiers and are quoted; accepted values and limits are parameters, so a test file cannot inject SQL through them."
+        },
+        {
+          "what": "NULLs only fail not_null.",
+          "why": "Other tests ignore NULLs so one missing value is reported once, not by four different tests."
+        },
+        {
+          "what": "Warnings do not fail the run by default.",
+          "why": "Teams can add a check as a warning first and make it blocking with --warn-as-error once the data is clean."
+        }
+      ],
+      "next": [
+        {
+          "what": "Postgres and Snowflake connections.",
+          "why": "Run the same YAML against the production warehouse."
+        },
+        {
+          "what": "Store results over time.",
+          "why": "Show which tests started failing after which load."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Test types",
+          "value": "9",
+          "source": "not_null, unique, accepted_values, relationships, range, unique_combination, expression, row_count, freshness"
+        },
+        {
+          "label": "Planted problems found (example)",
+          "value": "6 of 6",
+          "source": "examples/tests.yml on examples/make_example.py, plus 1 warning"
+        },
+        {
+          "label": "Report formats",
+          "value": "3",
+          "source": "console, JSON, JUnit XML"
+        }
+      ],
+      "aliases": [
+        "tablecheck",
+        "data tests",
+        "data quality",
+        "dbt tests",
+        "dbt",
+        "great expectations",
+        "duckdb",
+        "sqlite",
+        "not null",
+        "unique",
+        "referential integrity",
+        "freshness",
+        "junit",
+        "data validation",
+        "yaml"
+      ]
+    },
+    {
       "slug": "apinbox",
       "name": "apinbox",
       "title": "AP Invoice Email Intake",
@@ -5008,6 +5100,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "tablecheck",
             "apinbox",
             "keygate",
             "shifthours",
@@ -5072,6 +5165,7 @@
           "name": "SQL",
           "level": "evidenced",
           "projects": [
+            "tablecheck",
             "etlflow",
             "xlreport",
             "webhook-relay",
@@ -5083,6 +5177,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "tablecheck",
             "apinbox",
             "keygate",
             "shifthours",
@@ -5333,6 +5428,7 @@
           "name": "DuckDB and Parquet",
           "level": "evidenced",
           "projects": [
+            "tablecheck",
             "auditchain",
             "api-ingest-duckdb",
             "sqlguard"
@@ -5349,6 +5445,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "tablecheck",
             "etlflow",
             "vulnprio",
             "reorderplan",
@@ -5446,6 +5543,13 @@
           "level": "evidenced",
           "projects": [
             "shifthours"
+          ]
+        },
+        {
+          "name": "Data quality testing (YAML tests, freshness, referential integrity, JUnit in CI)",
+          "level": "evidenced",
+          "projects": [
+            "tablecheck"
           ]
         }
       ]
@@ -5651,6 +5755,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "tablecheck",
             "apinbox",
             "keygate",
             "shifthours",
