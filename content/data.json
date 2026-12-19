@@ -38,6 +38,97 @@
   },
   "projects": [
     {
+      "slug": "callqa",
+      "name": "callqa",
+      "title": "Call QA Scorer",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Score every support call against your QA checklist, with the quote behind each verdict, and check the scorer against your QA team before you trust it.",
+      "blurb": "A Python tool that reads call transcripts (text exports or JSON) and scores them against a checklist written in JSON: greeting and name in the first seconds, the recording notice, identity verification before any account details, empathy, an 'anything else' check, a polite close, no promises the agent can't keep, no card numbers spoken on the recording (Luhn-checked) and no long silences. Critical misses fail the call. Agent scorecards and the most-missed items show where to coach. It then compares its verdicts with a sample your QA team already labelled (agreement and Cohen's kappa per item, plus every disagreement with evidence), so weak rules are found before rollout. An optional LLM judge handles questions rules can't, and a 'yes' only counts if it quotes the transcript.",
+      "repo": "https://github.com/nikbhtt/callqa",
+      "stack": [
+        "Python",
+        "LLM evaluation",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Support teams can usually QA only a few percent of calls by hand, so compliance misses such as a skipped recording notice, account details given before the caller is verified, or a card number read out on a recorded line go unnoticed until a complaint or an audit.",
+        "callqa checks every call and shows its working. On 40 synthetic calls from four agents with different habits it finds each habit (one skips the recording notice, one talks about the account before verifying, one over-promises and forgets to close). Its calibration report agreed with the human labels on 96.6% of 440 checks and pointed straight at the one weak rule: the empathy patterns missed 'that must be really frustrating'. Adding that one pattern raised agreement to 99.1%."
+      ],
+      "decisions": [
+        {
+          "what": "A checklist in JSON, not code.",
+          "why": "QA leads can add a phrase, change a time window or mark an item critical without touching Python."
+        },
+        {
+          "what": "Evidence for every verdict.",
+          "why": "Each pass or miss points to the turn and time that decided it, so an agent can see exactly what to change and a reviewer can overrule it quickly."
+        },
+        {
+          "what": "Calibrate before trusting.",
+          "why": "Agreement, kappa and a disagreements file against human labels turn 'is the bot right?' into a measured answer per checklist item."
+        },
+        {
+          "what": "The LLM must quote the call.",
+          "why": "A model 'yes' whose quote is not in the cited turn is scored as a miss and flagged for review, so a made-up answer cannot pass a call."
+        }
+      ],
+      "next": [
+        {
+          "what": "Speech-to-text front end.",
+          "why": "Take audio files straight in through Whisper with speaker labels, instead of transcripts."
+        },
+        {
+          "what": "Trend dashboard.",
+          "why": "Weekly agent scores and miss rates over time, so coaching can be checked for effect."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "13",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Check types",
+          "value": "6",
+          "source": "phrase, ordering, prohibited, card number, silence, LLM"
+        },
+        {
+          "label": "Agreement with human QA (example)",
+          "value": "96.6% to 99.1%",
+          "source": "before and after fixing the empathy rule, 440 labelled checks"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "callqa",
+        "call qa",
+        "call center",
+        "contact centre",
+        "call centre",
+        "support calls",
+        "quality assurance",
+        "qa scorecard",
+        "agent scorecard",
+        "speech analytics",
+        "call transcript",
+        "compliance monitoring",
+        "pci",
+        "customer service",
+        "llm judge"
+      ]
+    },
+    {
       "slug": "trailhunt",
       "name": "trailhunt",
       "title": "CloudTrail Threat Hunter",
@@ -4639,6 +4730,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "callqa",
             "trailhunt",
             "semcache",
             "jwtlint",
@@ -4710,6 +4802,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "callqa",
             "trailhunt",
             "semcache",
             "jwtlint",
@@ -4784,6 +4877,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "callqa",
             "weeklydigest",
             "llmredteam",
             "meetingactions",
@@ -4805,6 +4899,7 @@
           "name": "LLM evaluation",
           "level": "evidenced",
           "projects": [
+            "callqa",
             "llmredteam",
             "rageval"
           ]
@@ -4867,6 +4962,7 @@
           "name": "Meeting transcript action extraction",
           "level": "evidenced",
           "projects": [
+            "callqa",
             "meetingactions"
           ]
         },
@@ -4917,6 +5013,13 @@
           "level": "evidenced",
           "projects": [
             "semcache"
+          ]
+        },
+        {
+          "name": "Call transcript QA scoring (checklists, evidence, agreement with human raters)",
+          "level": "evidenced",
+          "projects": [
+            "callqa"
           ]
         }
       ]
@@ -5238,6 +5341,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "callqa",
             "trailhunt",
             "semcache",
             "jwtlint",
