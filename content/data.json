@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "jwtlint",
+      "name": "jwtlint",
+      "title": "JWT Security Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Catch risky JWT settings and tokens before release: alg none, weak HMAC secrets, algorithm confusion, disabled checks, long lifetimes and stale keys.",
+      "blurb": "A Python CLI and CI gate that reads a service's JWT settings (JSON or TOML) and a file of sample tokens, then reports 15 kinds of problems with a severity and a fix: 'none' accepted, HMAC secrets that are short or placeholders, HS and RS algorithms allowed together, signature or expiry checks switched off, long token lifetimes, large clock leeway, weak RSA keys, keys without a kid or past their rotation date, jku/x5u headers, and passwords or card numbers in readable claims. Output is text, JSON or SARIF. It only decodes tokens and never guesses secrets.",
+      "repo": "https://github.com/nikbhtt/jwtlint",
+      "stack": [
+        "Python",
+        "SARIF",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most JWT incidents come from the settings around the library, not the library itself: 'none' left in the allowed algorithms, a secret called changeme, expiry checks disabled during a migration and never turned back on, day-long access tokens, or a signing key nobody has rotated. These are easy to miss in review because they live in config, not code.",
+        "jwtlint turns those checks into a gate. On the example settings and tokens it reports 20 findings (3 critical, 9 high), the clean example passes with none, and the exit code fails a pull request that weakens the settings."
+      ],
+      "decisions": [
+        {
+          "what": "Audit a neutral settings file.",
+          "why": "Every framework stores JWT options differently, so a small exported settings file keeps the tool framework-agnostic and easy to run in CI."
+        },
+        {
+          "what": "Decode only, never crack.",
+          "why": "Secret strength is judged from length, a placeholder list and an entropy estimate of the configured value, so the tool is safe to run anywhere."
+        },
+        {
+          "what": "Luhn check for card numbers.",
+          "why": "Order IDs and phone numbers in claims don't trigger false alarms; only numbers that pass the card checksum do."
+        },
+        {
+          "what": "Pinned date for key age.",
+          "why": "--today fixes the date used for rotation rules, so CI results don't change from one day to the next."
+        }
+      ],
+      "next": [
+        {
+          "what": "Framework adapters.",
+          "why": "Read settings straight from Spring Security, Django SimpleJWT and express-jwt configs instead of a hand-written file."
+        },
+        {
+          "what": "Live JWKS check.",
+          "why": "Fetch your own JWKS URL and check key sizes, kid uniqueness and rotation against the policy."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "24",
+          "source": "pytest, run by GitHub Actions on Python 3.11 and 3.12"
+        },
+        {
+          "label": "Rules",
+          "value": "15",
+          "source": "jwtlint/findings.py"
+        },
+        {
+          "label": "Example findings (critical / high)",
+          "value": "20 (3 / 9)",
+          "source": "jwtlint --config examples/weak.json --tokens examples/tokens.txt"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "jwtlint",
+        "jwt",
+        "json web token",
+        "jwt security",
+        "alg none",
+        "algorithm confusion",
+        "hs256",
+        "rs256",
+        "jwks",
+        "key rotation",
+        "token audit",
+        "auth tokens",
+        "bearer token",
+        "oauth token",
+        "api authentication"
+      ]
+    },
+    {
       "slug": "etlflow",
       "name": "etlflow",
       "title": "Daily ETL with Prefect",
@@ -4364,6 +4454,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "jwtlint",
             "etlflow",
             "catalogclean",
             "rulesift",
@@ -4432,6 +4523,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "jwtlint",
             "etlflow",
             "catalogclean",
             "rulesift",
@@ -4780,6 +4872,7 @@
           "name": "SARIF and CI security gates",
           "level": "evidenced",
           "projects": [
+            "jwtlint",
             "iamaudit",
             "sshdaudit",
             "dockerlint",
@@ -4907,6 +5000,13 @@
           "projects": [
             "rulesift"
           ]
+        },
+        {
+          "name": "Authentication token security (JWT settings, algorithm confusion, key rotation)",
+          "level": "evidenced",
+          "projects": [
+            "jwtlint"
+          ]
         }
       ]
     },
@@ -4930,6 +5030,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "jwtlint",
             "etlflow",
             "catalogclean",
             "rulesift",
