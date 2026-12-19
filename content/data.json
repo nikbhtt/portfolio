@@ -38,6 +38,103 @@
   },
   "projects": [
     {
+      "slug": "apinbox",
+      "name": "apinbox",
+      "title": "AP Invoice Email Intake",
+      "areas": [
+        "ai",
+        "data",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Turn an accounts-payable mailbox into a checked invoice queue: what each mail is, the invoice fields, and the duplicates and payment-fraud signs a person must see.",
+      "blurb": "Reads a mailbox export (.eml), labels each mail as invoice, credit note, reminder, vendor statement, remittance advice or noise, and pulls out invoice number, total due, currency, dates, Net terms, PO and GSTIN from bodies, text/CSV/HTML attachments and PDF text. Each value keeps the line it came from. Invoices are checked against a vendor master (lookalike domains, Reply-To to another domain, bank-change requests, GSTIN mismatch, urgency) and against the batch and the ledger for duplicates. Clean invoices go to a due-date-sorted queue; everything else goes to a review list with reasons. An optional LLM labels unclear mail and fills missing fields only with values found in the email.",
+      "repo": "https://github.com/nikbhtt/apinbox",
+      "stack": [
+        "Python",
+        "pypdf (optional)",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Small finance teams get invoices by email mixed with reminders, credit notes, statements and newsletters. Someone opens every mail, types the invoice into a sheet, and has to spot the resent duplicate and the 'we changed our bank' email from a lookalike domain.",
+        "apinbox does the reading and the checking and leaves the decisions to a person. On a made-up mailbox of 17 emails it put 4 invoices in the payment queue (INR 276,710 and USD 1,240), sent 10 to review with reasons, 2 of them high risk (a lookalike vendor domain and a Reply-To to gmail.com), and ignored 3 newsletters and payment confirmations."
+      ],
+      "decisions": [
+        {
+          "what": "Rules first, LLM only as a fallback.",
+          "why": "Most AP mail is predictable, rules are free and explainable, and the LLM is only asked about mail the rules could not label."
+        },
+        {
+          "what": "LLM values must appear in the email.",
+          "why": "An invented amount or due date is dropped and the reason recorded, so the model cannot put a made-up figure into the payment queue."
+        },
+        {
+          "what": "Never open unknown attachments.",
+          "why": "Only text, CSV, HTML and PDF text are read; anything else is listed as unreadable and sent to review."
+        },
+        {
+          "what": "Everything doubtful goes to review, not to the bin.",
+          "why": "Credit notes, reminders, statements and unclear mail from a known vendor are shown to a person with the reason, high-risk items first."
+        }
+      ],
+      "next": [
+        {
+          "what": "Read straight from IMAP or Microsoft Graph.",
+          "why": "Skip the export step and mark processed mails in the mailbox."
+        },
+        {
+          "what": "Export the queue to Tally or Zoho Books format.",
+          "why": "Let the checked invoices go into the books without retyping."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Emails in the example mailbox",
+          "value": "17",
+          "source": "examples/make_examples.py, all fictional"
+        },
+        {
+          "label": "Ready / review / ignored",
+          "value": "4 / 10 / 3",
+          "source": "apinbox run on the example mailbox"
+        },
+        {
+          "label": "High-risk mails flagged",
+          "value": "2",
+          "source": "lookalike domain and Reply-To to another domain"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "0",
+          "source": "pypdf is optional, for PDF attachments"
+        }
+      ],
+      "aliases": [
+        "apinbox",
+        "accounts payable",
+        "ap automation",
+        "invoice email",
+        "invoice intake",
+        "invoice inbox",
+        "invoice extraction",
+        "email classification",
+        "vendor fraud",
+        "bec",
+        "business email compromise",
+        "duplicate invoice",
+        "eml",
+        "gstin",
+        "invoice processing"
+      ]
+    },
+    {
       "slug": "keygate",
       "name": "keygate",
       "title": "API Key Gateway",
@@ -4911,6 +5008,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "apinbox",
             "keygate",
             "shifthours",
             "callqa",
@@ -4985,6 +5083,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "apinbox",
             "keygate",
             "shifthours",
             "callqa",
@@ -5062,6 +5161,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "apinbox",
             "callqa",
             "weeklydigest",
             "llmredteam",
@@ -5109,6 +5209,7 @@
           "name": "Document extraction (PDF, LLM fallback)",
           "level": "evidenced",
           "projects": [
+            "apinbox",
             "clausewatch",
             "docrouter",
             "invoice-extractor"
@@ -5205,6 +5306,13 @@
           "level": "evidenced",
           "projects": [
             "callqa"
+          ]
+        },
+        {
+          "name": "Accounts payable invoice intake (email classification, field extraction, payment-fraud checks)",
+          "level": "evidenced",
+          "projects": [
+            "apinbox"
           ]
         }
       ]
@@ -5543,6 +5651,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "apinbox",
             "keygate",
             "shifthours",
             "callqa",
