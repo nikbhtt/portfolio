@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 57 public projects, 1081 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 58 public projects, 1091 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 57 public projects, 1081 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 58 public projects, 1091 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 57 builds, 1081 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 58 builds, 1091 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">57</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1081</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">58</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1091</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -56,10 +56,10 @@
   <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
-<div class="readout ro1">AI<b>25 builds</b></div>
-<div class="readout ro2">Data<b>42 builds</b></div>
-<div class="readout ro3">Security<b>25 builds</b></div>
-<div class="readout ro4">CI<b>57/57 green</b></div>
+<div class="readout ro1">AI<b>26 builds</b></div>
+<div class="readout ro2">Data<b>43 builds</b></div>
+<div class="readout ro3">Security<b>26 builds</b></div>
+<div class="readout ro4">CI<b>58/58 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/keygate.html" data-glyph="S">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/apinbox.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag data">Data</span><span class="tag security">Security</span></div>
+  <h3>AP Invoice Email Intake</h3>
+  <p>Reads a mailbox export (.eml), labels each mail as invoice, credit note, reminder, vendor statement, remittance advice or noise, and pulls out invoice number, total due, currency, dates, Net terms, PO and GSTIN from bodies, text/CSV/HTML attachments and PDF text. Each value keeps the line it came from. Invoices are checked against a vendor master (lookalike domains, Reply-To to another domain, bank-change requests, GSTIN mismatch, urgency) and against the batch and the ledger for duplicates. Clean invoices go to a due-date-sorted queue; everything else goes to a review list with reasons. An optional LLM labels unclear mail and fills missing fields only with values found in the email.</p>
+  <div class="num"><span><b class="tabular">10</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/keygate.html" data-glyph="S">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
   <h3>API Key Gateway</h3>
   <p>A small FastAPI gateway that sits in front of an existing API. Keys are stored only as SHA-256 hashes and checked in constant time; revoked keys are refused. Each plan has a token-bucket rate limit and an optional daily quota, and 429 responses carry Retry-After and X-RateLimit headers. Routes are allowlisted by method and path, optionally per key. The key header is stripped before forwarding, and request IDs and the client IP are added. Every request gets a JSON log line with secret-looking query values redacted. An IP that keeps sending bad keys is blocked for a while, and alerts fire for key guessing, repeated rate limiting and exhausted quotas. A report command summarises traffic and rejections per key.</p>
@@ -81,13 +86,8 @@
   <h3>Attendance Hours Calculator</h3>
   <p>A Python tool for offices, factories and clinics that export punches from a biometric device as a flat CSV. It merges double taps, assigns night-shift punches that cross midnight to the right shift day, pairs ins and outs even when the device records no direction, deducts the break only once, counts late arrival and early leave beyond each shift's grace period, pays overtime only past a threshold and in whole blocks, treats weekly-off and holiday work as overtime, and applies a '3 lates = half day' rule. Days with a forgotten punch are flagged for regularisation, never guessed. Output is an Excel workbook (Summary with live SUM totals, Daily, Exceptions) plus CSVs for payroll software.</p>
   <div class="num"><span><b class="tabular">12</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/callqa.html" data-glyph="A">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag data">Data</span></div>
-  <h3>Call QA Scorer</h3>
-  <p>A Python tool that reads call transcripts (text exports or JSON) and scores them against a checklist written in JSON: greeting and name in the first seconds, the recording notice, identity verification before any account details, empathy, an 'anything else' check, a polite close, no promises the agent can't keep, no card numbers spoken on the recording (Luhn-checked) and no long silences. Critical misses fail the call. Agent scorecards and the most-missed items show where to coach. It then compares its verdicts with a sample your QA team already labelled (agreement and Cohen's kappa per item, plus every disagreement with evidence), so weak rules are found before rollout. An optional LLM judge handles questions rules can't, and a 'yes' only counts if it quotes the transcript.</p>
-  <div class="num"><span><b class="tabular">13</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 57 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 58 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
