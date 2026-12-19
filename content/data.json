@@ -38,6 +38,96 @@
   },
   "projects": [
     {
+      "slug": "shifthours",
+      "name": "shifthours",
+      "title": "Attendance Hours Calculator",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-19",
+      "tagline": "Turn a month of biometric attendance punches into payroll-ready days, late marks and overtime, with every day that needs HR listed instead of guessed.",
+      "blurb": "A Python tool for offices, factories and clinics that export punches from a biometric device as a flat CSV. It merges double taps, assigns night-shift punches that cross midnight to the right shift day, pairs ins and outs even when the device records no direction, deducts the break only once, counts late arrival and early leave beyond each shift's grace period, pays overtime only past a threshold and in whole blocks, treats weekly-off and holiday work as overtime, and applies a '3 lates = half day' rule. Days with a forgotten punch are flagged for regularisation, never guessed. Output is an Excel workbook (Summary with live SUM totals, Daily, Exceptions) plus CSVs for payroll software.",
+      "repo": "https://github.com/nikbhtt/shifthours",
+      "stack": [
+        "Python",
+        "openpyxl",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Month-end attendance is still done by hand in many small businesses: someone exports the punch log, then spends days in Excel working out who was late, who worked a Sunday, which night-shift punch belongs to which day and who forgot to punch out. Mistakes show up as wrong salaries and disputes.",
+        "shifthours applies the same written rules every month. On a generated December for 10 employees across general, early and night shifts it dropped 25 double taps, computed 62.5 overtime hours, applied late-mark deductions, and listed 8 missed punches plus a punch from an unknown employee ID for HR to fix, all in one workbook."
+      ],
+      "decisions": [
+        {
+          "what": "Never guess a missing punch.",
+          "why": "A day with an odd number of punches is marked missed_punch and kept out of both paid days and loss of pay until HR regularises it, so nobody is docked for a device problem."
+        },
+        {
+          "what": "Assign punches by shift window, not calendar date.",
+          "why": "A 06:05 punch-out belongs to the night shift that started at 22:00 the day before, so night workers are not shown as two half days."
+        },
+        {
+          "what": "Policy in a JSON file.",
+          "why": "Grace minutes, break length, overtime threshold and rounding, late-mark rule and holidays change per company and can be edited without touching code."
+        },
+        {
+          "what": "Live formulas in the workbook.",
+          "why": "The TOTAL row uses SUM formulas, so if HR corrects a cell the totals update instead of going stale."
+        }
+      ],
+      "next": [
+        {
+          "what": "Rosters.",
+          "why": "Different shifts on different days for the same person, read from a roster sheet."
+        },
+        {
+          "what": "Leave integration.",
+          "why": "Mark approved leave so it is paid rather than counted as absent."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "12",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Overtime hours (example month)",
+          "value": "62.5",
+          "source": "10 generated employees, December 2026"
+        },
+        {
+          "label": "Double taps merged (example)",
+          "value": "25",
+          "source": "same run, 3 minute window"
+        },
+        {
+          "label": "Required dependencies",
+          "value": "1",
+          "source": "openpyxl, pyproject.toml"
+        }
+      ],
+      "aliases": [
+        "shifthours",
+        "attendance",
+        "biometric",
+        "punch",
+        "time and attendance",
+        "payroll",
+        "overtime",
+        "night shift",
+        "late marks",
+        "missed punch",
+        "essl",
+        "zkteco",
+        "hr",
+        "timesheet",
+        "shift"
+      ]
+    },
+    {
       "slug": "callqa",
       "name": "callqa",
       "title": "Call QA Scorer",
@@ -4730,6 +4820,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "shifthours",
             "callqa",
             "trailhunt",
             "semcache",
@@ -4802,6 +4893,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "shifthours",
             "callqa",
             "trailhunt",
             "semcache",
@@ -5129,6 +5221,7 @@
           "name": "Excel report automation (openpyxl, formula totals, charts)",
           "level": "evidenced",
           "projects": [
+            "shifthours",
             "xlreport"
           ]
         },
@@ -5136,6 +5229,7 @@
           "name": "Helpdesk SLA reporting (business-hours calendars, time zones, paused time)",
           "level": "evidenced",
           "projects": [
+            "shifthours",
             "slaclock"
           ]
         },
@@ -5144,6 +5238,13 @@
           "level": "evidenced",
           "projects": [
             "etlflow"
+          ]
+        },
+        {
+          "name": "Attendance and payroll hours (shift rules, night shifts, overtime, missed punches)",
+          "level": "evidenced",
+          "projects": [
+            "shifthours"
           ]
         }
       ]
@@ -5341,6 +5442,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "shifthours",
             "callqa",
             "trailhunt",
             "semcache",
