@@ -38,6 +38,212 @@
   },
   "projects": [
     {
+      "slug": "certwatch",
+      "name": "certwatch",
+      "title": "TLS Certificate Inventory and Expiry Alerts",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Keep a list of the TLS certificates you own and find the ones that will cause an outage or fail an audit: expiring, expired, weak, wrongly named or copied to too many places.",
+      "blurb": "A command-line tool that reads certificate files and folders (PEM, DER, bundles) and host exports captured from your own servers, and never connects to anything itself. It records subject, SANs, issuer, key type and size, signature algorithm, validity and fingerprint for each certificate, then runs eleven checks: expired, expiring (high under 14 days, medium under 60), not yet valid, weak keys, SHA-1 or MD5 signatures, missing SANs, served leaf not matching the host name (wildcards match one label, as browsers do), self-signed leaves, lifetimes over 398 days, the same certificate stored in several places, and wildcards. Output is a text report, a CSV inventory, JSON, or one-line alerts for chat, and --fail-on sets the exit code for CI or cron.",
+      "repo": "https://github.com/nikbhtt/certwatch",
+      "stack": [
+        "Python",
+        "cryptography",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Certificate outages still happen because nobody owns the list: a certificate copied to three servers gets renewed on one, an old printer still uses SHA-1, and a status page serves a certificate for another host name.",
+        "certwatch builds that list from files. On a made-up folder of 12 certificates it reported 1 critical (expired), 4 high (expiring in 10 days, wrong host name, RSA 1024 key, SHA-1 signature), 3 medium, 2 low and 1 info finding, and the CI job checks those exact counts."
+      ],
+      "decisions": [
+        {
+          "what": "Offline by design: it reads files and captured chains only.",
+          "why": "Scanning live hosts needs network access and permission; this way it runs in CI or on an air-gapped box."
+        },
+        {
+          "what": "Tests build real certificates on the fly.",
+          "why": "Every check is tested against genuine X.509 data; SHA-1 is simulated by relabelling the signature algorithm because current OpenSSL refuses to sign with it."
+        },
+        {
+          "what": "Wildcard and duplicate notes are grouped by fingerprint.",
+          "why": "One certificate copied to three places should give one note, not three."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "21",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Checks",
+          "value": "11",
+          "source": "certwatch/checks.py"
+        }
+      ],
+      "next": [
+        {
+          "what": "Chain validation against a trust store.",
+          "why": "A leaf can be fine while the intermediate the server sends is expired or missing."
+        },
+        {
+          "what": "Read certificates from Kubernetes secrets and cloud certificate managers.",
+          "why": "That is where many teams keep them today."
+        }
+      ],
+      "aliases": [
+        "tls",
+        "ssl",
+        "certificate",
+        "certificates",
+        "cert expiry",
+        "x509",
+        "pki",
+        "certificate inventory"
+      ]
+    },
+    {
+      "slug": "scd2load",
+      "name": "scd2load",
+      "title": "SCD Type 2 CDC Loader",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Apply change-data-capture files to type 2 slowly changing dimension tables in DuckDB, and keep history right when changes arrive late, twice or not at all.",
+      "blurb": "A loader that turns a stream of inserts, updates and deletes (CSV or JSON Lines, including Debezium op codes) into versioned dimension rows with valid_from, valid_to and is_current. For every key a batch touches it rebuilds the timeline from the existing history plus the new changes at their source timestamps, collapses identical states and writes it back in one transaction. That handles late-arriving changes, duplicate deliveries, no-op updates, ties broken by source sequence, deletes followed by re-inserts and type 1 columns that overwrite every version. Each file is logged by content hash so a re-run is skipped, bad rows are rejected with file and line instead of failing the load, and an integrity check runs after every batch.",
+      "repo": "https://github.com/nikbhtt/scd2load",
+      "stack": [
+        "Python",
+        "DuckDB",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Hand-written SCD2 loads break on messy data: a change from 5 November that arrives after the 10 November change lands on top as if it were newest, a retry creates a duplicate version, and a half-finished job applied twice corrupts history.",
+        "scd2load rebuilds each touched key's history instead of patching the current row. In the example, a late change for one customer is slotted into the right place (giving it 4 versions), a duplicate and a no-op are dropped, 2 bad rows are rejected with their line numbers, and the table ends with 9 rows, 4 of them current."
+      ],
+      "decisions": [
+        {
+          "what": "Rebuild the timeline per key rather than close-and-insert.",
+          "why": "One approach then covers late, duplicate and out-of-order changes, and re-applying the same changes leaves the table unchanged."
+        },
+        {
+          "what": "Log every batch by file name and content hash.",
+          "why": "A scheduler retry after a failure skips files already loaded instead of applying them twice."
+        },
+        {
+          "what": "Reject bad rows, keep loading the rest.",
+          "why": "One malformed timestamp should not block a whole day of changes; --strict is there when it should."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        }
+      ],
+      "next": [
+        {
+          "what": "Postgres and Snowflake targets.",
+          "why": "The timeline logic is warehouse-agnostic; only the read and write SQL differ."
+        },
+        {
+          "what": "Point-in-time join helper.",
+          "why": "Fact tables need the dimension version that was current at the event time."
+        }
+      ],
+      "aliases": [
+        "scd2",
+        "scd type 2",
+        "slowly changing dimension",
+        "cdc",
+        "change data capture",
+        "debezium",
+        "dimension history"
+      ]
+    },
+    {
+      "slug": "jobsignal",
+      "name": "jobsignal",
+      "title": "Job Posting Skill Extractor",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Turn a pile of job postings into a clean table of skills, seniority, salary and remote policy, then see which skills are in demand and what they pay.",
+      "blurb": "A command-line tool and library that reads job postings from JSON Lines, JSON, CSV or a folder of text files and pulls out the fields people actually filter on: skills from a 51-skill taxonomy split into required and nice to have, the strictest years of experience asked, a seniority level, salary normalised to annual INR (LPA, lakh, crore, USD per year, month or hour), and remote, hybrid or onsite with the regions a remote role is open to. A report then counts postings per skill, required vs nice-to-have mentions, median salary per skill, skills that appear together and how many remote roles are open to India, as Markdown, CSV or JSON. An optional LLM hook can fill in seniority only when the title and years say nothing, and its answer must be a known level.",
+      "repo": "https://github.com/nikbhtt/jobsignal",
+      "stack": [
+        "Python",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Job postings are free text in a hundred styles: \"₹25-35 LPA\", \"INR 28,00,000 per annum\", \"$120k-$150k\" and \"$75/hr\" are all salaries, and \"Remote (US only)\" is not a remote job for someone in India. Recruiters, job boards and training teams need these as columns before they can count anything.",
+        "jobsignal does that with rules that can be tested. On 12 made-up postings it found 8 remote roles, 6 of them open to India, Python in 9 postings (8 required, 1 nice to have) and a median salary midpoint of 34 LPA across the 6 that state an annual salary."
+      ],
+      "decisions": [
+        {
+          "what": "Rules first, LLM optional and only for seniority.",
+          "why": "Every field can be explained and tested; the model is used only where the text gives no signal, and it cannot invent a level."
+        },
+        {
+          "what": "Nice to have is decided per mention.",
+          "why": "A skill mentioned once as required and once as a bonus is required, so a posting is never under-counted."
+        },
+        {
+          "what": "Short skill names are matched case-sensitively with strict boundaries.",
+          "why": "Otherwise \"we go fast\" counts as Go and \"R&D\" counts as R."
+        },
+        {
+          "what": "Hourly rates stay out of salary medians.",
+          "why": "Mixing contract hourly pay with annual salaries would make every median meaningless."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "16",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Skills in taxonomy",
+          "value": "51",
+          "source": "skills.yaml, 6 categories"
+        }
+      ],
+      "next": [
+        {
+          "what": "More salary formats per region.",
+          "why": "Postings from Europe and the Gulf use currencies and periods the parser does not read yet."
+        },
+        {
+          "what": "Deduplicate the same job posted on several boards.",
+          "why": "Reposts inflate skill counts for popular roles."
+        }
+      ],
+      "aliases": [
+        "job posting",
+        "job postings",
+        "skill extractor",
+        "skills demand",
+        "salary parser",
+        "jd parser",
+        "job description"
+      ]
+    },
+    {
       "slug": "rbacwho",
       "name": "rbacwho",
       "title": "Kubernetes RBAC Auditor",
@@ -5254,7 +5460,10 @@
             "api-ingest-duckdb",
             "csv-recon-pipeline",
             "pdf-qa-rag",
-            "mailauthaudit"
+            "mailauthaudit",
+            "jobsignal",
+            "scd2load",
+            "certwatch"
           ]
         },
         {
@@ -5266,7 +5475,8 @@
             "xlreport",
             "webhook-relay",
             "sqlguard",
-            "api-ingest-duckdb"
+            "api-ingest-duckdb",
+            "scd2load"
           ]
         },
         {
@@ -5332,7 +5542,10 @@
             "api-ingest-duckdb",
             "csv-recon-pipeline",
             "pdf-qa-rag",
-            "mailauthaudit"
+            "mailauthaudit",
+            "jobsignal",
+            "scd2load",
+            "certwatch"
           ]
         }
       ]
@@ -5506,6 +5719,13 @@
           "projects": [
             "apinbox"
           ]
+        },
+        {
+          "name": "Job posting parsing (skill taxonomy, salary normalisation, remote policy)",
+          "level": "evidenced",
+          "projects": [
+            "jobsignal"
+          ]
         }
       ]
     },
@@ -5528,7 +5748,8 @@
             "tablecheck",
             "auditchain",
             "api-ingest-duckdb",
-            "sqlguard"
+            "sqlguard",
+            "scd2load"
           ]
         },
         {
@@ -5647,6 +5868,13 @@
           "level": "evidenced",
           "projects": [
             "tablecheck"
+          ]
+        },
+        {
+          "name": "Change data capture and SCD type 2 history (late-arriving data, idempotent loads)",
+          "level": "evidenced",
+          "projects": [
+            "scd2load"
           ]
         }
       ]
@@ -5836,6 +6064,13 @@
           "projects": [
             "rbacwho"
           ]
+        },
+        {
+          "name": "TLS certificate inventory and expiry monitoring (weak keys, SHA-1, name mismatch)",
+          "level": "evidenced",
+          "projects": [
+            "certwatch"
+          ]
         }
       ]
     },
@@ -5917,7 +6152,10 @@
             "api-ingest-duckdb",
             "csv-recon-pipeline",
             "pdf-qa-rag",
-            "mailauthaudit"
+            "mailauthaudit",
+            "jobsignal",
+            "scd2load",
+            "certwatch"
           ]
         },
         {
