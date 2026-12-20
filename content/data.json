@@ -38,6 +38,81 @@
   },
   "projects": [
     {
+      "slug": "repoposture",
+      "name": "repoposture",
+      "title": "GitHub Repository Security Posture Scoring",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Find the forgotten repos: unprotected branches, old admins, write-access deploy keys and over-powered workflows, scored and ranked across every repository you own.",
+      "blurb": "A Python tool that collects the security settings of your own GitHub repositories through the REST API (read-only, token from GITHUB_TOKEN) and audits them offline. It checks default-branch protection (reviews, stale approvals, required checks, admin bypass, force pushes and deletion), secret scanning and push protection, Dependabot alerts and update config, open secret and high-severity dependency alerts, admin count, outside or inactive admins, write-access deploy keys, webhooks over HTTP, without TLS checks or without a secret, and GitHub Actions token and approval permissions. Each repo gets a 0-100 score, a grade and a fix list, with text, markdown, JSON and CSV output and a --fail-under exit code for CI.",
+      "repo": "https://github.com/nikbhtt/repoposture",
+      "stack": [
+        "Python",
+        "GitHub REST API",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most teams protect one or two main repositories and forget the rest: an old service with an unprotected branch, an agency that still has admin, a write-access deploy key from years ago, a webhook posting over plain HTTP. GitHub shows these settings one repo and one page at a time.",
+        "repoposture scores them all at once. On a synthetic four-repo organisation it grades a well-run payments API A (100) and a neglected billing service F (0, with 1 critical and 8 high findings), and CI checks every grade."
+      ],
+      "decisions": [
+        {
+          "what": "Collect first, audit offline.",
+          "why": "The token is only needed once; audits, diffs and tests run on the JSON without network access or credentials."
+        },
+        {
+          "what": "Settings that cannot be read are reported, not assumed.",
+          "why": "A token without admin scope must not make a repo look safe or unsafe by default."
+        },
+        {
+          "what": "Archived repos are checked for access only.",
+          "why": "They are read-only, so the remaining risk is who still holds admin or write keys."
+        },
+        {
+          "what": "Simple, published weights (critical 20, high 10, medium 4, low 1).",
+          "why": "Owners can see exactly why a repo scored what it did and what moves the number."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "17",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Checks",
+          "value": "28",
+          "source": "branch protection, security features, access and integrations"
+        }
+      ],
+      "next": [
+        {
+          "what": "Ruleset inspection.",
+          "why": "Newer repos use rulesets instead of classic branch protection; these are flagged today but not yet scored."
+        },
+        {
+          "what": "Org-level settings.",
+          "why": "Base permissions, SSO enforcement and 2FA requirements apply to every repo at once."
+        }
+      ],
+      "aliases": [
+        "github security",
+        "branch protection",
+        "repository hardening",
+        "secret scanning",
+        "dependabot",
+        "access review",
+        "deploy keys",
+        "github actions permissions",
+        "devsecops",
+        "supply chain"
+      ]
+    },
+    {
       "slug": "embdrift",
       "name": "embdrift",
       "title": "Embedding Drift Monitoring for RAG Indexes",
@@ -5774,6 +5849,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "repoposture",
             "embdrift",
             "promptreg",
             "fimwatch",
@@ -5862,6 +5938,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "repoposture",
             "embdrift",
             "promptreg",
             "fimwatch",
@@ -6372,6 +6449,7 @@
           "name": "Dependency and supply-chain auditing",
           "level": "evidenced",
           "projects": [
+            "repoposture",
             "depaudit"
           ]
         },
@@ -6490,6 +6568,13 @@
           "projects": [
             "fimwatch"
           ]
+        },
+        {
+          "name": "Source code platform hardening (GitHub branch protection, access review, Actions permissions)",
+          "level": "evidenced",
+          "projects": [
+            "repoposture"
+          ]
         }
       ]
     },
@@ -6514,6 +6599,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "repoposture",
             "embdrift",
             "promptreg",
             "fimwatch",
