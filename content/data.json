@@ -38,6 +38,79 @@
   },
   "projects": [
     {
+      "slug": "llmlogguard",
+      "name": "llmlogguard",
+      "title": "PII-Safe Logging for LLM Apps",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Log every prompt and response you need for debugging without turning the log store into a database of customer emails, card numbers and pasted API keys.",
+      "blurb": "A small Python library and CLI that sits between an LLM app and its logs. It redacts emails, phone numbers, Luhn-checked card numbers, Verhoeff-checked Aadhaar-format numbers, PAN format, IP addresses, JWTs, private keys, OpenAI, Anthropic, AWS and GitHub keys, bearer tokens and password assignments from prompts, responses, errors and metadata before anything is written. It walks nested chat messages and tool-call arguments, can replace values with salted hashes so distinct users can still be counted, keeps a deterministic sample of normal calls but every error, truncates long text and purges day files after the retention period. A scan command audits logs you already have and exits 1 if anything sensitive is left.",
+      "repo": "https://github.com/nikbhtt/llmlogguard",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Teams log prompts and responses to debug and evaluate LLM features, and those logs fill up with personal data and the odd API key that a user pasted into a chat box. The log store often ends up with weaker access control and no deletion policy.",
+        "llmlogguard redacts before storing and enforces sampling and retention. In the demo, 40 synthetic chat calls at a 50% sample rate gave 20 stored records (all 4 errors kept), and a CI step scans the stored logs and fails if any PII or secret is left in them."
+      ],
+      "decisions": [
+        {
+          "what": "Validators instead of bigger regexes.",
+          "why": "A 16-digit order number is only treated as a card if it passes Luhn, and a 12-digit reference only as Aadhaar if it passes Verhoeff, which keeps false positives low without a model."
+        },
+        {
+          "what": "Hash mode refuses an empty salt.",
+          "why": "Unsalted hashes of emails or phone numbers can be reversed by brute force."
+        },
+        {
+          "what": "Sampling hashes the request id instead of calling random().",
+          "why": "A re-run keeps the same calls, and the behaviour can be tested exactly."
+        },
+        {
+          "what": "One log file per UTC day.",
+          "why": "Retention becomes a file delete rather than a rewrite of a large log."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "32",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Detectors",
+          "value": "14",
+          "source": "llmlogguard/redact.py"
+        }
+      ],
+      "next": [
+        {
+          "what": "Optional NER pass for names and addresses.",
+          "why": "Patterns cannot find a person's name in free text."
+        },
+        {
+          "what": "Ready-made hooks for common LLM SDKs and OpenTelemetry.",
+          "why": "So teams can add it with one line instead of a decorator."
+        }
+      ],
+      "aliases": [
+        "llm logging",
+        "pii logging",
+        "prompt logging",
+        "redaction",
+        "log redaction",
+        "secrets in logs",
+        "llm observability",
+        "data retention"
+      ]
+    },
+    {
       "slug": "certwatch",
       "name": "certwatch",
       "title": "TLS Certificate Inventory and Expiry Alerts",
@@ -5401,6 +5474,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "llmlogguard",
             "rbacwho",
             "tablecheck",
             "apinbox",
@@ -5483,6 +5557,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "llmlogguard",
             "rbacwho",
             "tablecheck",
             "apinbox",
@@ -5566,6 +5641,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "llmlogguard",
             "apinbox",
             "callqa",
             "weeklydigest",
@@ -5929,6 +6005,7 @@
           "name": "PII detection and masking",
           "level": "evidenced",
           "projects": [
+            "llmlogguard",
             "llmredteam",
             "outputguard",
             "piiredact"
@@ -6095,6 +6172,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "llmlogguard",
             "rbacwho",
             "tablecheck",
             "apinbox",
