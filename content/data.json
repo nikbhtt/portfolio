@@ -38,6 +38,82 @@
   },
   "projects": [
     {
+      "slug": "toolgate",
+      "name": "toolgate",
+      "title": "Policy Checks for LLM Agent Tool Calls",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Allow, deny or hold for a human: every tool call an agent makes is checked against a policy before it runs, and logged so tampering shows.",
+      "blurb": "A Python library and CLI that sits between an LLM and its tool functions. Each proposed call is checked against a JSON policy: a tool allowlist (default deny), a JSON Schema for the arguments, path roots and deny globs for file tools, host allowlists with SSRF blocking for URL tools (private and metadata addresses, user@host and look-alike host tricks, wrong scheme or port), regex deny patterns per argument, per-session rate limits and call caps, and human approval rules such as refunds over a threshold. Blocked calls return a short reason the model can act on. Every decision goes to a SHA-256 hash-chained JSONL audit log with secret keys redacted, and recorded sessions can be replayed in CI as a red-team regression test.",
+      "repo": "https://github.com/nikbhtt/toolgate",
+      "stack": [
+        "Python",
+        "JSON Schema",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "An agent that can read files, fetch URLs, send email or issue refunds will eventually be told to misuse them, whether by a model mistake or by instructions hidden in a customer email or web page. Filtering the text alone does not hold; limiting what any instruction can make the agent do does.",
+        "toolgate checks each tool call before it runs. On a recorded synthetic support-agent session of 17 calls it allows the 5 normal ones, holds a 4,999 goodwill refund and an account closure for a human, and blocks 10, including path traversal, a cloud metadata fetch, a user@host URL trick, an exfiltration email, stacked SQL and an invented shell tool. CI replays that session on every push."
+      ],
+      "decisions": [
+        {
+          "what": "Default deny, with the policy validated strictly on load.",
+          "why": "Unknown keys, relative roots, bad regexes and invalid schemas fail loudly, so a typo cannot quietly switch a check off."
+        },
+        {
+          "what": "Limit actions, not words.",
+          "why": "Prompt-injection detectors can be talked around; an allowlist of tools, paths, hosts and amounts holds whatever the model was told."
+        },
+        {
+          "what": "Denied calls do not use up rate limits; calls held for approval do.",
+          "why": "Mistakes don't lock the agent out, but it can't flood the approval queue either."
+        },
+        {
+          "what": "Hash-chained audit log, with keys like token and password redacted at any depth.",
+          "why": "Editing, deleting or reordering a line is detected, and the log never stores the secrets it records calls about."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "27",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Recorded calls replayed in CI",
+          "value": "17",
+          "source": "synthetic support-agent session: 5 allowed, 2 held, 10 blocked"
+        }
+      ],
+      "next": [
+        {
+          "what": "Resolved-address pinning for URL tools.",
+          "why": "Host checks are lexical today; DNS rebinding has to be caught where the request is made."
+        },
+        {
+          "what": "Shared rate-limit storage.",
+          "why": "Counters are in-process, so several workers need Redis or a database to share them."
+        }
+      ],
+      "aliases": [
+        "llm agent security",
+        "tool calling",
+        "function calling",
+        "prompt injection defense",
+        "agent guardrails",
+        "ssrf protection",
+        "json schema validation",
+        "human in the loop",
+        "audit log",
+        "ai safety"
+      ]
+    },
+    {
       "slug": "repoposture",
       "name": "repoposture",
       "title": "GitHub Repository Security Posture Scoring",
@@ -5917,7 +5993,8 @@
             "mailauthaudit",
             "jobsignal",
             "scd2load",
-            "certwatch"
+            "certwatch",
+            "toolgate"
           ]
         },
         {
@@ -6006,7 +6083,8 @@
             "mailauthaudit",
             "jobsignal",
             "scd2load",
-            "certwatch"
+            "certwatch",
+            "toolgate"
           ]
         }
       ]
@@ -6036,7 +6114,8 @@
             "alertdigest",
             "outputguard",
             "promptguard",
-            "sqlguard"
+            "sqlguard",
+            "toolgate"
           ]
         },
         {
@@ -6203,6 +6282,13 @@
           "level": "evidenced",
           "projects": [
             "embdrift"
+          ]
+        },
+        {
+          "name": "Agent tool-call authorization (argument schemas, path and URL allowlists, SSRF blocking, human approval)",
+          "level": "evidenced",
+          "projects": [
+            "toolgate"
           ]
         }
       ]
@@ -6383,7 +6469,8 @@
           "projects": [
             "llmredteam",
             "promptguard",
-            "sqlguard"
+            "sqlguard",
+            "toolgate"
           ]
         },
         {
@@ -6427,7 +6514,8 @@
           "level": "evidenced",
           "projects": [
             "fimwatch",
-            "auditchain"
+            "auditchain",
+            "toolgate"
           ]
         },
         {
@@ -6665,7 +6753,8 @@
             "mailauthaudit",
             "jobsignal",
             "scd2load",
-            "certwatch"
+            "certwatch",
+            "toolgate"
           ]
         },
         {
