@@ -426,3 +426,14 @@ button.btn{font-family:inherit;cursor:pointer}
   .shelf-btn:disabled{opacity:.35;cursor:default}
 }
 @media (min-width:1024px) and (prefers-reduced-motion:reduce){.shelf{scroll-behavior:auto}.book,.spine,.cover{transition:none}}
+
+/* Shelf v3: an open book always shows its whole cover (title, tagline, blurb, buttons).
+   Wider book + taller shelf so text fits; if a long blurb still does not fit, the cover
+   scrolls inside the book instead of being cut off at the top. */
+@media (min-width:1024px){
+  .shelf{height:clamp(30rem,calc(100vh - 200px),40rem)}
+  .book.open{flex:0 0 min(46rem,72vw)}
+  .cover{min-width:min(46rem,72vw)}
+  .cover .blurb{max-width:68ch}
+  .cover-in{max-height:calc(100% - 2.8rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}
+}

@@ -289,8 +289,34 @@ function sirena(root, S, reduce) {
     sp.addEventListener('pointerleave', function () { clearTimeout(t); });
     sp.addEventListener('click', function (e) { clearTimeout(t); open(b, e.detail === 0); });
   });
-  function both() { sync(); navSync(); }
+  // Auto-fit: on desktop the shelf grows to the tallest cover, so a longer title or blurb
+  // never gets cut off. Capped near the screen height; past that the cover scrolls inside.
+  var desk = window.matchMedia('(min-width:1024px)');
+  function fit() {
+    shelf.style.minHeight = '';
+    if (!desk.matches) return;
+    var need = 0;
+    books.forEach(function (b) {
+      var ci = b.querySelector('.cover-in');
+      if (!ci) return;
+      var mh = ci.style.maxHeight;
+      ci.style.maxHeight = 'none';
+      need = Math.max(need, ci.scrollHeight);
+      ci.style.maxHeight = mh;
+    });
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var pad = parseFloat(getComputedStyle(shelf).paddingBottom) || 0;
+    need = Math.ceil(need + 2.8 * rem + pad + 4);
+    var cap = Math.max(window.innerHeight * 0.92, 30 * rem);
+    if (need > shelf.clientHeight) shelf.style.minHeight = Math.min(need, cap) + 'px';
+  }
+  var ft;
+  function refit() { clearTimeout(ft); ft = setTimeout(fit, 120); }
+  window.addEventListener('resize', refit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function both() { sync(); navSync(); fit(); }
   (wide.addEventListener ? wide.addEventListener('change', both) : wide.addListener(both));
+  (desk.addEventListener ? desk.addEventListener('change', fit) : desk.addListener(fit));
   both();
 })();
 
