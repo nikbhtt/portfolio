@@ -38,6 +38,82 @@
   },
   "projects": [
     {
+      "slug": "csv2pg",
+      "name": "csv2pg",
+      "title": "CSV to PostgreSQL Loader with Type Inference",
+      "areas": [
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Load messy CSV exports from ERPs, banks and spreadsheets into PostgreSQL with the right column types, a reject report and no half-replaced tables.",
+      "blurb": "A Python library and CLI that infers column types from a sample of the file: boolean, integer, bigint, numeric, date, timestamp or text. It understands Indian digit grouping, currency symbols, accounting negatives, Yes/No flags and common null markers, keeps codes with leading zeros as text and detects day-first or month-first dates. Rows are streamed in chunks into a staging table with COPY on PostgreSQL (batched inserts on other databases). Every row that fails is rejected with its line, column, value and reason, and if too many fail the target table is left unchanged. Create, replace and append modes are supported, and each load writes a JSON report and a rejects CSV.",
+      "repo": "https://github.com/nikbhtt/csv2pg",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "psycopg",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "CSV imports usually end with everything stored as text, codes that lost their leading zeros, dates read in the wrong order, or a load that died halfway through and left the table half replaced.",
+        "On a synthetic 1,000-row vendor payments export, csv2pg inferred all nine column types correctly, loaded 994 rows with COPY and rejected 6 with a reason for each. CI repeats that load against a real PostgreSQL 16 service and checks the counts and types."
+      ],
+      "decisions": [
+        {
+          "what": "Load into a staging table, then swap in one transaction.",
+          "why": "A bad file can never leave the target table half replaced; on PostgreSQL the replace is atomic."
+        },
+        {
+          "what": "A type wins when 98% of sample values parse as it.",
+          "why": "One typo should not turn an amount column into text; the bad row is rejected instead, with a reason."
+        },
+        {
+          "what": "Leading zeros always keep a column as text.",
+          "why": "Turning branch or PIN code 0042 into 42 silently changes the data."
+        },
+        {
+          "what": "Strict parsers.",
+          "why": "12,34,5 and 31/02/2026 are rejected rather than guessed, so nothing wrong gets in quietly."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "28",
+          "source": "pytest cases with PostgreSQL enabled (22 on SQLite), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Demo rows loaded / rejected",
+          "value": "994 / 6",
+          "source": "examples/make_sample.py, checked in CI"
+        }
+      ],
+      "next": [
+        {
+          "what": "Upsert mode on a key column.",
+          "why": "Many daily exports resend changed rows that should update, not duplicate."
+        },
+        {
+          "what": "Excel input.",
+          "why": "A lot of client data arrives as .xlsx rather than CSV."
+        }
+      ],
+      "aliases": [
+        "csv import",
+        "csv loader",
+        "postgres",
+        "postgresql",
+        "etl",
+        "copy",
+        "data loading",
+        "bulk load",
+        "type inference"
+      ]
+    },
+    {
       "slug": "llmlogguard",
       "name": "llmlogguard",
       "title": "PII-Safe Logging for LLM Apps",
@@ -5474,6 +5550,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "csv2pg",
             "llmlogguard",
             "rbacwho",
             "tablecheck",
@@ -5544,6 +5621,7 @@
           "name": "SQL",
           "level": "evidenced",
           "projects": [
+            "csv2pg",
             "tablecheck",
             "etlflow",
             "xlreport",
@@ -5557,6 +5635,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "csv2pg",
             "llmlogguard",
             "rbacwho",
             "tablecheck",
@@ -5839,6 +5918,7 @@
           "name": "Data validation and reconciliation",
           "level": "evidenced",
           "projects": [
+            "csv2pg",
             "tablecheck",
             "etlflow",
             "vulnprio",
@@ -5951,6 +6031,13 @@
           "level": "evidenced",
           "projects": [
             "scd2load"
+          ]
+        },
+        {
+          "name": "Bulk CSV loading into PostgreSQL (type inference, COPY, reject reports)",
+          "level": "evidenced",
+          "projects": [
+            "csv2pg"
           ]
         }
       ]
@@ -6172,6 +6259,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "csv2pg",
             "llmlogguard",
             "rbacwho",
             "tablecheck",
