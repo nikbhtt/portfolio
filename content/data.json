@@ -38,6 +38,82 @@
   },
   "projects": [
     {
+      "slug": "embdrift",
+      "name": "embdrift",
+      "title": "Embedding Drift Monitoring for RAG Indexes",
+      "areas": [
+        "ai",
+        "data"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Catch the quiet failures of vector search: a half-finished model upgrade, a changed text cleaner, or a corpus that moved to topics nobody evaluated.",
+      "blurb": "A Python tool that compares two embedding snapshots of a corpus or query log (npz or JSONL) and separates two kinds of change. Space drift: the old and new vectors of the same documents disagree (same-id cosine), top-k neighbours churn, the vector size changes or normalisation is switched on or off, which means queries and documents may now come from different models. Content drift: the corpus centre moves relative to its own spread and an MMD permutation test says the distribution changed, which means new topics need evaluation. Each finding has a level and a suggested fix, the ids that moved most are listed, and the CLI exit code can gate a re-index job.",
+      "repo": "https://github.com/nikbhtt/embdrift",
+      "stack": [
+        "Python",
+        "NumPy",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "RAG and semantic search fail without errors when embeddings change underneath them: part of an index is re-embedded with a new model, a preprocessing step changes for some documents, or a new product line arrives that the evaluation set never covered.",
+        "On a synthetic 800-document demo, embdrift passes a normal nightly refresh, warns on a new 200-document topic (content shift with MMD p = 0.005), flags a full model swap as drift even though neighbourhoods were preserved, and warns on a 25% partial re-embed with the moved ids listed. CI checks all four verdicts."
+      ],
+      "decisions": [
+        {
+          "what": "Space drift and content drift are reported separately.",
+          "why": "They need different fixes: re-embedding everything together versus updating evaluation sets for new topics."
+        },
+        {
+          "what": "Same-id cosine is checked as well as neighbour churn.",
+          "why": "A model swap can keep neighbourhoods intact (as in the demo) and still break retrieval, because new query vectors no longer match old document vectors."
+        },
+        {
+          "what": "Content checks are skipped once the space has changed.",
+          "why": "Comparing distributions across two different spaces only adds confusing findings."
+        },
+        {
+          "what": "Thresholds are relative and overridable, and unknown keys are errors.",
+          "why": "A centre shift measured against the baseline spread means the same for any model, and a typo must not silently switch a check off."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "13",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Demo scenarios",
+          "value": "4 of 4",
+          "source": "examples/demo.py verdicts checked in CI"
+        }
+      ],
+      "next": [
+        {
+          "what": "Approximate neighbour search (FAISS) for large samples.",
+          "why": "Exact search is fine for monitoring samples but not for very large indexes."
+        },
+        {
+          "what": "Cluster labels for new content.",
+          "why": "Name the topics that appeared so the evaluation set can be extended quickly."
+        }
+      ],
+      "aliases": [
+        "embedding drift",
+        "vector drift",
+        "rag monitoring",
+        "vector store",
+        "re-embedding",
+        "model upgrade",
+        "mmd",
+        "data drift",
+        "llmops",
+        "semantic search monitoring"
+      ]
+    },
+    {
       "slug": "promptreg",
       "name": "promptreg",
       "title": "Versioned Prompt Templates with Regression Checks",
@@ -5698,6 +5774,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "embdrift",
             "promptreg",
             "fimwatch",
             "csv2pg",
@@ -5785,6 +5862,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "embdrift",
             "promptreg",
             "fimwatch",
             "csv2pg",
@@ -5888,6 +5966,7 @@
           "name": "Embeddings and vector search",
           "level": "evidenced",
           "projects": [
+            "embdrift",
             "semcache",
             "pdf-qa-rag"
           ]
@@ -6040,6 +6119,13 @@
           "level": "evidenced",
           "projects": [
             "promptreg"
+          ]
+        },
+        {
+          "name": "Embedding drift monitoring (same-id cosine, neighbour churn, MMD)",
+          "level": "evidenced",
+          "projects": [
+            "embdrift"
           ]
         }
       ]
@@ -6428,6 +6514,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "embdrift",
             "promptreg",
             "fimwatch",
             "csv2pg",
