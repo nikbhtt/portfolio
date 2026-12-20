@@ -38,6 +38,81 @@
   },
   "projects": [
     {
+      "slug": "promptreg",
+      "name": "promptreg",
+      "title": "Versioned Prompt Templates with Regression Checks",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Treat LLM prompts like code: versioned files, typed inputs, and a CI diff of exactly what the model will see whenever a prompt changes.",
+      "blurb": "A Python library and command-line tool that keeps prompt templates as numbered Jinja2 files (v1, v2, ...) with a JSON schema for their variables: types, required or default, allowed values and maximum length. Bad inputs are rejected with every problem listed, typos inside a template are errors instead of empty strings, and rendering runs in the Jinja2 sandbox. Example inputs are rendered into golden snapshots; promptreg check fails in CI when a render changes and prints the unified diff with the rough token change. A lock file holds the SHA-256 of every released version, so editing a released prompt in place is caught. Lint flags undeclared or unused variables, cases that no longer fit the schema, and renders over a token budget.",
+      "repo": "https://github.com/nikbhtt/promptreg",
+      "stack": [
+        "Python",
+        "Jinja2",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "In most LLM apps prompts are f-strings spread through the code. A one-word tweak changes what every caller sends to the model with no review, a renamed variable silently sends empty text, and the prompt tested last month is not the one in production.",
+        "promptreg makes every prompt change visible in the pull request. On the example registry, moving a support-reply prompt from v1 to v2 shows the added refund and safety rules line by line (about 46 to 77 tokens) and shows that v1 rejects the new tone and refund-limit inputs. CI checks that the committed snapshots match and that an edited release fails."
+      ],
+      "decisions": [
+        {
+          "what": "Released versions are immutable, enforced by a SHA-256 lock file.",
+          "why": "Callers that pin v1 must keep getting exactly the prompt they tested; a change means a new version."
+        },
+        {
+          "what": "StrictUndefined plus a declared schema for every variable.",
+          "why": "A typo or a missing value fails loudly instead of sending the model a prompt with a blank in it."
+        },
+        {
+          "what": "Rendering uses the Jinja2 sandbox.",
+          "why": "Templates are often edited by non-engineers, and a template must not be able to reach Python internals."
+        },
+        {
+          "what": "Snapshots cover the rendered prompt, not the model's answer.",
+          "why": "Rendered prompts are deterministic and cheap to check on every commit; model-output evals are a separate, slower layer."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "16",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "CI gates",
+          "value": "2",
+          "source": "example registry must match its snapshots, and an edited release must fail the check"
+        }
+      ],
+      "next": [
+        {
+          "what": "Optional model-output evals per case.",
+          "why": "Pair the prompt diff with a check that answers still pass simple assertions."
+        },
+        {
+          "what": "A PR comment action.",
+          "why": "Post the markdown diff report straight onto the pull request."
+        }
+      ],
+      "aliases": [
+        "prompt management",
+        "prompt versioning",
+        "prompt registry",
+        "prompt templates",
+        "jinja",
+        "prompt regression",
+        "golden tests",
+        "snapshot testing",
+        "llmops",
+        "prompt ops"
+      ]
+    },
+    {
       "slug": "fimwatch",
       "name": "fimwatch",
       "title": "File Integrity Monitoring with Signed Baselines",
@@ -5623,6 +5698,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "promptreg",
             "fimwatch",
             "csv2pg",
             "llmlogguard",
@@ -5709,6 +5785,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "promptreg",
             "fimwatch",
             "csv2pg",
             "llmlogguard",
@@ -5819,6 +5896,7 @@
           "name": "LLM evaluation",
           "level": "evidenced",
           "projects": [
+            "promptreg",
             "callqa",
             "llmredteam",
             "rageval"
@@ -5955,6 +6033,13 @@
           "level": "evidenced",
           "projects": [
             "jobsignal"
+          ]
+        },
+        {
+          "name": "Prompt versioning and regression testing (schemas, golden snapshots, release locks)",
+          "level": "evidenced",
+          "projects": [
+            "promptreg"
           ]
         }
       ]
@@ -6343,6 +6428,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "promptreg",
             "fimwatch",
             "csv2pg",
             "llmlogguard",
