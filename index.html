@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 63 public projects, 1164 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 64 public projects, 1196 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 63 public projects, 1164 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 64 public projects, 1196 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 63 builds, 1164 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 64 builds, 1196 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">63</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1164</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">64</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1196</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -56,10 +56,10 @@
   <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
-<div class="readout ro1">AI<b>27 builds</b></div>
+<div class="readout ro1">AI<b>28 builds</b></div>
 <div class="readout ro2">Data<b>46 builds</b></div>
-<div class="readout ro3">Security<b>28 builds</b></div>
-<div class="readout ro4">CI<b>63/63 green</b></div>
+<div class="readout ro3">Security<b>29 builds</b></div>
+<div class="readout ro4">CI<b>64/64 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/certwatch.html" data-glyph="S">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/llmlogguard.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag security">Security</span></div>
+  <h3>PII-Safe Logging for LLM Apps</h3>
+  <p>A small Python library and CLI that sits between an LLM app and its logs. It redacts emails, phone numbers, Luhn-checked card numbers, Verhoeff-checked Aadhaar-format numbers, PAN format, IP addresses, JWTs, private keys, OpenAI, Anthropic, AWS and GitHub keys, bearer tokens and password assignments from prompts, responses, errors and metadata before anything is written. It walks nested chat messages and tool-call arguments, can replace values with salted hashes so distinct users can still be counted, keeps a deterministic sample of normal calls but every error, truncates long text and purges day files after the retention period. A scan command audits logs you already have and exits 1 if anything sensitive is left.</p>
+  <div class="num"><span><b class="tabular">32</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/certwatch.html" data-glyph="S">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
   <h3>TLS Certificate Inventory and Expiry Alerts</h3>
   <p>A command-line tool that reads certificate files and folders (PEM, DER, bundles) and host exports captured from your own servers, and never connects to anything itself. It records subject, SANs, issuer, key type and size, signature algorithm, validity and fingerprint for each certificate, then runs eleven checks: expired, expiring (high under 14 days, medium under 60), not yet valid, weak keys, SHA-1 or MD5 signatures, missing SANs, served leaf not matching the host name (wildcards match one label, as browsers do), self-signed leaves, lifetimes over 398 days, the same certificate stored in several places, and wildcards. Output is a text report, a CSV inventory, JSON, or one-line alerts for chat, and --fail-on sets the exit code for CI or cron.</p>
@@ -81,13 +86,8 @@
   <h3>SCD Type 2 CDC Loader</h3>
   <p>A loader that turns a stream of inserts, updates and deletes (CSV or JSON Lines, including Debezium op codes) into versioned dimension rows with valid_from, valid_to and is_current. For every key a batch touches it rebuilds the timeline from the existing history plus the new changes at their source timestamps, collapses identical states and writes it back in one transaction. That handles late-arriving changes, duplicate deliveries, no-op updates, ties broken by source sequence, deletes followed by re-inserts and type 1 columns that overwrite every version. Each file is logged by content hash so a re-run is skipped, bad rows are rejected with file and line instead of failing the load, and an integrity check runs after every batch.</p>
   <div class="num"><span><b class="tabular">11</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/jobsignal.html" data-glyph="A">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span><span class="tag data">Data</span></div>
-  <h3>Job Posting Skill Extractor</h3>
-  <p>A command-line tool and library that reads job postings from JSON Lines, JSON, CSV or a folder of text files and pulls out the fields people actually filter on: skills from a 51-skill taxonomy split into required and nice to have, the strictest years of experience asked, a seniority level, salary normalised to annual INR (LPA, lakh, crore, USD per year, month or hour), and remote, hybrid or onsite with the regions a remote role is open to. A report then counts postings per skill, required vs nice-to-have mentions, median salary per skill, skills that appear together and how many remote roles are open to India, as Markdown, CSV or JSON. An optional LLM hook can fill in seniority only when the title and years say nothing, and its answer must be a known level.</p>
-  <div class="num"><span><b class="tabular">16</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 63 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 64 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
