@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 65 public projects, 1224 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 66 public projects, 1235 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 65 public projects, 1224 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 66 public projects, 1235 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 65 builds, 1224 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 66 builds, 1235 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">65</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1224</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">66</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1235</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -58,8 +58,8 @@
 </svg>
 <div class="readout ro1">AI<b>28 builds</b></div>
 <div class="readout ro2">Data<b>47 builds</b></div>
-<div class="readout ro3">Security<b>29 builds</b></div>
-<div class="readout ro4">CI<b>65/65 green</b></div>
+<div class="readout ro3">Security<b>30 builds</b></div>
+<div class="readout ro4">CI<b>66/66 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/csv2pg.html" data-glyph="D">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/fimwatch.html" data-glyph="S">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
+  <h3>File Integrity Monitoring with Signed Baselines</h3>
+  <p>A command-line tool that records every file, directory and symlink under a path (SHA-256, size, permissions, owner, link target) into a baseline signed with HMAC-SHA256, so a baseline edited to hide changes is refused. A check compares the current tree with it and ranks each change. Edits to passwd, shadow, sudoers, authorized_keys or sshd and PAM config, and any file gaining setuid or setgid, are critical. New executables, world-writable files, retargeted symlinks and changes in cron, systemd or bin folders are high. Ordinary edits are medium, and paths marked as expected (such as logs) drop to info. Policies are JSON globs, output is text or JSON, and --fail-on sets the exit code for cron or CI.</p>
+  <div class="num"><span><b class="tabular">11</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/csv2pg.html" data-glyph="D">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag data">Data</span></div>
   <h3>CSV to PostgreSQL Loader with Type Inference</h3>
   <p>A Python library and CLI that infers column types from a sample of the file: boolean, integer, bigint, numeric, date, timestamp or text. It understands Indian digit grouping, currency symbols, accounting negatives, Yes/No flags and common null markers, keeps codes with leading zeros as text and detects day-first or month-first dates. Rows are streamed in chunks into a staging table with COPY on PostgreSQL (batched inserts on other databases). Every row that fails is rejected with its line, column, value and reason, and if too many fail the target table is left unchanged. Create, replace and append modes are supported, and each load writes a JSON report and a rejects CSV.</p>
@@ -81,13 +86,8 @@
   <h3>PII-Safe Logging for LLM Apps</h3>
   <p>A small Python library and CLI that sits between an LLM app and its logs. It redacts emails, phone numbers, Luhn-checked card numbers, Verhoeff-checked Aadhaar-format numbers, PAN format, IP addresses, JWTs, private keys, OpenAI, Anthropic, AWS and GitHub keys, bearer tokens and password assignments from prompts, responses, errors and metadata before anything is written. It walks nested chat messages and tool-call arguments, can replace values with salted hashes so distinct users can still be counted, keeps a deterministic sample of normal calls but every error, truncates long text and purges day files after the retention period. A scan command audits logs you already have and exits 1 if anything sensitive is left.</p>
   <div class="num"><span><b class="tabular">32</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/certwatch.html" data-glyph="S">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
-  <h3>TLS Certificate Inventory and Expiry Alerts</h3>
-  <p>A command-line tool that reads certificate files and folders (PEM, DER, bundles) and host exports captured from your own servers, and never connects to anything itself. It records subject, SANs, issuer, key type and size, signature algorithm, validity and fingerprint for each certificate, then runs eleven checks: expired, expiring (high under 14 days, medium under 60), not yet valid, weak keys, SHA-1 or MD5 signatures, missing SANs, served leaf not matching the host name (wildcards match one label, as browsers do), self-signed leaves, lifetimes over 398 days, the same certificate stored in several places, and wildcards. Output is a text report, a CSV inventory, JSON, or one-line alerts for chat, and --fail-on sets the exit code for CI or cron.</p>
-  <div class="num"><span><b class="tabular">21</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 65 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 66 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
