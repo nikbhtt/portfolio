@@ -38,6 +38,79 @@
   },
   "projects": [
     {
+      "slug": "fimwatch",
+      "name": "fimwatch",
+      "title": "File Integrity Monitoring with Signed Baselines",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-20",
+      "tagline": "Know exactly which files changed on a server since the last known-good state, with the dangerous changes at the top and deploy noise at the bottom.",
+      "blurb": "A command-line tool that records every file, directory and symlink under a path (SHA-256, size, permissions, owner, link target) into a baseline signed with HMAC-SHA256, so a baseline edited to hide changes is refused. A check compares the current tree with it and ranks each change. Edits to passwd, shadow, sudoers, authorized_keys or sshd and PAM config, and any file gaining setuid or setgid, are critical. New executables, world-writable files, retargeted symlinks and changes in cron, systemd or bin folders are high. Ordinary edits are medium, and paths marked as expected (such as logs) drop to info. Policies are JSON globs, output is text or JSON, and --fail-on sets the exit code for cron or CI.",
+      "repo": "https://github.com/nikbhtt/fimwatch",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "File integrity monitoring is often missing on small teams' servers, or it lists thousands of changed files after every deploy so nobody reads it, even though audits and incident responders keep asking for it.",
+        "fimwatch puts the dangerous changes first. In the demo, a simulated intrusion mixed with a normal deploy and log growth gives 3 critical, 5 high, 1 medium and 2 info findings, and CI checks those exact counts and that a hand-edited baseline is refused."
+      ],
+      "decisions": [
+        {
+          "what": "The baseline is signed with HMAC-SHA256.",
+          "why": "Anyone able to change system files could also recompute a plain checksum; without the key they cannot forge the signature."
+        },
+        {
+          "what": "Severity depends on what changed as well as where.",
+          "why": "Gaining setuid is critical anywhere, and a new executable in a web upload folder is high even if that folder is on no list."
+        },
+        {
+          "what": "--update refuses to accept high or critical changes.",
+          "why": "A nightly job must never quietly bless an attacker's changes as the new baseline."
+        },
+        {
+          "what": "Symlinks are never followed.",
+          "why": "Following them could leave the tree or loop, and would hide a link pointed somewhere new."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Demo findings",
+          "value": "3 critical, 5 high",
+          "source": "examples/demo.py, checked in CI"
+        }
+      ],
+      "next": [
+        {
+          "what": "Real-time mode with inotify.",
+          "why": "Catch changes as they happen instead of at the next scheduled check."
+        },
+        {
+          "what": "Package-manager awareness.",
+          "why": "Changes made by apt or dnf updates could be matched against package hashes and marked as expected."
+        }
+      ],
+      "aliases": [
+        "fim",
+        "file integrity",
+        "integrity monitoring",
+        "tripwire",
+        "aide",
+        "baseline",
+        "tamper detection",
+        "pci 11.5",
+        "change detection"
+      ]
+    },
+    {
       "slug": "csv2pg",
       "name": "csv2pg",
       "title": "CSV to PostgreSQL Loader with Type Inference",
@@ -5550,6 +5623,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "fimwatch",
             "csv2pg",
             "llmlogguard",
             "rbacwho",
@@ -5635,6 +5709,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "fimwatch",
             "csv2pg",
             "llmlogguard",
             "rbacwho",
@@ -6080,6 +6155,7 @@
           "name": "Log-based threat detection",
           "level": "evidenced",
           "projects": [
+            "fimwatch",
             "trailhunt",
             "evtxtriage",
             "accesshunt",
@@ -6102,6 +6178,7 @@
           "name": "Tamper-evident logging",
           "level": "evidenced",
           "projects": [
+            "fimwatch",
             "auditchain"
           ]
         },
@@ -6235,6 +6312,13 @@
           "projects": [
             "certwatch"
           ]
+        },
+        {
+          "name": "File integrity monitoring (signed baselines, setuid and permission drift, severity ranking)",
+          "level": "evidenced",
+          "projects": [
+            "fimwatch"
+          ]
         }
       ]
     },
@@ -6259,6 +6343,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "fimwatch",
             "csv2pg",
             "llmlogguard",
             "rbacwho",
