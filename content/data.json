@@ -38,6 +38,81 @@
   },
   "projects": [
     {
+      "slug": "zonehygiene",
+      "name": "zonehygiene",
+      "title": "DNS Zone Hygiene Audit",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Find the dangling CNAMEs, forgotten delegations and weak mail records in your DNS before someone else does.",
+      "blurb": "A Python CLI that reads BIND-style zone file exports for domains you own and audits them. It flags CNAMEs to cloud resources (Azure, Heroku, Netlify, S3, GitHub Pages and 25 more providers) that are not in your inventory or no longer resolve, NS delegations to cloud DNS zones you no longer hold, A records pointing at released public IPs or at internal addresses, wildcards, and email authentication problems: duplicate or over-limit SPF records, DMARC policies that only monitor, short or revoked DKIM keys, and a missing CAA record. Each zone gets a fix list, a score and a grade, with text, Markdown, CSV and JSON output and a --fail-on exit code for CI.",
+      "repo": "https://github.com/nikbhtt/zonehygiene",
+      "stack": [
+        "Python",
+        "dnspython",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most DNS mistakes don't break anything you would notice. A CNAME still points at an app that was deleted a year ago, so anyone who re-creates that name can serve pages on your subdomain. A delegation points at a cloud DNS zone nobody owns any more. SPF quietly passes ten lookups and fails for every receiver.",
+        "zonehygiene audits zone exports offline against an inventory of what you actually own, with optional live resolution. On three synthetic example zones it grades a neglected shop domain F (15/100, 7 high findings including two takeover-ready CNAMEs and a dangling Route 53 delegation), an old domain with a wildcard to a deleted Netlify site C, and a clean payments domain A. CI runs those examples on every push."
+      ],
+      "decisions": [
+        {
+          "what": "Check against an inventory of what you own, not just DNS answers.",
+          "why": "A dangling CNAME often still resolves once an attacker has claimed it; comparing with your own list of apps, IPs and hosted zones catches it either way."
+        },
+        {
+          "what": "Live resolution is optional and a lookup error never counts as dangling.",
+          "why": "Audits run offline in CI, and a flaky resolver should not produce false takeover alerts."
+        },
+        {
+          "what": "Internal ranges are listed explicitly instead of using is_private.",
+          "why": "Documentation and test networks would otherwise be reported as internal leaks."
+        },
+        {
+          "what": "DKIM key size is estimated from the published key.",
+          "why": "768-bit and 1024-bit keys are still common in old selectors and are worth replacing."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "31",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Cloud providers checked for takeover",
+          "value": "30",
+          "source": "provider suffix list in providers.py"
+        }
+      ],
+      "next": [
+        {
+          "what": "Pull zones directly from Route 53, Cloudflare and Azure DNS APIs.",
+          "why": "Exports are a manual step; reading the provider API keeps the audit current."
+        },
+        {
+          "what": "Follow SPF includes recursively.",
+          "why": "The lookup count covers the top level today; nested includes can push a record over the limit."
+        }
+      ],
+      "aliases": [
+        "dns security",
+        "subdomain takeover",
+        "dangling dns",
+        "dns audit",
+        "spf",
+        "dmarc",
+        "dkim",
+        "email security",
+        "attack surface management",
+        "cloud security"
+      ]
+    },
+    {
       "slug": "toolgate",
       "name": "toolgate",
       "title": "Policy Checks for LLM Agent Tool Calls",
@@ -5925,6 +6000,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "zonehygiene",
             "repoposture",
             "embdrift",
             "promptreg",
@@ -6015,6 +6091,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "zonehygiene",
             "repoposture",
             "embdrift",
             "promptreg",
@@ -6569,6 +6646,7 @@
           "name": "Email authentication (SPF, DKIM, DMARC)",
           "level": "evidenced",
           "projects": [
+            "zonehygiene",
             "mailauthaudit"
           ]
         },
@@ -6663,6 +6741,13 @@
           "projects": [
             "repoposture"
           ]
+        },
+        {
+          "name": "DNS hygiene and subdomain takeover prevention (dangling CNAMEs and delegations, released IPs, CAA)",
+          "level": "evidenced",
+          "projects": [
+            "zonehygiene"
+          ]
         }
       ]
     },
@@ -6687,6 +6772,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "zonehygiene",
             "repoposture",
             "embdrift",
             "promptreg",
