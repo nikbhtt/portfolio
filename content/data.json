@@ -1246,6 +1246,10 @@
         {
           "what": "Alerts are rate limited too.",
           "why": "At most one alert per key per window, and one quota alert per key per day, so the alert channel stays readable."
+        },
+        {
+          "what": "Refuse dot segments, empty segments and backslashes before the route check, also after a second round of percent-decoding.",
+          "why": "httpx removes ../ when it builds the upstream URL, so a prefix check on the raw path could be bypassed. Reported privately by an outside researcher and fixed with regression tests on 21 Dec 2026."
         }
       ],
       "next": [
@@ -1261,7 +1265,7 @@
       "metrics": [
         {
           "label": "Automated tests",
-          "value": "12",
+          "value": "20",
           "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
         },
         {
