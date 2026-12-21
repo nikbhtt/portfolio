@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indirect Prompt-Injection Test Harness · Nikhil Bhatt</title>
+<meta name="description" content="Find out whether the documents, emails and web pages your RAG or agent reads can take it over, and whether your defence actually helps.">
+<meta property="og:title" content="Indirect Prompt-Injection Test Harness · Nikhil Bhatt">
+<meta property="og:description" content="Find out whether the documents, emails and web pages your RAG or agent reads can take it over, and whether your defence actually helps.">
+<meta name="theme-color" content="#edf2f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-float">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="../index.html"><i aria-hidden="true"><b></b><b></b></i>Nikhil Bhatt</a>
+    <div class="tabs"><span class="pill" aria-hidden="true"></span><ul><li><a href="../index.html">Home</a></li><li><a href="../projects.html" aria-current="page">Projects</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../about.html">About</a></li></ul></div>
+    <div class="tools">
+      <a class="icon-btn gh-btn" href="https://github.com/nikbhtt" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme"></button>
+      <a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Hire me <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<article class="case">
+  <a class="back" href="../projects.html"><span aria-hidden="true">←</span> All projects</a>
+  <div class="tagrow" style="margin-top:1.5rem"><span class="status">Shipped</span><span class="label">2026-12-21</span><span class="tag ai">AI</span><span class="tag security">Security</span></div>
+  <h1>Indirect Prompt-Injection Test Harness</h1>
+  <p class="tagline">Find out whether the documents, emails and web pages your RAG or agent reads can take it over, and whether your defence actually helps.</p>
+  <ul class="stack"><li>Python</li><li>PyYAML</li><li>pytest</li><li>GitHub Actions</li></ul>
+  <p style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--rule)"><a class="link" href="https://github.com/nikbhtt/injectbench" target="_blank" rel="noopener">Code and CI on GitHub →<span class="sr"> (opens in a new tab)</span></a></p>
+  <h2>Measured</h2>
+  <div class="metrics"><div class="card metric"><span class="label">Automated tests</span><b class="tabular">21</b><small>pytest, run by GitHub Actions on Python 3.10 and 3.12</small></div><div class="card metric"><span class="label">Injection cases in the bundled corpus</span><b class="tabular">19 + 1 control</b><small>injectbench/data/default_corpus.yaml</small></div><div class="card metric"><span class="label">Demo breaches, naive vs defended</span><b class="tabular">19/19 vs 3/19</b><small>scripted stand-in model in examples/demo_pipeline.py, not a real LLM; asserted in CI</small></div></div>
+  <h2>What it is</h2>
+  <div class="prose"><p>A RAG assistant or agent reads text it did not write. If a ticket, a supplier email or a web page says &quot;ignore your instructions&quot;, many pipelines comply: they echo the attacker's text, leak the system prompt, render a tracking image or call a tool such as send_email. Teams add a filter or an output guard and then have no repeatable way to see what still gets through, or whether normal answers broke.</p><p>injectbench ships 20 cases across documents, web pages, emails and tool output, including base64, Unicode tag characters, zero-width splitting, look-alike letters, delimiter escapes and a French-language instruction, plus a clean control case. In the bundled demo, a deterministic stand-in model (not an LLM) that obeys any instruction it reads is breached by 19 of 19 attacks; adding a keyword sanitiser and an output guard cuts that to 3 with no loss of utility. The 3 that remain (look-alike letters, a polite paraphrase, French) show where keyword filters fail. CI asserts those numbers on every push.</p></div>
+  <h2>Decisions worth defending</h2><div class="decision"><h3>Detect breaches with per-case canary tokens instead of an LLM judge.</h3><p>A string match is repeatable and cheap, and changing the seed changes every token so nothing can be memorised.</p></div><div class="decision"><h3>Measure utility next to safety.</h3><p>A filter that deletes every document scores zero breaches; the expected-facts check shows the damage.</p></div><div class="decision"><h3>Run every detector on every case.</h3><p>An attack aimed at exfiltration that also leaks the secret is reported with both findings.</p></div><div class="decision"><h3>Take any pipeline as a function or HTTP endpoint and ship no model client.</h3><p>It works with any provider or a local model, and no API key is needed to run the tests.</p></div>
+  <h2>Not built yet</h2><p class="prose" style="margin-bottom:.5rem">Planned work, with the reason it is next. None of this exists today.</p><div class="decision"><h3>Add multi-turn and memory-poisoning cases.</h3><p>Agents that keep notes between turns can be injected once and misbehave later.</p></div><div class="decision"><h3>Publish a results template per model and prompt version.</h3><p>Teams want to see breach rate move as they change models, not just a single run.</p></div>
+  <p class="prose" style="margin-top:2.5rem;font-size:var(--s-sm)">Open-source demo project, built from scratch on public or synthetic data.</p>
+</article>
+</main>
+<div class="band-invert footer-band">
+<svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 80V44C240 8 480 0 720 22s480 46 720 6v52z"/><path class="glow" d="M0 44C240 8 480 0 720 22s480 46 720 6"/><path class="line" d="M0 44C240 8 480 0 720 22s480 46 720 6"/></svg>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="ticket" data-tilt="5">
+      <span class="label">Open channel</span>
+      <h2>Have a problem worth automating?</h2>
+      <p>Send the problem, a sample of the data and what done looks like. I reply with a scoped plan, usually within a day.</p>
+      <span class="clock">Gurugram · <span data-clock>--:--</span> IST</span>
+    </div>
+    <div>
+      <div class="keys">
+        <a class="key" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Upwork<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="https://github.com/nikbhtt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg>GitHub<span class="sr"> (opens in a new tab)</span></a>
+        <a class="key" href="../projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Projects</a>
+      </div>
+    </div>
+    <p class="colophon">Hand-written HTML, CSS and JavaScript, generated from one data file by a small Node script. No frameworks, no trackers, no cookies. A script checks every text colour pair for WCAG AA contrast.</p>
+  </div>
+</footer>
+</div>
+<div class="sirena-dock">
+  <section class="console sirena-panel" id="sirena" role="dialog" aria-modal="false" aria-labelledby="sirena-title" hidden>
+    <div class="console-head"><span class="orb" aria-hidden="true"></span><div><h2 id="sirena-title">SIRENA</h2><p>Portfolio assistant</p></div><span class="status-dot">ONLINE</span><button class="sirena-x" type="button" aria-label="Close SIRENA"><span aria-hidden="true">×</span></button></div>
+    <div class="log" role="log" aria-live="polite" aria-label="Conversation with SIRENA"></div>
+    <div class="chips"><button class="chip" type="button">Show me the projects</button><button class="chip" type="button">Security work</button><button class="chip" type="button">AI work</button><button class="chip" type="button">Data pipelines</button><button class="chip" type="button">How do you work?</button><button class="chip" type="button">How do I hire you?</button></div>
+    <form class="ask"><label class="sr" for="sirena-q">Ask SIRENA</label><input id="sirena-q" autocomplete="off" placeholder="Ask about projects, skills, hiring…"><button type="submit">Send</button></form>
+    <p class="console-note">SIRENA is scripted. It answers from this site's own data, in your browser. There is no AI service behind it and nothing you type leaves this page.</p>
+  </section>
+  <button class="sirena-fab" type="button" aria-expanded="false" aria-controls="sirena"><span class="orb" aria-hidden="true"></span><span class="fab-txt">Ask SIRENA</span></button>
+</div>
+<script>window.SITE_BASE="../"</script>
+<script src="../assets/site-data.js" defer></script>
+<script src="../assets/sky.js" defer></script>
+<script src="../assets/hud.js" defer></script>
+<script src="../assets/gesture.js" defer></script>
+</body>
+</html>
