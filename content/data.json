@@ -38,6 +38,81 @@
   },
   "projects": [
     {
+      "slug": "chunkbench",
+      "name": "chunkbench",
+      "title": "RAG Chunking Benchmark",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Stop guessing \"512 tokens, 10% overlap\": measure which chunking setting finds the answer in your own documents, and what each one costs per query.",
+      "blurb": "A Python CLI that runs a grid of chunking strategies (fixed windows, sentence packing and heading-aware sections with the heading path kept on every chunk), sizes and overlaps over your own documents and a small question set with known evidence. For each setting it builds a BM25 index and reports recall@k, MRR, the evidence-split rate (answers no single chunk holds, so no retriever can return them whole) and the context words each query sends to the LLM, with bootstrap intervals. It recommends the cheapest setting within two points of the best recall, compares it with your current setting using a paired bootstrap, and can fail CI below a recall floor. Pure Python, no dependencies.",
+      "repo": "https://github.com/nikbhtt/chunkbench",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Chunking decides two things in a RAG system: whether the passage that answers a question can be retrieved at all, and how many tokens every query pays for. Most teams pick a setting from a tutorial and never check either.",
+        "chunkbench checks both on the client's own documents. On a synthetic help centre (7 pages, 35 questions) heading-aware chunks keep recall@3 at 100% while sending 82% fewer context words per query than 256-word fixed windows, and 64-word fixed windows split 11% of the answers across chunks and drop recall@3 to 80%. CI reruns the benchmark on every push."
+      ],
+      "decisions": [
+        {
+          "what": "Rank settings by recall@k first, then by context cost.",
+          "why": "The LLM reads all k chunks, so the order inside the top k matters little, while every extra word is paid for on every query."
+        },
+        {
+          "what": "Report the evidence-split rate separately from retrieval.",
+          "why": "An answer cut across two chunks is a chunking defect that no better retriever can fix, so it needs its own number."
+        },
+        {
+          "what": "Refuse a question file whose evidence is not verbatim in the document.",
+          "why": "A typo in the evidence would otherwise show up as a retrieval miss and blame the wrong setting."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "19",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Context words saved",
+          "value": "82%",
+          "source": "examples/: heading:64:0 vs fixed:256:0 at k=3, same 100% recall@3"
+        },
+        {
+          "label": "Settings compared by default",
+          "value": "18",
+          "source": "3 strategies x 3 sizes x 2 overlaps"
+        }
+      ],
+      "next": [
+        {
+          "what": "Plug in a dense or hybrid retriever.",
+          "why": "BM25 shows the chunking effect clearly, but teams on embeddings want the numbers from their own retriever."
+        },
+        {
+          "what": "Merge very short sections in the heading strategy.",
+          "why": "Pages with many one-line sections produce tiny chunks today."
+        }
+      ],
+      "aliases": [
+        "rag chunking",
+        "chunk size",
+        "text splitting",
+        "retrieval evaluation",
+        "recall@k",
+        "mrr",
+        "bm25",
+        "rag evaluation",
+        "context window cost",
+        "llm eval"
+      ]
+    },
+    {
       "slug": "nginxaudit",
       "name": "nginxaudit",
       "title": "nginx Configuration Security Audit",
@@ -6324,6 +6399,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "chunkbench",
             "nginxaudit",
             "groundcheck",
             "sbomcheck",
@@ -6419,6 +6495,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "chunkbench",
             "nginxaudit",
             "groundcheck",
             "sbomcheck",
@@ -6543,6 +6620,7 @@
           "name": "LLM evaluation",
           "level": "evidenced",
           "projects": [
+            "chunkbench",
             "groundcheck",
             "injectbench",
             "promptreg",
@@ -6717,6 +6795,13 @@
           "level": "evidenced",
           "projects": [
             "groundcheck"
+          ]
+        },
+        {
+          "name": "RAG chunking evaluation (strategy and size grids, evidence-split rate, context cost, bootstrap intervals)",
+          "level": "evidenced",
+          "projects": [
+            "chunkbench"
           ]
         }
       ]
@@ -7139,6 +7224,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "chunkbench",
             "nginxaudit",
             "groundcheck",
             "sbomcheck",
