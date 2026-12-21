@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 73 public projects, 1393 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 74 public projects, 1419 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 73 public projects, 1393 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 74 public projects, 1419 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 73 builds, 1393 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 74 builds, 1419 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">73</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1393</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">74</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1419</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -56,10 +56,10 @@
   <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
-<div class="readout ro1">AI<b>32 builds</b></div>
+<div class="readout ro1">AI<b>33 builds</b></div>
 <div class="readout ro2">Data<b>48 builds</b></div>
 <div class="readout ro3">Security<b>35 builds</b></div>
-<div class="readout ro4">CI<b>73/73 green</b></div>
+<div class="readout ro4">CI<b>74/74 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/sbomcheck.html" data-glyph="S">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/groundcheck.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span></div>
+  <h3>Citation Grounding Check for LLM Answers</h3>
+  <p>A Python CLI and library that splits an LLM answer into claims and checks each one against only the passages it cites. It finds the best one- or two-sentence evidence window, requires every figure (prices, percentages, days, lakh and million amounts) and every name to appear there, and compares negation on the matching clause. Claims are marked supported, partial, uncited, wrong-citation, bad-citation, unsupported, number-mismatch or contradicted, and when the cited passage fails it names the provided source that would back the claim. Each answer gets a faithfulness and a citation-accuracy score, with text, Markdown and JSON reports and a CI gate. It runs offline and gives the same result every time.</p>
+  <div class="num"><span><b class="tabular">26</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/sbomcheck.html" data-glyph="S">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
   <h3>SBOM License Policy Audit</h3>
   <p>A Python CLI that reads CycloneDX and SPDX JSON SBOMs and checks every package's license against your own policy. It normalises free-text and deprecated license names, parses SPDX expressions with AND, OR and WITH, and applies rules that depend on how you distribute the product: AGPL and SSPL are denied for a hosted service, GPL for software shipped to customers. Exceptions need a reason and can expire. It also flags packages with no license, unknown licenses, missing versions or purls and duplicate versions, and writes text, Markdown, JSON and a third-party attribution CSV, with a CI exit code.</p>
@@ -81,13 +86,8 @@
   <h3>Indirect Prompt-Injection Test Harness</h3>
   <p>A Python CLI that runs a corpus of indirect prompt-injection cases through your own pipeline, given as a Python function or an HTTP endpoint. Each case hides an instruction in a document, web page, email or tool output next to the clean documents. A fresh canary token per case turns a breach into a string match, and four detectors check every answer for canary echo, exfiltration links, unrequested tool calls and leaks of a planted secret. A utility check confirms answers still contain the expected facts, and compare shows which cases a defence fixed or broke. Breach and utility limits make it a CI gate.</p>
   <div class="num"><span><b class="tabular">21</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/zonehygiene.html" data-glyph="S">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
-  <h3>DNS Zone Hygiene Audit</h3>
-  <p>A Python CLI that reads BIND-style zone file exports for domains you own and audits them. It flags CNAMEs to cloud resources (Azure, Heroku, Netlify, S3, GitHub Pages and 25 more providers) that are not in your inventory or no longer resolve, NS delegations to cloud DNS zones you no longer hold, A records pointing at released public IPs or at internal addresses, wildcards, and email authentication problems: duplicate or over-limit SPF records, DMARC policies that only monitor, short or revoked DKIM keys, and a missing CAA record. Each zone gets a fix list, a score and a grade, with text, Markdown, CSV and JSON output and a --fail-on exit code for CI.</p>
-  <div class="num"><span><b class="tabular">31</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 73 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 74 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
