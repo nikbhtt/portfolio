@@ -38,6 +38,82 @@
   },
   "projects": [
     {
+      "slug": "kernbase",
+      "name": "kernbase",
+      "title": "Linux Kernel and Mount Hardening Baseline",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Check Linux hosts against a kernel, mount and module hardening baseline, using the values the kernel actually applies on each network interface.",
+      "blurb": "A Python CLI that reads sysctl -a, /proc/mounts and /proc/modules exports from your own hosts (a read-only collector script is included) and checks 33 hardening rules: ASLR, kernel pointer and ptrace restrictions, unprivileged eBPF, protected links, ICMP redirects, source routing, reverse-path filtering, forwarding, noexec and nosuid on /tmp, /dev/shm and /var/tmp, and rarely needed kernel modules. It computes each network setting's effective value per interface the way the kernel does (OR, AND or maximum, depending on the setting), supports host roles and expiring waivers, scores every host, and compares two runs to show drift. Pure Python, no dependencies.",
+      "repo": "https://github.com/nikbhtt/kernbase",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions",
+        "Linux"
+      ],
+      "summary": [
+        "Most hardening scripts compare net.ipv4.conf.all values with a list. The kernel combines that value with each interface's own value, with a different rule per setting, so a host can show a compliant 'all' value and still send ICMP redirects on one interface, or show a failing one and be safe everywhere.",
+        "kernbase reports what is actually in effect. In the included four-host example it catches an eth1 override hidden behind a compliant all.send_redirects, downgrades a forwarding host's all.accept_redirects to low because the kernel ANDs it with interface values that are all 0, honours a valid /var/tmp waiver and flags an expired one. CI also runs the collector on the GitHub runner and scans the result."
+      ],
+      "decisions": [
+        {
+          "what": "Compute the effective value per interface instead of reading conf.all.",
+          "why": "That is how the kernel decides; checking conf.all alone gives both false passes and false alarms."
+        },
+        {
+          "what": "Ignore waivers that have no expiry date.",
+          "why": "An exception without an end date quietly becomes permanent, which is how baselines rot."
+        },
+        {
+          "what": "Report a missing key as UNKNOWN instead of failing or passing it.",
+          "why": "Older kernels lack some settings, and guessing either way would make the score lie."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "19",
+          "source": "pytest (12 tests, 19 cases), run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Rules checked",
+          "value": "33",
+          "source": "18 kernel and network sysctls, 9 per-interface rules (plus the default for new interfaces), 4 mount rules, 2 module rules"
+        },
+        {
+          "label": "Example fleet",
+          "value": "4 hosts",
+          "source": "examples/fleet: scores 100, 86, 76 and 0"
+        }
+      ],
+      "next": [
+        {
+          "what": "Model per-interface forwarding for accept_redirects.",
+          "why": "Today the host-wide ip_forward value decides between AND and OR."
+        },
+        {
+          "what": "Emit an Ansible or sysctl.d fix file per host.",
+          "why": "Teams want the remediation as a file they can review and apply, not a list."
+        }
+      ],
+      "aliases": [
+        "linux hardening",
+        "sysctl",
+        "cis benchmark",
+        "kernel hardening",
+        "mount options",
+        "noexec",
+        "rp_filter",
+        "icmp redirects",
+        "server baseline",
+        "configuration drift"
+      ]
+    },
+    {
       "slug": "judgecheck",
       "name": "judgecheck",
       "title": "LLM Judge Bias Audit",
@@ -6550,6 +6626,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "kernbase",
             "judgecheck",
             "defenderaudit",
             "chunkbench",
@@ -6648,6 +6725,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "kernbase",
             "judgecheck",
             "defenderaudit",
             "chunkbench",
@@ -7370,6 +7448,13 @@
           "projects": [
             "defenderaudit"
           ]
+        },
+        {
+          "name": "Linux host hardening baselines (sysctl effective values per interface, mount options, kernel modules, expiring waivers)",
+          "level": "evidenced",
+          "projects": [
+            "kernbase"
+          ]
         }
       ]
     },
@@ -7394,6 +7479,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "kernbase",
             "judgecheck",
             "defenderaudit",
             "chunkbench",
