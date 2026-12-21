@@ -38,6 +38,85 @@
   },
   "projects": [
     {
+      "slug": "nginxaudit",
+      "name": "nginxaudit",
+      "title": "nginx Configuration Security Audit",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Find the nginx misconfigurations an external scan can't see, with the file, line and fix for each.",
+      "blurb": "A Python CLI that reads your own nginx configuration the way nginx does: it follows include globs, or splits the output of nginx -T back into files, and applies the http, server and location inheritance rules. It reports deprecated TLS versions and weak ciphers at the line they are inherited from, missing or short HSTS and other security headers, locations whose own add_header silently drops the server's security headers, the alias off-by-slash path traversal, directory listings, open stub_status pages, unblocked .git and .env files, plain HTTP that doesn't redirect and unlimited upload sizes. Each server block gets a score and grade, with text, Markdown and JSON reports and a CI exit code.",
+      "repo": "https://github.com/nikbhtt/nginxaudit",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "A TLS scanner sees one response. It can't tell you that /static stops sending HSTS because it sets Cache-Control, or that location /static with alias /var/www/static/ lets /static../ read the folder above. Those bugs live in the config, often in a file included from another file.",
+        "nginxaudit parses the config with file and line numbers, follows includes and applies nginx's inheritance. On a synthetic two-site host, the hardened API scores A on both listeners and the shop scores F: TLSv1 inherited from the http block, 3DES and RC4 ciphers, an alias traversal, security headers dropped in /static, a public directory listing and an open status page. CI audits the example on every push and expects the gate to fail."
+      ],
+      "decisions": [
+        {
+          "what": "Model inheritance, including add_header's all-or-nothing rule.",
+          "why": "The most common real header bug is a location that adds one header and silently loses the rest."
+        },
+        {
+          "what": "Point at the line that set the effective value.",
+          "why": "A weak protocol inherited from nginx.conf has to be fixed there, not in the site file where it shows up."
+        },
+        {
+          "what": "Read nginx -T output as well as files.",
+          "why": "On a real host the config is spread over many includes; one command captures exactly what nginx loaded."
+        },
+        {
+          "what": "Every check is tested with a passing form as well as a failing one.",
+          "why": "A hardening tool that flags correct configs gets ignored."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "23",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Checks",
+          "value": "19",
+          "source": "NGX001 to NGX019, listed in the README"
+        },
+        {
+          "label": "Example grades",
+          "value": "A, A, C, F",
+          "source": "examples/: api.example.com on 80 and 443, shop.example.com on 80 and 443 (synthetic)"
+        }
+      ],
+      "next": [
+        {
+          "what": "Evaluate map and if blocks.",
+          "why": "Headers and redirects set conditionally are counted as present today."
+        },
+        {
+          "what": "Expand cipher strings through the local OpenSSL build.",
+          "why": "Keywords like HIGH mean different suites on different builds."
+        }
+      ],
+      "aliases": [
+        "nginx",
+        "web server hardening",
+        "nginx security",
+        "tls config",
+        "security headers",
+        "hsts",
+        "alias traversal",
+        "reverse proxy security",
+        "config audit",
+        "devsecops"
+      ]
+    },
+    {
       "slug": "groundcheck",
       "name": "groundcheck",
       "title": "Citation Grounding Check for LLM Answers",
@@ -6245,6 +6324,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "nginxaudit",
             "groundcheck",
             "sbomcheck",
             "injectbench",
@@ -6339,6 +6419,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "nginxaudit",
             "groundcheck",
             "sbomcheck",
             "injectbench",
@@ -6893,6 +6974,7 @@
           "name": "Web security headers and TLS hardening",
           "level": "evidenced",
           "projects": [
+            "nginxaudit",
             "headercheck"
           ]
         },
@@ -7026,6 +7108,13 @@
           "projects": [
             "sbomcheck"
           ]
+        },
+        {
+          "name": "Web server configuration audit (nginx inheritance, alias traversal, dotfile and status exposure)",
+          "level": "evidenced",
+          "projects": [
+            "nginxaudit"
+          ]
         }
       ]
     },
@@ -7050,6 +7139,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "nginxaudit",
             "groundcheck",
             "sbomcheck",
             "injectbench",
