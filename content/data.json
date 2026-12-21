@@ -38,6 +38,81 @@
   },
   "projects": [
     {
+      "slug": "judgecheck",
+      "name": "judgecheck",
+      "title": "LLM Judge Bias Audit",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Before you pick a model or prompt because an LLM judge said so, check whether the judge favours the first answer, the longer answer or itself.",
+      "blurb": "A Python CLI that reads an LLM judge's pairwise verdicts (each pair judged in both orders) and tests for position bias with an exact binomial test, order consistency, length bias against human raters, agreement with humans (accuracy with a bootstrap interval and Cohen's kappa) and self-preference. It prints the leaderboard as judged, an order-consistent leaderboard and the human one, fails when the judge's winner differs from the humans', and exits non-zero so it can gate CI. Pure Python, no dependencies, calls no model.",
+      "repo": "https://github.com/nikbhtt/judgecheck",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Teams increasingly let a model decide which prompt, model or release is better. Judges have known biases: they favour the answer they read first, they favour longer answers, and a model judging itself tends to pick itself. A biased judge produces a confident chart for the wrong version.",
+        "judgecheck measures those biases from verdicts the team already has. In the included synthetic study (3 assistant versions, 90 questions, 180 verdicts per judge) the biased judge picks the first answer 61% of the time (p = 0.006), keeps its winner in only 72% of swapped pairs and ranks a different system first than the human raters. The fair judge passes every check."
+      ],
+      "decisions": [
+        {
+          "what": "Require each pair to be judged in both orders.",
+          "why": "It is the only way to separate a judge's taste for quality from its taste for the first slot."
+        },
+        {
+          "what": "Compare length bias with human raters, not with 50%.",
+          "why": "Longer answers are sometimes genuinely better, so only the excess over human preference is bias."
+        },
+        {
+          "what": "Ignore significant effects smaller than 10 points.",
+          "why": "Large studies make tiny effects significant, and failing a judge on a 2-point lean would train people to ignore the tool."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest, run by GitHub Actions"
+        },
+        {
+          "label": "Checks per audit",
+          "value": "6",
+          "source": "position, consistency, length, human agreement, self-preference, winner"
+        },
+        {
+          "label": "Position bias caught",
+          "value": "61%",
+          "source": "examples/biased-judge.jsonl: first answer wins, p = 0.006"
+        }
+      ],
+      "next": [
+        {
+          "what": "Support graded (1-10) scores as well as pairwise verdicts.",
+          "why": "Many teams score single answers, where the biases show up as score inflation instead."
+        },
+        {
+          "what": "Add a sample-size planner.",
+          "why": "Teams need to know how many swapped pairs they must judge to detect a 10-point bias."
+        }
+      ],
+      "aliases": [
+        "llm as judge",
+        "llm judge",
+        "judge bias",
+        "position bias",
+        "verbosity bias",
+        "self-preference",
+        "pairwise evaluation",
+        "cohen kappa",
+        "llm eval",
+        "model comparison"
+      ]
+    },
+    {
       "slug": "defenderaudit",
       "name": "defenderaudit",
       "title": "Microsoft Defender Fleet Audit",
@@ -6475,6 +6550,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "judgecheck",
             "defenderaudit",
             "chunkbench",
             "nginxaudit",
@@ -6572,6 +6648,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "judgecheck",
             "defenderaudit",
             "chunkbench",
             "nginxaudit",
@@ -6698,6 +6775,7 @@
           "name": "LLM evaluation",
           "level": "evidenced",
           "projects": [
+            "judgecheck",
             "chunkbench",
             "groundcheck",
             "injectbench",
@@ -6880,6 +6958,13 @@
           "level": "evidenced",
           "projects": [
             "chunkbench"
+          ]
+        },
+        {
+          "name": "LLM-as-judge bias auditing (position, length and self-preference bias, order-consistent leaderboards, human agreement)",
+          "level": "evidenced",
+          "projects": [
+            "judgecheck"
           ]
         }
       ]
@@ -7309,6 +7394,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "judgecheck",
             "defenderaudit",
             "chunkbench",
             "nginxaudit",
