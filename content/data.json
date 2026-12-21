@@ -38,6 +38,85 @@
   },
   "projects": [
     {
+      "slug": "groundcheck",
+      "name": "groundcheck",
+      "title": "Citation Grounding Check for LLM Answers",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Catch the sentence where your RAG assistant cites the right page and still gets the figure wrong, before a customer reads it.",
+      "blurb": "A Python CLI and library that splits an LLM answer into claims and checks each one against only the passages it cites. It finds the best one- or two-sentence evidence window, requires every figure (prices, percentages, days, lakh and million amounts) and every name to appear there, and compares negation on the matching clause. Claims are marked supported, partial, uncited, wrong-citation, bad-citation, unsupported, number-mismatch or contradicted, and when the cited passage fails it names the provided source that would back the claim. Each answer gets a faithfulness and a citation-accuracy score, with text, Markdown and JSON reports and a CI gate. It runs offline and gives the same result every time.",
+      "repo": "https://github.com/nikbhtt/groundcheck",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Citations make a RAG answer look trustworthy, but a citation is only a promise. The model can cite the refund policy and say 60 days where it says 30, turn \"not refundable\" into \"refundable\", or cite the SLA page for a price that is on the pricing page.",
+        "groundcheck checks each claim against its own citations. On a synthetic help-centre answer with seven planted errors it flags all seven: two changed figures, two negation flips, a price cited to the wrong page, an uncited claim (and the page that would back it) and a citation to a source that was never retrieved. The grounded answer to the same question passes with 100% faithfulness. CI runs both on every push."
+      ],
+      "decisions": [
+        {
+          "what": "Check a claim only against the passages it cites.",
+          "why": "Being true somewhere in the knowledge base is not the same as being backed by what the user is shown; the other sources are used only to suggest the right citation."
+        },
+        {
+          "what": "Treat figures and names as hard requirements.",
+          "why": "A changed number or an invented product name is the error that costs money, and word overlap alone lets it through."
+        },
+        {
+          "what": "Compare negation on the matching clause, not the whole passage.",
+          "why": "\"Not refundable, but you can cancel any time\" must not contradict a claim about cancelling."
+        },
+        {
+          "what": "Lexical and deterministic, no model.",
+          "why": "It is cheap enough for every answer, the same input always gives the same verdict, and each finding can be explained with the evidence text."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "26",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Planted errors caught",
+          "value": "7 of 7",
+          "source": "examples/hallucinated-answer.json, synthetic help-centre sources"
+        },
+        {
+          "label": "Claim verdicts",
+          "value": "8",
+          "source": "supported, partial, uncited, wrong-citation, bad-citation, unsupported, number-mismatch, contradicted"
+        }
+      ],
+      "next": [
+        {
+          "what": "Bind each figure to its condition.",
+          "why": "Today \"$15 billed annually\" passes when the passage says \"$15 billed monthly\"; a model-based check can sit on top for that."
+        },
+        {
+          "what": "Add an optional NLI model as a second opinion for partial claims.",
+          "why": "Heavy paraphrases drop to partial and still need a person to look."
+        }
+      ],
+      "aliases": [
+        "hallucination detection",
+        "rag evaluation",
+        "citation checking",
+        "grounding",
+        "faithfulness",
+        "llm answer verification",
+        "fact checking",
+        "rag guardrail",
+        "attribution",
+        "llm eval"
+      ]
+    },
+    {
       "slug": "sbomcheck",
       "name": "sbomcheck",
       "title": "SBOM License Policy Audit",
@@ -6166,6 +6245,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "groundcheck",
             "sbomcheck",
             "injectbench",
             "zonehygiene",
@@ -6259,6 +6339,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "groundcheck",
             "sbomcheck",
             "injectbench",
             "zonehygiene",
@@ -6343,6 +6424,7 @@
           "name": "RAG with citations",
           "level": "evidenced",
           "projects": [
+            "groundcheck",
             "ticketmatch",
             "rageval",
             "pdf-qa-rag"
@@ -6352,6 +6434,7 @@
           "name": "LLM guardrails and agent loops",
           "level": "evidenced",
           "projects": [
+            "groundcheck",
             "injectbench",
             "llmlogguard",
             "apinbox",
@@ -6379,6 +6462,7 @@
           "name": "LLM evaluation",
           "level": "evidenced",
           "projects": [
+            "groundcheck",
             "injectbench",
             "promptreg",
             "callqa",
@@ -6545,6 +6629,13 @@
           "level": "evidenced",
           "projects": [
             "injectbench"
+          ]
+        },
+        {
+          "name": "Hallucination and citation grounding checks (claim-level evidence, figure and negation checks)",
+          "level": "evidenced",
+          "projects": [
+            "groundcheck"
           ]
         }
       ]
@@ -6959,6 +7050,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "groundcheck",
             "sbomcheck",
             "injectbench",
             "zonehygiene",
