@@ -38,6 +38,82 @@
   },
   "projects": [
     {
+      "slug": "defenderaudit",
+      "name": "defenderaudit",
+      "title": "Microsoft Defender Fleet Audit",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Find the Windows laptop where python.exe is excluded, real-time protection is off or signatures are two weeks old, while the security icon still shows green.",
+      "blurb": "A Python CLI that reads Get-MpPreference and Get-MpComputerStatus exports from Windows endpoints you manage (a read-only PowerShell collector is included) and audits them against a practical baseline: engine, real-time, behaviour and tamper protection, cloud protection, network protection and controlled folder access, Microsoft's three standard-protection ASR rules, and exclusions that cover a whole drive, a user-writable folder, an executable file type or an interpreter such as powershell.exe or python.exe. It reads the formats Windows actually produces (UTF-16 files, /Date()/ timestamps, separate settings and status files, hidden exclusions) and gives each host a score and fixes, plus a fleet table, as Markdown, JSON and CSV with a CI exit code.",
+      "repo": "https://github.com/nikbhtt/defenderaudit",
+      "stack": [
+        "Python",
+        "PowerShell",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Defender is on by default, so most small IT teams assume it is still on. In practice fleets drift: convenience exclusions for developers, an old image with real-time protection off, cloud protection disabled by a stale GPO.",
+        "defenderaudit makes that drift visible without touching the machines. On a synthetic four-host fleet it passes the baseline laptop, notes the kiosk in passive mode and the export that could not read exclusions, and fails a developer workstation (AppData Temp, .ps1, python.exe and node.exe excluded) and an RDP jump box (real-time and tamper protection off, D:\\ excluded, 12-day-old signatures). CI runs the fleet audit on every push."
+      ],
+      "decisions": [
+        {
+          "what": "Audit exports, never connect to endpoints.",
+          "why": "Teams can run the read-only collector through tools they already trust, and the audit needs no credentials or network access."
+        },
+        {
+          "what": "Flag where an exclusion points, not that it exists.",
+          "why": "Microsoft documents narrow exclusions for databases and build folders; the risk is a whole drive, a Temp folder or an interpreter anyone can use."
+        },
+        {
+          "what": "Treat passive mode and unreadable exclusions as notes, not passes or failures.",
+          "why": "A host running another antivirus or an export made without admin rights needs a person to confirm, not a false alarm."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "Checks",
+          "value": "24",
+          "source": "DEF001-DEF024 in the README"
+        },
+        {
+          "label": "Example fleet",
+          "value": "2 of 4 hosts fail",
+          "source": "examples/fleet, synthetic exports"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read Intune and Defender for Endpoint exports directly.",
+          "why": "Large fleets already have these settings centrally, so no collector run would be needed."
+        },
+        {
+          "what": "Track scores over time per host.",
+          "why": "A drop in score after a software rollout points at the change that added an exclusion."
+        }
+      ],
+      "aliases": [
+        "microsoft defender",
+        "windows defender",
+        "defender antivirus",
+        "endpoint security",
+        "asr rules",
+        "attack surface reduction",
+        "antivirus exclusions",
+        "tamper protection",
+        "endpoint hardening",
+        "windows security audit"
+      ]
+    },
+    {
       "slug": "chunkbench",
       "name": "chunkbench",
       "title": "RAG Chunking Benchmark",
@@ -6399,6 +6475,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "defenderaudit",
             "chunkbench",
             "nginxaudit",
             "groundcheck",
@@ -6495,6 +6572,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "defenderaudit",
             "chunkbench",
             "nginxaudit",
             "groundcheck",
@@ -7200,6 +7278,13 @@
           "projects": [
             "nginxaudit"
           ]
+        },
+        {
+          "name": "Endpoint protection auditing (Microsoft Defender settings, ASR rules, risky exclusions, tamper protection)",
+          "level": "evidenced",
+          "projects": [
+            "defenderaudit"
+          ]
         }
       ]
     },
@@ -7224,6 +7309,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "defenderaudit",
             "chunkbench",
             "nginxaudit",
             "groundcheck",
