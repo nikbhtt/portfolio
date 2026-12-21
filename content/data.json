@@ -38,6 +38,87 @@
   },
   "projects": [
     {
+      "slug": "sbomcheck",
+      "name": "sbomcheck",
+      "title": "SBOM License Policy Audit",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-21",
+      "tagline": "Know whether your SBOM ships a license you can't use for the way you sell the product, before a customer or acquirer asks.",
+      "blurb": "A Python CLI that reads CycloneDX and SPDX JSON SBOMs and checks every package's license against your own policy. It normalises free-text and deprecated license names, parses SPDX expressions with AND, OR and WITH, and applies rules that depend on how you distribute the product: AGPL and SSPL are denied for a hosted service, GPL for software shipped to customers. Exceptions need a reason and can expire. It also flags packages with no license, unknown licenses, missing versions or purls and duplicate versions, and writes text, Markdown, JSON and a third-party attribution CSV, with a CI exit code.",
+      "repo": "https://github.com/nikbhtt/sbomcheck",
+      "stack": [
+        "Python",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Generating an SBOM is easy now. The questions that follow are harder: does the product ship a license it can't use for the way it is sold, which packages have no license recorded at all, and which of the exceptions legal approved last year have quietly expired?",
+        "sbomcheck answers them offline from the SBOM itself. On a synthetic 18-package SaaS app it denies one package (MIT AND SSPL-1.0), sends three to review, reports one missing license, one expired exception and duplicate lodash versions, and accepts a commercially licensed AGPL-or-commercial package because the purchase is recorded. On an 11-package desktop app shipped to customers, PyQt5 and a GPL readline wrapper are denied; the same SBOM used internally has no high findings. CI runs both examples on every push."
+      ],
+      "decisions": [
+        {
+          "what": "Make the distribution model part of the policy.",
+          "why": "GPL is fine in an internal tool and a blocker in a product you ship; AGPL matters as soon as users reach it over a network."
+        },
+        {
+          "what": "OR takes the best option, AND the worst.",
+          "why": "That is how dual licensing works, and it stops MIT AND SSPL-1.0 hiding behind the MIT part."
+        },
+        {
+          "what": "Exceptions need a reason and can expire.",
+          "why": "A waiver nobody can explain, or one granted until a migration that never happened, is reported again."
+        },
+        {
+          "what": "Never guess a missing license from a registry.",
+          "why": "It works offline on the SBOM it is given, so a missing license stays a finding a person must resolve."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "25",
+          "source": "pytest, run by GitHub Actions on Python 3.10 and 3.12"
+        },
+        {
+          "label": "SBOM formats read",
+          "value": "2",
+          "source": "CycloneDX JSON (nested components) and SPDX 2.x JSON"
+        },
+        {
+          "label": "Example findings (SaaS app)",
+          "value": "1 high, 5 medium",
+          "source": "examples/saas-app.cdx.json, synthetic SBOM with real package licenses"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read CycloneDX XML and SPDX tag-value directly.",
+          "why": "Some build tools only emit those formats today."
+        },
+        {
+          "what": "Generate a full NOTICE file with license texts.",
+          "why": "The attribution CSV is a start; shipping products need the texts too."
+        }
+      ],
+      "aliases": [
+        "sbom",
+        "software bill of materials",
+        "license compliance",
+        "open source license",
+        "cyclonedx",
+        "spdx",
+        "gpl",
+        "agpl",
+        "supply chain security",
+        "oss compliance",
+        "third-party notices"
+      ]
+    },
+    {
       "slug": "injectbench",
       "name": "injectbench",
       "title": "Indirect Prompt-Injection Test Harness",
@@ -6085,6 +6166,7 @@
           "name": "Python",
           "level": "evidenced",
           "projects": [
+            "sbomcheck",
             "injectbench",
             "zonehygiene",
             "repoposture",
@@ -6177,6 +6259,7 @@
           "name": "pytest and test design",
           "level": "evidenced",
           "projects": [
+            "sbomcheck",
             "injectbench",
             "zonehygiene",
             "repoposture",
@@ -6710,6 +6793,7 @@
           "name": "Dependency and supply-chain auditing",
           "level": "evidenced",
           "projects": [
+            "sbomcheck",
             "repoposture",
             "depaudit"
           ]
@@ -6844,6 +6928,13 @@
           "projects": [
             "zonehygiene"
           ]
+        },
+        {
+          "name": "Open-source license compliance (SBOM policy, SPDX expressions, expiring exceptions)",
+          "level": "evidenced",
+          "projects": [
+            "sbomcheck"
+          ]
         }
       ]
     },
@@ -6868,6 +6959,7 @@
           "name": "GitHub Actions CI",
           "level": "evidenced",
           "projects": [
+            "sbomcheck",
             "injectbench",
             "zonehygiene",
             "repoposture",
