@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 75 public projects, 1442 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 76 public projects, 1461 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 75 public projects, 1442 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 76 public projects, 1461 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 75 builds, 1442 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 76 builds, 1461 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">75</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1442</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">76</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1461</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -56,10 +56,10 @@
   <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
-<div class="readout ro1">AI<b>33 builds</b></div>
+<div class="readout ro1">AI<b>34 builds</b></div>
 <div class="readout ro2">Data<b>48 builds</b></div>
 <div class="readout ro3">Security<b>36 builds</b></div>
-<div class="readout ro4">CI<b>75/75 green</b></div>
+<div class="readout ro4">CI<b>76/76 green</b></div>
 </div>
   </div>
 </section>
@@ -71,7 +71,12 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/nginxaudit.html" data-glyph="S">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/chunkbench.html" data-glyph="A">
+  <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span></div>
+  <h3>RAG Chunking Benchmark</h3>
+  <p>A Python CLI that runs a grid of chunking strategies (fixed windows, sentence packing and heading-aware sections with the heading path kept on every chunk), sizes and overlaps over your own documents and a small question set with known evidence. For each setting it builds a BM25 index and reports recall@k, MRR, the evidence-split rate (answers no single chunk holds, so no retriever can return them whole) and the context words each query sends to the LLM, with bootstrap intervals. It recommends the cheapest setting within two points of the best recall, compares it with your current setting using a paired bootstrap, and can fail CI below a recall floor. Pure Python, no dependencies.</p>
+  <div class="num"><span><b class="tabular">19</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/nginxaudit.html" data-glyph="S">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
   <h3>nginx Configuration Security Audit</h3>
   <p>A Python CLI that reads your own nginx configuration the way nginx does: it follows include globs, or splits the output of nginx -T back into files, and applies the http, server and location inheritance rules. It reports deprecated TLS versions and weak ciphers at the line they are inherited from, missing or short HSTS and other security headers, locations whose own add_header silently drops the server's security headers, the alias off-by-slash path traversal, directory listings, open stub_status pages, unblocked .git and .env files, plain HTTP that doesn't redirect and unlimited upload sizes. Each server block gets a score and grade, with text, Markdown and JSON reports and a CI exit code.</p>
@@ -81,13 +86,8 @@
   <h3>Citation Grounding Check for LLM Answers</h3>
   <p>A Python CLI and library that splits an LLM answer into claims and checks each one against only the passages it cites. It finds the best one- or two-sentence evidence window, requires every figure (prices, percentages, days, lakh and million amounts) and every name to appear there, and compares negation on the matching clause. Claims are marked supported, partial, uncited, wrong-citation, bad-citation, unsupported, number-mismatch or contradicted, and when the cited passage fails it names the provided source that would back the claim. Each answer gets a faithfulness and a citation-accuracy score, with text, Markdown and JSON reports and a CI gate. It runs offline and gives the same result every time.</p>
   <div class="num"><span><b class="tabular">26</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/sbomcheck.html" data-glyph="S">
-  <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
-  <h3>SBOM License Policy Audit</h3>
-  <p>A Python CLI that reads CycloneDX and SPDX JSON SBOMs and checks every package's license against your own policy. It normalises free-text and deprecated license names, parses SPDX expressions with AND, OR and WITH, and applies rules that depend on how you distribute the product: AGPL and SSPL are denied for a hosted service, GPL for software shipped to customers. Exceptions need a reason and can expire. It also flags packages with no license, unknown licenses, missing versions or purls and duplicate versions, and writes text, Markdown, JSON and a third-party attribution CSV, with a CI exit code.</p>
-  <div class="num"><span><b class="tabular">25</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 75 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 76 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
