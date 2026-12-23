@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nikhil Bhatt · AI, data and security engineering</title>
-<meta name="description" content="I build AI, data and security tools that actually ship. 79 public projects, 1505 automated tests.">
+<meta name="description" content="I build AI, data and security tools that actually ship. 89 public projects, 1605 automated tests.">
 <meta property="og:title" content="Nikhil Bhatt · AI, data and security engineering">
-<meta property="og:description" content="I build AI, data and security tools that actually ship. 79 public projects, 1505 automated tests.">
+<meta property="og:description" content="I build AI, data and security tools that actually ship. 89 public projects, 1605 automated tests.">
 <meta name="theme-color" content="#edf2f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305080d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235cdcff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%235cdcff'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');(function(){var t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -32,14 +32,14 @@
 <section class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 79 builds, 1505 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
+      <div class="boot" aria-hidden="true"><span>&gt; booting portfolio … <b>ok</b></span><span>&gt; loading 89 builds, 1605 tests … <b>ok</b></span><span>&gt; assistant SIRENA … <b>online</b></span></div>
       <p class="label">Python engineer for AI, data and security tooling</p>
       <h1>I build <em>AI, data and security</em> tools that actually ship.</h1>
       <p class="lede">Every project below is public, has automated tests, and its CI runs on GitHub. You can check all of it without talking to me.</p>
       <div class="cta-row"><a class="hire" href="https://www.upwork.com/freelancers/~011922dca737e5de58" target="_blank" rel="noopener">Start a project <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a><a class="btn" href="projects.html">See the builds</a><button class="btn" type="button" data-open-sirena>Ask SIRENA</button></div>
       <div class="facts">
-        <div><b class="tabular">79</b><small>public builds, counted from the project list</small></div>
-        <div><b class="tabular">1505</b><small>automated tests, summed from each repo</small></div>
+        <div><b class="tabular">89</b><small>public builds, counted from the project list</small></div>
+        <div><b class="tabular">1605</b><small>automated tests, summed from each repo</small></div>
         <div><b class="tabular">3</b><small>focus areas: AI, data, security</small></div>
       </div>
     </div>
@@ -56,10 +56,10 @@
   <line x1="200" y1="200" x2="200.0" y2="122.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="200.0" cy="122.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="267.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="267.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/><line x1="200" y1="200" x2="132.5" y2="239.0" stroke="var(--accent)" stroke-opacity=".35"/><circle cx="132.5" cy="239.0" r="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
   <g class="core"><circle cx="200" cy="200" r="46" fill="url(#cg)"/><circle cx="200" cy="200" r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/></g>
 </svg>
-<div class="readout ro1">AI<b>35 builds</b></div>
+<div class="readout ro1">AI<b>40 builds</b></div>
 <div class="readout ro2">Data<b>48 builds</b></div>
-<div class="readout ro3">Security<b>38 builds</b></div>
-<div class="readout ro4">CI<b>79/79 green</b></div>
+<div class="readout ro3">Security<b>45 builds</b></div>
+<div class="readout ro4">CI<b>89/89 green</b></div>
 </div>
   </div>
 </section>
@@ -71,23 +71,23 @@
 
 <section class="section wrap" aria-labelledby="latest-h">
   <div class="section-head"><p class="label">Latest builds</p><h2 id="latest-h">Mission files</h2><p>Each one is public, tested and running CI. Open any file for the decisions behind it.</p></div>
-  <div class="grid g3"><a class="card corner project-card rise" href="projects/kernbase.html" data-glyph="S">
+  <div class="grid g3"><a class="card corner project-card rise" href="projects/sudoaudit.html" data-glyph="S">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
-  <h3>Linux Kernel and Mount Hardening Baseline</h3>
-  <p>A Python CLI that reads sysctl -a, /proc/mounts and /proc/modules exports from your own hosts (a read-only collector script is included) and checks 33 hardening rules: ASLR, kernel pointer and ptrace restrictions, unprivileged eBPF, protected links, ICMP redirects, source routing, reverse-path filtering, forwarding, noexec and nosuid on /tmp, /dev/shm and /var/tmp, and rarely needed kernel modules. It computes each network setting's effective value per interface the way the kernel does (OR, AND or maximum, depending on the setting), supports host roles and expiring waivers, scores every host, and compares two runs to show drift. Pure Python, no dependencies.</p>
-  <div class="num"><span><b class="tabular">19</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/judgecheck.html" data-glyph="A">
+  <h3>Sudoers Privilege Escalation Auditor</h3>
+  <p>A Python CLI that parses sudoers with includedir, aliases, line continuations, tags and runas, and flags NOPASSWD ALL, commands that can escape to a root shell (a GTFOBins-style list), wildcard arguments, relative paths, group- or world-writable commands run as root, environment injection through SETENV or env_keep, !authenticate, weak timestamp and logging Defaults, rules for broad groups and writable sudoers files.</p>
+  <div class="num"><span><b class="tabular">8</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+</a><a class="card corner project-card rise" href="projects/contamcheck.html" data-glyph="A">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag ai">AI</span></div>
-  <h3>LLM Judge Bias Audit</h3>
-  <p>A Python CLI that reads an LLM judge's pairwise verdicts (each pair judged in both orders) and tests for position bias with an exact binomial test, order consistency, length bias against human raters, agreement with humans (accuracy with a bootstrap interval and Cohen's kappa) and self-preference. It prints the leaderboard as judged, an order-consistent leaderboard and the human one, fails when the judge's winner differs from the humans', and exits non-zero so it can gate CI. Pure Python, no dependencies, calls no model.</p>
+  <h3>Eval Contamination Checker</h3>
+  <p>A Python CLI that indexes 13-grams and 8-grams of your corpus (folders, JSON and JSONL flattened to their strings), checks every eval item for question and answer overlap and verbatim runs, and labels it contaminated, partial, clean or too short. With per-item scores it reports the clean versus contaminated score gap with a bootstrap confidence interval, and a CI gate fails when too many items have leaked.</p>
   <div class="num"><span><b class="tabular">10</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
-</a><a class="card corner project-card rise" href="projects/defenderaudit.html" data-glyph="S">
+</a><a class="card corner project-card rise" href="projects/backupready.html" data-glyph="S">
   <div class="tagrow"><span class="status">Shipped</span><span class="tag security">Security</span></div>
-  <h3>Microsoft Defender Fleet Audit</h3>
-  <p>A Python CLI that reads Get-MpPreference and Get-MpComputerStatus exports from Windows endpoints you manage (a read-only PowerShell collector is included) and audits them against a practical baseline: engine, real-time, behaviour and tamper protection, cloud protection, network protection and controlled folder access, Microsoft's three standard-protection ASR rules, and exclusions that cover a whole drive, a user-writable folder, an executable file type or an interpreter such as powershell.exe or python.exe. It reads the formats Windows actually produces (UTF-16 files, /Date()/ timestamps, separate settings and status files, hidden exclusions) and gives each host a score and fixes, plus a fleet table, as Markdown, JSON and CSV with a CI exit code.</p>
-  <div class="num"><span><b class="tabular">15</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
+  <h3>Backup Ransomware Readiness Scorer</h3>
+  <p>A Python CLI that reads an export of your backup estate (systems, copies, job runs, restore tests and console settings) and checks each system: three copies, two media, one offsite, one immutable or air-gapped, zero restore errors, an immutability lock longer than attacker dwell time, encrypted offsite copies, RPO gaps, failure streaks, restore-test age, RTO fit and backup console hardening. Systems are scored and graded worst first.</p>
+  <div class="num"><span><b class="tabular">9</b> <span class="label">tests</span></span><span class="go">Mission file <span aria-hidden="true">→</span></span></div>
 </a></div>
-  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 79 projects and what's planned next →</a></p>
+  <p style="margin-top:1.5rem"><a class="link" href="projects.html">All 89 projects and what's planned next →</a></p>
 </section>
 </main>
 <div class="band-invert footer-band">
