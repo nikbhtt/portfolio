@@ -38,6 +38,491 @@
   },
   "projects": [
     {
+      "slug": "loopwatch",
+      "name": "loopwatch",
+      "title": "Agent Trace Loop and Budget Detector",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Find LLM agent runs that burned tokens going in circles, and estimate what the wasted steps cost.",
+      "blurb": "A Python CLI that reads agent trace JSONL and chat transcripts and flags repeated identical tool calls, two- or three-tool cycles, reworded calls that keep getting the same result, tools that keep failing, work done after the final answer and runs that blow their step, token, cost or time budget. For each run it estimates the tokens and money spent after things went wrong.",
+      "repo": "https://github.com/nikbhtt/loopwatch",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Agent bills grow quietly when a run loops. loopwatch points at the exact step where a run started repeating itself, so the fix goes into the prompt or the tool, not the budget.",
+        "CI generates sample traces and checks that each problem pattern is caught."
+      ],
+      "decisions": [
+        {
+          "what": "Estimate wasted tokens from the first repeated step onward.",
+          "why": "A number in money gets a loop fixed faster than a list of warnings."
+        },
+        {
+          "what": "Treat reworded calls with the same result as a loop.",
+          "why": "Agents often rephrase a failing query instead of changing approach."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Readers for popular tracing tools' export formats.",
+          "why": "Most teams already log traces in one of them."
+        }
+      ],
+      "aliases": [
+        "agent",
+        "trace",
+        "loop",
+        "tool calls",
+        "token budget",
+        "llm cost"
+      ]
+    },
+    {
+      "slug": "unitharden",
+      "name": "unitharden",
+      "title": "systemd Service Sandboxing Scorer",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Score systemd services for sandboxing offline, like systemd-analyze security, and write the drop-in that fixes them.",
+      "blurb": "A Python CLI that reads unit files and their drop-ins from a repo, config-management checkout, container image or copied /etc/systemd/system, and scores 22 weighted sandboxing settings (running as root, capability bounding set, ProtectSystem, PrivateTmp, NoNewPrivileges, system call filters and more) into an exposure score from 0 to 10. It writes drop-in files with the missing hardening.",
+      "repo": "https://github.com/nikbhtt/unitharden",
+      "stack": [
+        "Python",
+        "systemd",
+        "pytest",
+        "GitHub Actions",
+        "Linux"
+      ],
+      "summary": [
+        "systemd-analyze security only works on a running machine against loaded units. unitharden works on files, so hardening can be reviewed in a pull request before a service ships.",
+        "Settings get partial credit where systemd does, such as ProtectSystem=full versus strict, and empty resets in drop-ins are handled the way systemd applies them."
+      ],
+      "decisions": [
+        {
+          "what": "Merge drop-ins the way systemd does, including empty resets.",
+          "why": "Reading only the main unit file gives the wrong answer for most real services."
+        },
+        {
+          "what": "Write fixes as drop-ins instead of editing units.",
+          "why": "Drop-ins survive package upgrades and are easy to review."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "A check that the suggested drop-in still lets the service start.",
+          "why": "Over-tight sandboxing breaks services, so fixes need a smoke test."
+        }
+      ],
+      "aliases": [
+        "systemd",
+        "sandboxing",
+        "hardening",
+        "linux",
+        "service units"
+      ]
+    },
+    {
+      "slug": "toolspec",
+      "name": "toolspec",
+      "title": "LLM Tool Definition Linter with MCP Poisoning Checks",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Lint OpenAI, Anthropic and MCP tool definitions for missing descriptions, broken schemas, confusable tools, unguarded side effects and tool poisoning.",
+      "blurb": "A Python linter for the tool definitions you give an LLM. It flags tool poisoning (hidden Unicode, pseudo-system tags, orders to hide things from the user, credential paths in descriptions), names the APIs reject, missing descriptions, required fields not in properties, broken JSON schemas, side-effecting tools with no confirm or dry-run step, and pairs of tools that read so alike the model will confuse them.",
+      "repo": "https://github.com/nikbhtt/toolspec",
+      "stack": [
+        "Python",
+        "JSON Schema",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Many agent failures that look like the model picking the wrong tool come from the tool definitions themselves. toolspec catches them in CI.",
+        "Confusable tools are found with TF-IDF similarity plus synonyms, and tools that reference each other are exempt, so related tools aren't flagged just for mentioning one another."
+      ],
+      "decisions": [
+        {
+          "what": "Treat poisoning patterns in descriptions as critical.",
+          "why": "A third-party MCP server's description is text the model reads as instructions."
+        },
+        {
+          "what": "Require a confirm or dry-run path for side-effecting tools.",
+          "why": "Refunds, deletes and sends should never run on one misread prompt."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Fetch tool lists from a live MCP server.",
+          "why": "Servers change their tools after review, so a periodic check matters."
+        }
+      ],
+      "aliases": [
+        "tools",
+        "mcp",
+        "function calling",
+        "tool poisoning",
+        "schema lint",
+        "agents"
+      ]
+    },
+    {
+      "slug": "pghba",
+      "name": "pghba",
+      "title": "PostgreSQL Access Rule Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Audit PostgreSQL pg_hba.conf and postgresql.conf the way PostgreSQL reads them: trust and md5 auth, open addresses, no TLS, remote superusers and shadowed rules.",
+      "blurb": "A Python CLI that reads pg_hba.conf top to bottom with first-match-wins semantics, plus postgresql.conf, and flags trust and weak password methods, rules open to the internet, connections allowed without TLS, remote superuser logins, reject lines that can never fire and rules hidden behind broader ones.",
+      "repo": "https://github.com/nikbhtt/pghba",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Most pg_hba problems come from rule order, not single lines. pghba models which line actually matches each connection, so it can tell a dead reject rule from a working one.",
+        "A superuser rule that sits behind an earlier reject is recognised as protected instead of being reported as a risk."
+      ],
+      "decisions": [
+        {
+          "what": "Evaluate rules in order with first match winning.",
+          "why": "That is how PostgreSQL decides, so line-by-line checks give false alarms."
+        },
+        {
+          "what": "Report shadowed risky rules as latent risk.",
+          "why": "They are harmless today but become live the moment someone reorders the file."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "8",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read include files and ident maps.",
+          "why": "Larger setups split their access rules across files."
+        }
+      ],
+      "aliases": [
+        "postgresql",
+        "pg_hba",
+        "database security",
+        "tls",
+        "authentication"
+      ]
+    },
+    {
+      "slug": "memguard",
+      "name": "memguard",
+      "title": "Agent Memory Poisoning Scanner",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Scan an AI agent's long-term memory store for injected instructions, secrets, PII, exfiltration patterns and contradicting facts.",
+      "blurb": "A Python CLI that reads JSONL or SQLite memory stores and flags standing instructions stored from tools, web pages, emails or documents, injection-style text, secrets (shown masked), PII, exfiltration patterns such as markdown images with query strings, and facts that contradict each other. It can split the store into kept and quarantined entries.",
+      "repo": "https://github.com/nikbhtt/memguard",
+      "stack": [
+        "Python",
+        "SQLite",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Agents with memory save notes from what they read. One poisoned page can plant an instruction that steers every later session, and nothing in the conversation shows it.",
+        "Instructions from untrusted sources are critical, while a user's own preferences are only listed for review, so the report stays useful."
+      ],
+      "decisions": [
+        {
+          "what": "Judge memories by where they came from.",
+          "why": "The same sentence is a preference from the user and an attack from a web page."
+        },
+        {
+          "what": "Quarantine instead of deleting.",
+          "why": "A reviewer should be able to restore a false positive."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "8",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Adapters for common agent memory libraries.",
+          "why": "Most teams store memory through one of them, not raw files."
+        }
+      ],
+      "aliases": [
+        "agent memory",
+        "memory poisoning",
+        "prompt injection",
+        "exfiltration",
+        "llm security"
+      ]
+    },
+    {
+      "slug": "fwshadow",
+      "name": "fwshadow",
+      "title": "Firewall Rule Shadowing and Exposure Analyzer",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Find shadowed, redundant and internet-exposed rules in iptables-save output and AWS security groups.",
+      "blurb": "A Python CLI that reads iptables-save and ip6tables-save output and aws ec2 describe-security-groups JSON offline. For iptables it models first-match-wins per chain to find rules that never apply and redundant ones; for security groups it finds redundant rules, risky ports open to the world and port ranges that quietly cover databases and admin services.",
+      "repo": "https://github.com/nikbhtt/fwshadow",
+      "stack": [
+        "Python",
+        "iptables",
+        "AWS",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Rulesets grow by hotfix. A DROP added below the broad ACCEPT that already lets the traffic in looks like protection and does nothing.",
+        "Exposure findings are collapsed to one per rule, so a wide port range produces one clear finding instead of dozens."
+      ],
+      "decisions": [
+        {
+          "what": "Model rule coverage instead of comparing lines.",
+          "why": "Shadowing is about which packets match first, not about text."
+        },
+        {
+          "what": "Treat ICMP separately from port rules.",
+          "why": "Counting it as accept-all or a port range gave false findings."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "nftables support.",
+          "why": "Newer distributions ship nftables by default."
+        }
+      ],
+      "aliases": [
+        "firewall",
+        "iptables",
+        "security groups",
+        "aws",
+        "shadowed rules",
+        "exposure"
+      ]
+    },
+    {
+      "slug": "calibra",
+      "name": "calibra",
+      "title": "Classifier Calibration and Hand-off Thresholds",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Check whether your classifier's confidence can be trusted, fix it with temperature scaling and pick hand-off thresholds.",
+      "blurb": "A Python CLI that takes a CSV of predictions with known labels and reports ECE, adaptive ECE, maximum error, Brier score and log loss before and after temperature scaling, a reliability table, per-segment temperatures, the lowest confidence that meets 90, 95 or 98% accuracy with the share of traffic handled at that level, and segments whose calibration is still off. It can write calibrated probabilities back and gate CI on ECE.",
+      "repo": "https://github.com/nikbhtt/calibra",
+      "stack": [
+        "Python",
+        "NumPy",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Routing and auto-approval rules assume a score of 0.9 means right about 90% of the time. Most modern models are overconfident, so that assumption is usually wrong.",
+        "The temperature is fitted on half the data and measured on the other half, so the improvement shown is not measured on the data it was fitted to."
+      ],
+      "decisions": [
+        {
+          "what": "Use temperature scaling.",
+          "why": "One number fixes confidence without changing any prediction."
+        },
+        {
+          "what": "Check calibration per group after the global fix.",
+          "why": "A channel or language can stay badly calibrated while the average looks fine."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Isotonic regression as an alternative.",
+          "why": "Some models need a more flexible fix than one temperature."
+        }
+      ],
+      "aliases": [
+        "calibration",
+        "confidence",
+        "ece",
+        "temperature scaling",
+        "thresholds",
+        "classifier"
+      ]
+    },
+    {
+      "slug": "adhygiene",
+      "name": "adhygiene",
+      "title": "Active Directory Account Hygiene and Attack-Path Finder",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Find the Active Directory accounts an attacker would go after first, from ordinary Get-ADUser and Get-ADComputer CSV exports.",
+      "blurb": "A Python CLI that reads AD CSV exports (no agent, domain connection or admin rights needed at review time) and flags stale enabled accounts, privileged accounts, Kerberoastable service accounts, AS-REP roastable users, unconstrained delegation, passwords that never expire, old passwords on privileged accounts and weak encryption types, with domain controllers handled separately.",
+      "repo": "https://github.com/nikbhtt/adhygiene",
+      "stack": [
+        "Python",
+        "PowerShell",
+        "Active Directory",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Attackers start with the accounts nobody watches: old service accounts with SPNs, users without pre-authentication and admins who left. adhygiene lists those first.",
+        "It decodes userAccountControl bits and FileTime timestamps from the raw exports, so the PowerShell export needs no special handling."
+      ],
+      "decisions": [
+        {
+          "what": "Work from CSV exports instead of a live connection.",
+          "why": "Reviewers often can't or shouldn't get domain access."
+        },
+        {
+          "what": "Exempt domain controllers from delegation findings.",
+          "why": "Unconstrained delegation is expected on them and would only add noise."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Group membership paths to Domain Admins.",
+          "why": "Nested groups hide who is really privileged."
+        }
+      ],
+      "aliases": [
+        "active directory",
+        "kerberoasting",
+        "as-rep",
+        "stale accounts",
+        "privileged accounts"
+      ]
+    },
+    {
+      "slug": "labelagree",
+      "name": "labelagree",
+      "title": "Annotation Agreement and Annotator Quality Report",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Know whether your labels are good enough to train or evaluate on: agreement, annotator quality and disputed items.",
+      "blurb": "A Python CLI that reads a CSV of labels and reports Krippendorff's alpha, Fleiss' kappa, pairwise Cohen's kappa and raw agreement, each annotator's leave-one-out agreement and kappa, accuracy on gold items, labels they over- or under-use, alpha without flagged annotators, the label pairs the guideline fails to separate and a consensus CSV with disputed items marked.",
+      "repo": "https://github.com/nikbhtt/labelagree",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Before a labelled set goes into fine-tuning or becomes an eval benchmark, you need to know whether annotators agree, who is dragging quality down and which labels the guideline confuses.",
+        "The agreement statistics are checked against published textbook values in the tests."
+      ],
+      "decisions": [
+        {
+          "what": "Compare each annotator with the others' majority, leaving them out.",
+          "why": "Otherwise everyone partly agrees with themselves."
+        },
+        {
+          "what": "Show alpha with and without flagged annotators.",
+          "why": "That tells you whether removing someone actually fixes the data."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "8",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Ordinal and interval alpha.",
+          "why": "Rating scales need distance-aware agreement, not just nominal."
+        }
+      ],
+      "aliases": [
+        "annotation",
+        "inter-annotator agreement",
+        "krippendorff",
+        "kappa",
+        "labels",
+        "data quality"
+      ]
+    },
+    {
       "slug": "sudoaudit",
       "name": "sudoaudit",
       "title": "Sudoers Privilege Escalation Auditor",
@@ -7239,7 +7724,26 @@
             "jobsignal",
             "scd2load",
             "certwatch",
-            "toolgate"
+            "toolgate",
+            "intentroute",
+            "corsaudit",
+            "aclrag",
+            "leakplan",
+            "promptlint",
+            "ssowatch",
+            "ftaudit",
+            "backupready",
+            "contamcheck",
+            "sudoaudit",
+            "loopwatch",
+            "unitharden",
+            "toolspec",
+            "pghba",
+            "memguard",
+            "fwshadow",
+            "calibra",
+            "adhygiene",
+            "labelagree"
           ]
         },
         {
@@ -7338,7 +7842,26 @@
             "jobsignal",
             "scd2load",
             "certwatch",
-            "toolgate"
+            "toolgate",
+            "intentroute",
+            "corsaudit",
+            "aclrag",
+            "leakplan",
+            "promptlint",
+            "ssowatch",
+            "ftaudit",
+            "backupready",
+            "contamcheck",
+            "sudoaudit",
+            "loopwatch",
+            "unitharden",
+            "toolspec",
+            "pghba",
+            "memguard",
+            "fwshadow",
+            "calibra",
+            "adhygiene",
+            "labelagree"
           ]
         }
       ]
@@ -7353,7 +7876,8 @@
             "groundcheck",
             "ticketmatch",
             "rageval",
-            "pdf-qa-rag"
+            "pdf-qa-rag",
+            "aclrag"
           ]
         },
         {
@@ -7372,7 +7896,11 @@
             "outputguard",
             "promptguard",
             "sqlguard",
-            "toolgate"
+            "toolgate",
+            "loopwatch",
+            "toolspec",
+            "memguard",
+            "promptlint"
           ]
         },
         {
@@ -7395,7 +7923,10 @@
             "promptreg",
             "callqa",
             "llmredteam",
-            "rageval"
+            "rageval",
+            "calibra",
+            "contamcheck",
+            "labelagree"
           ]
         },
         {
@@ -7411,7 +7942,8 @@
           "projects": [
             "reviewpulse",
             "docrouter",
-            "mailtriage"
+            "mailtriage",
+            "intentroute"
           ]
         },
         {
@@ -7749,7 +8281,8 @@
           "projects": [
             "dockerlint",
             "outputguard",
-            "secretscan"
+            "secretscan",
+            "memguard"
           ]
         },
         {
@@ -7795,7 +8328,8 @@
             "llmlogguard",
             "llmredteam",
             "outputguard",
-            "piiredact"
+            "piiredact",
+            "memguard"
           ]
         },
         {
@@ -7904,7 +8438,8 @@
           "name": "Firewall and security group rule review (shadowed, redundant and exposed rules)",
           "level": "evidenced",
           "projects": [
-            "rulesift"
+            "rulesift",
+            "fwshadow"
           ]
         },
         {
@@ -7988,7 +8523,9 @@
           "name": "Linux host hardening baselines (sysctl effective values per interface, mount options, kernel modules, expiring waivers)",
           "level": "evidenced",
           "projects": [
-            "kernbase"
+            "kernbase",
+            "unitharden",
+            "sudoaudit"
           ]
         }
       ]
@@ -8090,7 +8627,26 @@
             "jobsignal",
             "scd2load",
             "certwatch",
-            "toolgate"
+            "toolgate",
+            "intentroute",
+            "corsaudit",
+            "aclrag",
+            "leakplan",
+            "promptlint",
+            "ssowatch",
+            "ftaudit",
+            "backupready",
+            "contamcheck",
+            "sudoaudit",
+            "loopwatch",
+            "unitharden",
+            "toolspec",
+            "pghba",
+            "memguard",
+            "fwshadow",
+            "calibra",
+            "adhygiene",
+            "labelagree"
           ]
         },
         {
