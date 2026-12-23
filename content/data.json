@@ -38,6 +38,541 @@
   },
   "projects": [
     {
+      "slug": "sudoaudit",
+      "name": "sudoaudit",
+      "title": "Sudoers Privilege Escalation Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Find the ways a sudo rule turns into root: NOPASSWD ALL, shell-escape commands, wildcards, writable targets and unsafe environment settings.",
+      "blurb": "A Python CLI that parses sudoers with includedir, aliases, line continuations, tags and runas, and flags NOPASSWD ALL, commands that can escape to a root shell (a GTFOBins-style list), wildcard arguments, relative paths, group- or world-writable commands run as root, environment injection through SETENV or env_keep, !authenticate, weak timestamp and logging Defaults, rules for broad groups and writable sudoers files.",
+      "repo": "https://github.com/nikbhtt/sudoaudit",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions",
+        "Linux"
+      ],
+      "summary": [
+        "Sudo rules usually start narrow and grow. sudoaudit shows where a rule already hands out more than its author meant to, such as /bin/cat /var/log/* also matching /etc/shadow through ../.",
+        "Pointed at a copy of a host's filesystem, it also checks whether the scripts sudo runs as root are writable by others."
+      ],
+      "decisions": [
+        {
+          "what": "Flag editors and pagers even with fixed arguments.",
+          "why": "They can open a shell from inside, whatever the arguments say."
+        },
+        {
+          "what": "Treat NOPASSWD for a single command as low.",
+          "why": "It is normal for automation accounts and worth a review only for people."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "8",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "A fix suggestion per finding.",
+          "why": "Reviewers act faster when the safer rule is written out for them."
+        }
+      ],
+      "aliases": [
+        "sudo",
+        "sudoers",
+        "privilege escalation",
+        "linux hardening",
+        "gtfobins"
+      ]
+    },
+    {
+      "slug": "contamcheck",
+      "name": "contamcheck",
+      "title": "Eval Contamination Checker",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Check whether your eval questions leaked into training data, few-shot prompts or RAG documents, and measure how much the leak inflates the score.",
+      "blurb": "A Python CLI that indexes 13-grams and 8-grams of your corpus (folders, JSON and JSONL flattened to their strings), checks every eval item for question and answer overlap and verbatim runs, and labels it contaminated, partial, clean or too short. With per-item scores it reports the clean versus contaminated score gap with a bootstrap confidence interval, and a CI gate fails when too many items have leaked.",
+      "repo": "https://github.com/nikbhtt/contamcheck",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "It uses the n-gram overlap method from published contamination analyses and ignores template text shared by many eval items, otherwise every templated benchmark looks contaminated.",
+        "The index keeps 64-bit hashes in memory, so it handles corpora up to a few hundred million tokens on a normal machine."
+      ],
+      "decisions": [
+        {
+          "what": "Ignore n-grams shared by 10% or more of eval items.",
+          "why": "Boilerplate overlap is not evidence of a leak."
+        },
+        {
+          "what": "Report the clean-subset score next to the full score.",
+          "why": "The clean number is the honest one to publish."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Sharded indexing for larger corpora.",
+          "why": "Pre-training-scale data needs more than one machine's memory."
+        }
+      ],
+      "aliases": [
+        "contamination",
+        "eval",
+        "benchmark",
+        "leakage",
+        "n-gram"
+      ]
+    },
+    {
+      "slug": "backupready",
+      "name": "backupready",
+      "title": "Backup Ransomware Readiness Scorer",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Score whether your backups would survive ransomware: 3-2-1-1-0 copies, immutability against dwell time, RPO gaps and restore tests.",
+      "blurb": "A Python CLI that reads an export of your backup estate (systems, copies, job runs, restore tests and console settings) and checks each system: three copies, two media, one offsite, one immutable or air-gapped, zero restore errors, an immutability lock longer than attacker dwell time, encrypted offsite copies, RPO gaps, failure streaks, restore-test age, RTO fit and backup console hardening. Systems are scored and graded worst first.",
+      "repo": "https://github.com/nikbhtt/backupready",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Attackers delete reachable backups before they detonate, so the checks focus on whether a clean copy would still exist and could be restored in time.",
+        "A 7-day lock on an infection planted three weeks ago protects nothing, so lock length is compared with a dwell-time setting."
+      ],
+      "decisions": [
+        {
+          "what": "Grade systems worst first.",
+          "why": "The first thing to fix should be the first thing on the page."
+        },
+        {
+          "what": "Count a restore as verified only when a recent test passed.",
+          "why": "A backup that has never been restored is a hope, not a backup."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Importers for common backup products' report exports.",
+          "why": "Most teams can't hand-build the input file."
+        }
+      ],
+      "aliases": [
+        "backup",
+        "ransomware",
+        "3-2-1",
+        "immutability",
+        "restore test",
+        "rpo"
+      ]
+    },
+    {
+      "slug": "ftaudit",
+      "name": "ftaudit",
+      "title": "Fine-Tuning Dataset Auditor",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Check a chat fine-tuning JSONL file before you pay for the training run.",
+      "blurb": "A Python CLI that audits chat-format JSONL: broken JSON and schema, role order, empty messages, token lengths, exact and near duplicates (MinHash LSH), conflicting answers to the same prompt, masked PII, boilerplate like 'As an AI language model', label imbalance and train/eval leakage. It can write a cleaned copy that keeps every line byte for byte.",
+      "repo": "https://github.com/nikbhtt/ftaudit",
+      "stack": [
+        "Python",
+        "MinHash",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "These are the problems that get a fine-tuning job rejected or quietly make the model worse, and they are cheap to find before training and expensive to find after.",
+        "Token counts are a close approximation with no tokenizer download, so it runs anywhere."
+      ],
+      "decisions": [
+        {
+          "what": "Never rewrite kept lines.",
+          "why": "An audit tool that edits data hides what it changed."
+        },
+        {
+          "what": "Mask PII values in the report.",
+          "why": "The report itself should not become a new leak."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Tokenizer-exact counts as an option.",
+          "why": "Some providers bill and truncate on exact counts."
+        }
+      ],
+      "aliases": [
+        "fine-tuning",
+        "jsonl",
+        "dataset",
+        "data quality",
+        "llm training"
+      ]
+    },
+    {
+      "slug": "ssowatch",
+      "name": "ssowatch",
+      "title": "SSO Sign-in Takeover Detection",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Find account takeover patterns in Okta or Entra ID sign-in log exports, with alerts that explain themselves.",
+      "blurb": "A Python CLI that reads Okta System Log JSON or JSONL and sign-in CSV exports and detects impossible travel, MFA fatigue (critical if a push is then approved), password spray (critical if an account then signs in from that IP), brute force, admin sign-ins from new devices, session token reuse from a different network and successful legacy authentication.",
+      "repo": "https://github.com/nikbhtt/ssowatch",
+      "stack": [
+        "Python",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Each rule's thresholds live in one config object, trusted VPN and office ranges are skipped for travel checks, and the return leg of the same trip isn't reported twice.",
+        "CI generates a synthetic sign-in log and requires the tool to raise alerts on it."
+      ],
+      "decisions": [
+        {
+          "what": "Escalate to critical only when a success follows the attack pattern.",
+          "why": "Failed sprays are noise; a spray followed by a sign-in is an incident."
+        },
+        {
+          "what": "Explain every alert in plain words.",
+          "why": "An analyst should not have to reverse-engineer why something fired."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Google Workspace login audit support.",
+          "why": "It is the other identity provider small teams use most."
+        }
+      ],
+      "aliases": [
+        "sso",
+        "okta",
+        "entra",
+        "account takeover",
+        "mfa fatigue",
+        "password spray"
+      ]
+    },
+    {
+      "slug": "promptlint",
+      "name": "promptlint",
+      "title": "Prompt Template Injection Lint",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "A static linter that finds where untrusted text lands in your LLM prompt templates and flags places it could pass for instructions.",
+      "blurb": "A Python linter for Jinja, str.format and f-string style templates, YAML and JSON message files, and prompt constants in Python source. Rules cover unfenced untrusted variables, untrusted text in system messages, prompts that end with attacker-controlled text, missing data-not-instructions notes, secrets in prompts, template injection through variable includes and XML tags without escaping.",
+      "repo": "https://github.com/nikbhtt/promptlint",
+      "stack": [
+        "Python",
+        "Jinja2",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Runtime guards catch injection after it happens. promptlint catches the template mistakes that make it easy, in code review and CI, before anything ships.",
+        "Templates are parsed with Jinja's own parser, so loops, filters and includes are understood, and loop variables inherit trust from what they loop over."
+      ],
+      "decisions": [
+        {
+          "what": "Parse templates with the real template engine.",
+          "why": "Regex matching misses loops, filters and includes."
+        },
+        {
+          "what": "Treat a user turn that is only the user's question as fine.",
+          "why": "Flagging every chat turn would make the tool too noisy to keep in CI."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "A SARIF output for GitHub code scanning.",
+          "why": "Findings would then show inline on pull requests."
+        }
+      ],
+      "aliases": [
+        "prompt injection",
+        "lint",
+        "templates",
+        "jinja",
+        "llm security"
+      ]
+    },
+    {
+      "slug": "leakplan",
+      "name": "leakplan",
+      "title": "Git History Secret Rotation Planner",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Scan every commit of your own repository for leaked keys and get a prioritised rotation and purge plan.",
+      "blurb": "A Python CLI that runs over git log --all -p, checks added and removed lines with specific detectors (AWS, GitHub, Slack, Stripe, Google, Anthropic, OpenAI and SendGrid keys, private key blocks, database URLs with passwords), groups each secret by fingerprint across files and commits, and writes a plan: what to rotate first, whether it is still in HEAD, whether it reached a remote, and how to purge it from history.",
+      "repo": "https://github.com/nikbhtt/leakplan",
+      "stack": [
+        "Python",
+        "git",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Finding a key is the easy part. leakplan answers the next questions: where else it appears, since when and by whom, whether it is still in the current code and whether it ever left the machine.",
+        "Published example keys, placeholders and low-entropy values are skipped, so the report stays short enough to act on."
+      ],
+      "decisions": [
+        {
+          "what": "Use specific detectors instead of generic entropy alone.",
+          "why": "Generic entropy rules bury real keys under noise."
+        },
+        {
+          "what": "Group by fingerprint, one row per secret.",
+          "why": "People rotate secrets, not file lines."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Optional live validity checks for providers that offer a safe endpoint.",
+          "why": "Knowing a key is already revoked changes the priority."
+        }
+      ],
+      "aliases": [
+        "secrets",
+        "git history",
+        "rotation",
+        "key leak",
+        "purge"
+      ]
+    },
+    {
+      "slug": "aclrag",
+      "name": "aclrag",
+      "title": "Permission-Aware RAG Retrieval and Leak Tests",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Permission-aware retrieval for RAG, plus leak tests that prove users only get context they are allowed to read.",
+      "blurb": "A dependency-free Python library and CLI: one deny-by-default access check (tenant, explicit deny, classification against clearance, then users and groups), chunking that inherits document ACLs, and BM25 search with prefilter, postfilter and no-filter modes. leaktest runs every user against every query in every mode and checks hits against the source ACLs; drift finds stale ACL snapshots in the index; auditlog replays past retrievals.",
+      "repo": "https://github.com/nikbhtt/aclrag",
+      "stack": [
+        "Python",
+        "BM25",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "An internal chatbot is only safe if retrieval respects the same permissions as the source system. aclrag shows the three ways it goes wrong: no filter, post-filtering that silently drops answers, and ACLs copied at index time that go stale.",
+        "The leak test fails the build if the correct prefilter mode ever leaks, and the drift check lists who the index lets in but the source now denies."
+      ],
+      "decisions": [
+        {
+          "what": "Check hits against the source ACLs, not the index's copy.",
+          "why": "A stale index copy is exactly the bug being tested for."
+        },
+        {
+          "what": "Filter inside search instead of after ranking.",
+          "why": "Post-filtering doesn't leak, but users silently lose answers whenever restricted chunks rank high."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Adapters for a vector database's metadata filters.",
+          "why": "Most production RAG uses one, and the same tests should run against it."
+        }
+      ],
+      "aliases": [
+        "rag",
+        "acl",
+        "permissions",
+        "retrieval",
+        "leak",
+        "access control"
+      ]
+    },
+    {
+      "slug": "corsaudit",
+      "name": "corsaudit",
+      "title": "CORS Misconfiguration Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Find CORS misconfigurations in your own APIs with live preflight probes and a static review of FastAPI, Starlette and flask-cors settings.",
+      "blurb": "A Python CLI with two modes: probe sends GET and preflight requests with crafted Origin headers and records which ones your API accepts, and config reads CORSMiddleware and flask-cors settings from source with ast, without importing or running anything. Both write Markdown or JSON reports and have a fail-on gate for CI.",
+      "repo": "https://github.com/nikbhtt/corsaudit",
+      "stack": [
+        "Python",
+        "ast",
+        "Starlette",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "It catches origin reflection, suffix checks that also accept notexample.com, unanchored regexes and allowed null origins.",
+        "It also covers two library defaults that are easy to miss: Starlette echoes the caller's Origin when allow_origins is * with credentials, and flask-cors matches origin regexes with re.match, which is anchored only at the start. A test checks the Starlette behaviour against Starlette itself."
+      ],
+      "decisions": [
+        {
+          "what": "Read config with ast instead of importing the app.",
+          "why": "Reviewing code should never run it."
+        },
+        {
+          "what": "Test library behaviour against the real library.",
+          "why": "Claims about defaults should be verified, not remembered."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Django and Express config readers.",
+          "why": "Those are the next most common CORS setups in client projects."
+        }
+      ],
+      "aliases": [
+        "cors",
+        "preflight",
+        "origin",
+        "api security",
+        "fastapi",
+        "flask"
+      ]
+    },
+    {
+      "slug": "intentroute",
+      "name": "intentroute",
+      "title": "Support Intent Router with Precision-Tuned Handoff",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-23",
+      "tagline": "Route support messages to automation only when each intent meets a precision target, and hand the rest to a human with a reason.",
+      "blurb": "A Python classifier (TF-IDF word and character n-grams with logistic regression) that tunes a separate confidence threshold per intent on a validation set, so every automated route meets the precision you choose. Escalation keywords, always-human intents, low confidence and ambiguous messages go to people, and a CI gate fails a retrained model that gets worse.",
+      "repo": "https://github.com/nikbhtt/intentroute",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "One global confidence cut-off is too strict for easy intents and too loose for hard ones. intentroute picks the lowest cut per intent whose auto-routed validation messages still meet the target, with a minimum support so a threshold is never set from two lucky examples.",
+        "The report shows the automation rate, precision of automated routes, per-intent coverage, every misroute and a count of sensitive messages that were wrongly automated. CI trains, tunes and gates on the example data."
+      ],
+      "decisions": [
+        {
+          "what": "Tune a threshold per intent instead of one global cut.",
+          "why": "Intents differ in difficulty, so one number either wastes automation or lets errors through."
+        },
+        {
+          "what": "Never automate intents that miss the target.",
+          "why": "A route that can't reach the precision bar should not be automated at a lower one quietly."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Calibrated probabilities before tuning.",
+          "why": "Better-calibrated scores would make thresholds more stable between retrains."
+        }
+      ],
+      "aliases": [
+        "intent",
+        "routing",
+        "support",
+        "handoff",
+        "classifier",
+        "triage"
+      ]
+    },
+    {
       "slug": "kernbase",
       "name": "kernbase",
       "title": "Linux Kernel and Mount Hardening Baseline",
