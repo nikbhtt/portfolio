@@ -38,6 +38,116 @@
   },
   "projects": [
     {
+      "slug": "evalstats",
+      "name": "evalstats",
+      "title": "LLM Eval Significance Calculator",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-24",
+      "tagline": "Tell whether prompt or model B really beats A on your eval set, or the change is noise, and catch categories that got worse.",
+      "blurb": "A dependency-free Python CLI that reads per-item results for two systems on the same eval set and runs an exact McNemar test (pass/fail) or a paired permutation and sign test (graded scores), a paired bootstrap interval, the minimum detectable effect at 80% power, the number of items needed for a target difference, and a per-segment breakdown with Holm correction. It gives a verdict (better, worse, equivalent, inconclusive) and a CI gate.",
+      "repo": "https://github.com/nikbhtt/evalstats",
+      "stack": [
+        "Python",
+        "statistics",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "A two-point move on a few hundred questions is often noise, and a flat average can hide one category that got much worse. evalstats reports both, with paired tests that use the fact that both systems answered the same items.",
+        "On the bundled example the overall verdict is inconclusive while refunds drop 23 points, significant after Holm correction, so the default no-regression gate fails."
+      ],
+      "decisions": [
+        {
+          "what": "Use paired tests instead of comparing two accuracies.",
+          "why": "Both systems answer the same items, so pairing keeps most of the signal."
+        },
+        {
+          "what": "Correct per-segment p-values with Holm.",
+          "why": "Testing many segments without correction produces false alarms."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "12",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Support for more than two systems at once.",
+          "why": "Teams often compare several prompt variants in one run."
+        }
+      ],
+      "aliases": [
+        "eval",
+        "significance",
+        "mcnemar",
+        "bootstrap",
+        "sample size",
+        "prompt comparison",
+        "a/b test"
+      ]
+    },
+    {
+      "slug": "weightcheck",
+      "name": "weightcheck",
+      "title": "Model File Safety Scanner",
+      "areas": [
+        "ai",
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-24",
+      "tagline": "Scan pickle, joblib, PyTorch and safetensors model files for code that would run on load, without loading them.",
+      "blurb": "A dependency-free Python CLI that walks pickle opcodes with pickletools (protocols 0-5, memoised STACK_GLOBAL names, back-to-back pickles), unwraps PyTorch zips, compressed joblib files and object .npy arrays, and flags globals that run commands, open files or reach the network. It validates safetensors headers (offsets, dtypes, overlaps, hidden bytes), writes a SHA-256 manifest and fails CI on unsafe files.",
+      "repo": "https://github.com/nikbhtt/weightcheck",
+      "stack": [
+        "Python",
+        "pickletools",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Loading a pickle-based model with pickle, joblib or torch.load can run any code inside it. weightcheck lists what a file would import before anyone loads it.",
+        "Known-safe tensor rebuild helpers are allowlisted, library classes such as scikit-learn are reported as low, and unknown project classes are medium until reviewed with --allow."
+      ],
+      "decisions": [
+        {
+          "what": "Read opcodes, never unpickle.",
+          "why": "A scanner that loads the file to inspect it has already lost."
+        },
+        {
+          "what": "Normalise Python 2 names like __builtin__.",
+          "why": "Old and crafted pickles use them to slip past simple string checks."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest on Python 3.10 and 3.12, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Hub download hook.",
+          "why": "Scanning every model as it is downloaded closes the gap before anyone loads it."
+        }
+      ],
+      "aliases": [
+        "model security",
+        "pickle",
+        "pytorch",
+        "safetensors",
+        "supply chain",
+        "joblib"
+      ]
+    },
+    {
       "slug": "loopwatch",
       "name": "loopwatch",
       "title": "Agent Trace Loop and Budget Detector",
@@ -7743,7 +7853,9 @@
             "fwshadow",
             "calibra",
             "adhygiene",
-            "labelagree"
+            "labelagree",
+            "weightcheck",
+            "evalstats"
           ]
         },
         {
@@ -7861,7 +7973,9 @@
             "fwshadow",
             "calibra",
             "adhygiene",
-            "labelagree"
+            "labelagree",
+            "weightcheck",
+            "evalstats"
           ]
         }
       ]
@@ -7926,7 +8040,8 @@
             "rageval",
             "calibra",
             "contamcheck",
-            "labelagree"
+            "labelagree",
+            "evalstats"
           ]
         },
         {
@@ -8305,7 +8420,8 @@
             "dockerlint",
             "iaclint",
             "depaudit",
-            "secretscan"
+            "secretscan",
+            "weightcheck"
           ]
         },
         {
@@ -8362,7 +8478,8 @@
           "projects": [
             "sbomcheck",
             "repoposture",
-            "depaudit"
+            "depaudit",
+            "weightcheck"
           ]
         },
         {
@@ -8646,7 +8763,9 @@
             "fwshadow",
             "calibra",
             "adhygiene",
-            "labelagree"
+            "labelagree",
+            "weightcheck",
+            "evalstats"
           ]
         },
         {
