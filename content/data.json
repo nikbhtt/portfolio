@@ -38,6 +38,560 @@
   },
   "projects": [
     {
+      "slug": "ragstale",
+      "name": "ragstale",
+      "title": "RAG Index Staleness Checker",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Find chunks in your RAG index that come from deleted, edited or never-indexed documents, and get a re-index plan.",
+      "blurb": "A dependency-free Python CLI that compares a chunk manifest exported from a vector store (JSONL or CSV, nested metadata supported) with the current source folder or a storage listing. It finds orphaned chunks, stale chunks by content hash or modified time, documents never indexed, duplicate chunks and mixed embedding models, then writes a JSON plan of what to delete, replace and add.",
+      "repo": "https://github.com/nikbhtt/ragstale",
+      "stack": [
+        "Python",
+        "RAG",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "A RAG assistant keeps quoting a policy after it was edited or deleted, because nothing tells the index the source changed. ragstale compares what is indexed with what exists now.",
+        "On the bundled HR and IT example it finds 6 orphaned chunks from 2 removed files, 8 stale chunks from 2 edited policies, 4 documents never indexed and two embedding models mixed in one index."
+      ],
+      "decisions": [
+        {
+          "what": "Prefer stored document hashes and fall back to modified time.",
+          "why": "Hashes say whether content really changed; timestamps also flag files that were only touched."
+        },
+        {
+          "what": "Refuse to run against an empty source.",
+          "why": "An empty folder usually means a wrong path, and would otherwise mark every chunk as orphaned."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "12",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read manifests straight from pgvector, Chroma and Qdrant.",
+          "why": "Exporting a manifest first is an extra step for most teams."
+        }
+      ],
+      "aliases": [
+        "rag",
+        "index",
+        "stale",
+        "orphan",
+        "re-index",
+        "vector store",
+        "freshness",
+        "embeddings"
+      ]
+    },
+    {
+      "slug": "persistrank",
+      "name": "persistrank",
+      "title": "Windows Persistence Triage",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Rank autostart entries from Autoruns exports across a fleet so an analyst looks at the few that matter.",
+      "blurb": "A Python CLI that reads Sysinternals Autoruns CSV exports from many Windows machines, groups identical entries across hosts, and scores each one on signals such as unsigned or missing images, user-writable paths, encoded PowerShell, names that imitate Windows components, IFEO debuggers and rarity across the fleet. It prints a ranked list with the reasons for each score.",
+      "repo": "https://github.com/nikbhtt/persistrank",
+      "stack": [
+        "Python",
+        "Windows",
+        "incident response",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "A single workstation has hundreds of autostart entries, almost all of them normal. Comparing hosts and scoring known persistence tricks narrows that to a handful worth checking.",
+        "On a synthetic 12-host fleet it puts the 4 planted entries (a sticky-keys debugger, an encoded Run key, a fake OneDrive task and an unsigned remote-access service) at the top out of 90 entries."
+      ],
+      "decisions": [
+        {
+          "what": "Score rarity across the fleet, not one host at a time.",
+          "why": "Something on one machine out of twelve is more interesting than the same entry everywhere."
+        },
+        {
+          "what": "Show the reason for every point of score.",
+          "why": "An analyst has to trust or overrule the ranking quickly."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Accept Velociraptor and osquery output.",
+          "why": "Many teams collect autostarts with those tools instead of Autoruns."
+        }
+      ],
+      "aliases": [
+        "autoruns",
+        "persistence",
+        "windows",
+        "triage",
+        "incident response",
+        "dfir",
+        "autostart"
+      ]
+    },
+    {
+      "slug": "routesim",
+      "name": "routesim",
+      "title": "LLM Routing Simulator",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Test rules for sending LLM traffic to a cheap or a strong model on your own eval results before building the router.",
+      "blurb": "A Python CLI that takes paired eval results (each prompt answered by a small and a large model, with quality, cost and latency) and simulates routing policies: fixed rules by category or prompt size, and cascades that escalate on low confidence. For each policy it reports cost saved, quality change with a paired bootstrap confidence interval, p95 latency and the model mix.",
+      "repo": "https://github.com/nikbhtt/routesim",
+      "stack": [
+        "Python",
+        "LLM evaluation",
+        "statistics",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Routing easy requests to a cheaper model can cut cost a lot, but a flat average can hide the categories that get worse. routesim shows both before any router is built.",
+        "On 1,200 synthetic support prompts, always using the small model saves 96% but loses 7.7 points of quality; the report shows which mixed policies keep quality within the interval while saving most of the cost."
+      ],
+      "decisions": [
+        {
+          "what": "Use paired bootstrap intervals for quality change.",
+          "why": "Both models answered the same prompts, so pairing gives tighter, honest intervals."
+        },
+        {
+          "what": "Mark policies that are dominated on cost and quality.",
+          "why": "It removes options nobody should pick."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Simulate three or more models.",
+          "why": "Many teams route between a small, a medium and a large model."
+        }
+      ],
+      "aliases": [
+        "routing",
+        "model routing",
+        "cascade",
+        "llm cost",
+        "cheap model",
+        "bootstrap"
+      ]
+    },
+    {
+      "slug": "netpolmap",
+      "name": "netpolmap",
+      "title": "Kubernetes NetworkPolicy Map",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Answer \"what can reach my database?\" in a Kubernetes cluster from the manifests, without cluster access.",
+      "blurb": "A Python CLI that reads Kubernetes YAML (Deployments, StatefulSets, NetworkPolicies, Namespaces) and computes which workloads can talk to which, honouring default-deny, namespace and pod selectors and declared ports. It flags namespaces without isolation, policies that select no pods, egress open to everything and databases reachable from every namespace.",
+      "repo": "https://github.com/nikbhtt/netpolmap",
+      "stack": [
+        "Python",
+        "Kubernetes",
+        "PyYAML",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "NetworkPolicies are easy to get subtly wrong: a typo in a label selector silently protects nothing. netpolmap works from the same YAML that is deployed, so it can run in CI.",
+        "On the sample shop it shows Postgres reachable from every namespace and a Redis policy that matches no pods because of a label mismatch."
+      ],
+      "decisions": [
+        {
+          "what": "Work from manifests instead of a live cluster.",
+          "why": "It can run in a pull request, before anything is deployed."
+        },
+        {
+          "what": "Only count paths on ports the destination declares.",
+          "why": "Otherwise the map overstates what can really connect."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "9",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Support Cilium and Calico policy types.",
+          "why": "Many clusters use CNI-specific policies alongside the built-in ones."
+        }
+      ],
+      "aliases": [
+        "kubernetes",
+        "networkpolicy",
+        "k8s",
+        "segmentation",
+        "reachability",
+        "zero trust"
+      ]
+    },
+    {
+      "slug": "llmslo",
+      "name": "llmslo",
+      "title": "LLM Latency and SLO Report",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Turn LLM gateway logs into latency percentiles, error budgets, burn-rate alerts and the prompt shapes behind slow requests.",
+      "blurb": "A Python CLI that reads request logs from an LLM gateway and reports time-to-first-token and total latency percentiles per model and route, availability and latency SLOs with error-budget spend, multi-window burn-rate alerts, a 429 rate-limit check, and which prompt and answer sizes explain the slowest requests.",
+      "repo": "https://github.com/nikbhtt/llmslo",
+      "stack": [
+        "Python",
+        "LLM operations",
+        "SRE",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "LLM features fail in their own ways: rate limits, long prompts and long answers. Standard dashboards average them away; llmslo reports them per route against an SLO.",
+        "On 7 days of synthetic traffic it raises a burn-rate alert on the chat route after the provider starts returning 429 and 503 errors, and spends 318% of that route's availability budget."
+      ],
+      "decisions": [
+        {
+          "what": "Report budget spent rather than budget left.",
+          "why": "A number above 100% is easier to read as \"over\" than a negative remainder."
+        },
+        {
+          "what": "Use multi-window burn rates.",
+          "why": "A short window alone pages on blips; a long one alone pages too late."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read OpenTelemetry GenAI spans directly.",
+          "why": "More gateways now export those instead of custom logs."
+        }
+      ],
+      "aliases": [
+        "latency",
+        "slo",
+        "error budget",
+        "burn rate",
+        "ttft",
+        "llm gateway",
+        "rate limit"
+      ]
+    },
+    {
+      "slug": "grantaudit",
+      "name": "grantaudit",
+      "title": "OAuth App Grant Reviewer",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Find third-party apps with risky OAuth access to Google Workspace or Microsoft 365 and get a revoke list.",
+      "blurb": "A Python CLI that reads a GAM token export (Google Workspace) and a Microsoft Graph export of Entra ID grants, scores each app on scope risk, publisher verification, reach, app-only permissions, lookalike names and staleness, respects an approved-apps list, and writes a ranked report and a revoke list.",
+      "repo": "https://github.com/nikbhtt/grantaudit",
+      "stack": [
+        "Python",
+        "Google Workspace",
+        "Microsoft Entra ID",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Consent phishing and forgotten integrations leave apps with mailbox or file access nobody reviews. grantaudit turns the raw exports into a short, ranked list.",
+        "On the synthetic tenants it flags 4 of 11 apps to revoke, including an unverified \"Docs Security Update\" app with full Gmail access held by one user."
+      ],
+      "decisions": [
+        {
+          "what": "Keep the real risk score for approved apps.",
+          "why": "Approval should not hide that an app holds powerful scopes."
+        },
+        {
+          "what": "Leave first-party apps out of the single-user rule.",
+          "why": "Platform apps would otherwise look like shadow IT."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "10",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Fetch the exports directly through the admin APIs.",
+          "why": "That removes a manual export step."
+        }
+      ],
+      "aliases": [
+        "oauth",
+        "consent phishing",
+        "google workspace",
+        "entra",
+        "azure ad",
+        "third-party apps",
+        "saas security"
+      ]
+    },
+    {
+      "slug": "raggaps",
+      "name": "raggaps",
+      "title": "RAG Content Gap Finder",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Find the questions your RAG assistant can't answer and turn them into a ranked to-do list for document owners.",
+      "blurb": "A Python CLI that reads query logs from a RAG assistant, marks failed queries (low retrieval score, empty results, \"I don't know\" answers, thumbs-down), groups them into topics with synonym merging, and ranks each gap by volume, users affected and whether it is rising, with a binomial test, and whether the cause is missing content or poor retrieval.",
+      "repo": "https://github.com/nikbhtt/raggaps",
+      "stack": [
+        "Python",
+        "RAG",
+        "text clustering",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "When users get no answer, the fix is usually a missing or outdated document, not a new model. raggaps tells content owners what to write first.",
+        "On 1,500 synthetic helpdesk queries it finds 399 failures and ranks parental leave policy first (92 failed questions from 80 users), followed by laptop refresh."
+      ],
+      "decisions": [
+        {
+          "what": "Separate missing content from retrieval misses.",
+          "why": "They need different owners: writers or engineers."
+        },
+        {
+          "what": "Test whether a topic is rising before calling it rising.",
+          "why": "Small weekly counts move by chance."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "11",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Suggest the closest existing document for each gap.",
+          "why": "Sometimes the answer exists and only needs better wording."
+        }
+      ],
+      "aliases": [
+        "rag",
+        "content gaps",
+        "failed queries",
+        "knowledge base",
+        "helpdesk",
+        "query logs"
+      ]
+    },
+    {
+      "slug": "dmarcview",
+      "name": "dmarcview",
+      "title": "DMARC Report Analyzer",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Turn DMARC aggregate reports into who sends as your domain and whether p=quarantine or p=reject is safe yet.",
+      "blurb": "A Python CLI that parses DMARC rua XML reports (plain, gzip or zip), groups sources into known senders from a simple config, separates your own services, forwarders and spoofing, and reports pass rates for DKIM, SPF and alignment per sender, with a readiness verdict for moving to a stricter policy.",
+      "repo": "https://github.com/nikbhtt/dmarcview",
+      "stack": [
+        "Python",
+        "email security",
+        "DMARC",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Many domains stay at p=none for years because nobody reads the reports. dmarcview reads them and says which service would break if the policy got stricter.",
+        "On 21 days of synthetic reports it shows Google Workspace fully aligned and the newsletter service failing all checks, so it is not yet safe to move to reject."
+      ],
+      "decisions": [
+        {
+          "what": "Count forwarders separately from legitimate and spoofed mail.",
+          "why": "Forwarding breaks SPF in normal ways and would distort pass rates."
+        },
+        {
+          "what": "Give a verdict, not only tables.",
+          "why": "The decision people need is whether to tighten the policy."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "14",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read reports straight from an IMAP mailbox.",
+          "why": "Reports usually arrive as email attachments."
+        }
+      ],
+      "aliases": [
+        "dmarc",
+        "rua",
+        "spf",
+        "dkim",
+        "email authentication",
+        "spoofing"
+      ]
+    },
+    {
+      "slug": "promptbudget",
+      "name": "promptbudget",
+      "title": "Prompt Token Budget Profiler",
+      "areas": [
+        "ai"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "See where your LLM input tokens go and how much prefix caching, reordering and trimming would save.",
+      "blurb": "A Python CLI that reads logged LLM requests, splits each prompt into sections (system, tools, examples, history, user), measures which parts are static and which change per request, and estimates monthly savings from moving dynamic lines after the static prefix so provider prompt caching hits, and from trimming repeated or unused sections.",
+      "repo": "https://github.com/nikbhtt/promptbudget",
+      "stack": [
+        "Python",
+        "LLM cost",
+        "tokenization",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Prompt caching only works when the start of the prompt is identical across requests, and one timestamp line at the top breaks it. promptbudget finds that kind of waste.",
+        "On 200 synthetic support-bot requests, 3,012 of 3,043 input tokens per request are static, but a per-request date line at the top keeps the cache from hitting."
+      ],
+      "decisions": [
+        {
+          "what": "Estimate tokens offline, with tiktoken when installed.",
+          "why": "It works without an API key and gives exact counts when it can."
+        },
+        {
+          "what": "Report savings as a monthly figure at your own volume.",
+          "why": "A percentage alone doesn't tell anyone whether it is worth fixing."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "15",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Add provider price tables you can update.",
+          "why": "Cache pricing differs between providers and changes."
+        }
+      ],
+      "aliases": [
+        "tokens",
+        "prompt caching",
+        "prefix cache",
+        "llm cost",
+        "prompt size",
+        "context window"
+      ]
+    },
+    {
+      "slug": "hashaudit",
+      "name": "hashaudit",
+      "title": "Password Hash Hygiene Auditor",
+      "areas": [
+        "security"
+      ],
+      "status": "shipped",
+      "date": "2026-12-29",
+      "tagline": "Audit your own user table for weak, legacy and shared password hashes and get a per-user rehash or reset plan.",
+      "blurb": "A Python CLI that reads an export of an application's user table, identifies the hashing scheme of each row (bcrypt, argon2, scrypt, PBKDF2, Django formats, unsalted MD5 or SHA-1, DES crypt, plaintext), checks cost settings against current guidance, finds accounts sharing a password through identical unsalted hashes, and writes a plan: upgrade silently on next login or force a reset.",
+      "repo": "https://github.com/nikbhtt/hashaudit",
+      "stack": [
+        "Python",
+        "password security",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "summary": [
+        "Old applications often carry several generations of password hashing. hashaudit shows which accounts are exposed and the least disruptive way to fix each one.",
+        "On a 116-row synthetic table it finds 13 critical rows, including unsalted MD5 and SHA-1 hashes and 5 accounts sharing one password, and plans 27 forced resets and 9 silent rehashes."
+      ],
+      "decisions": [
+        {
+          "what": "Never crack or test passwords.",
+          "why": "The tool only reads hash formats and parameters, so it is safe to run on production exports."
+        },
+        {
+          "what": "Prefer rehash-on-login over forced resets where possible.",
+          "why": "Users with a strong enough old hash shouldn't be interrupted."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Automated tests",
+          "value": "40",
+          "source": "pytest on Python 3.10, 3.12 and 3.13, run by GitHub Actions"
+        }
+      ],
+      "next": [
+        {
+          "what": "Read directly from PostgreSQL and MySQL.",
+          "why": "That avoids writing the export to disk."
+        }
+      ],
+      "aliases": [
+        "password",
+        "hash",
+        "bcrypt",
+        "argon2",
+        "md5",
+        "credential",
+        "rehash"
+      ]
+    },
+    {
       "slug": "evalstats",
       "name": "evalstats",
       "title": "LLM Eval Significance Calculator",
@@ -7855,7 +8409,17 @@
             "adhygiene",
             "labelagree",
             "weightcheck",
-            "evalstats"
+            "evalstats",
+            "ragstale",
+            "persistrank",
+            "routesim",
+            "netpolmap",
+            "llmslo",
+            "grantaudit",
+            "raggaps",
+            "dmarcview",
+            "promptbudget",
+            "hashaudit"
           ]
         },
         {
@@ -7975,7 +8539,17 @@
             "adhygiene",
             "labelagree",
             "weightcheck",
-            "evalstats"
+            "evalstats",
+            "ragstale",
+            "persistrank",
+            "routesim",
+            "netpolmap",
+            "llmslo",
+            "grantaudit",
+            "raggaps",
+            "dmarcview",
+            "promptbudget",
+            "hashaudit"
           ]
         }
       ]
@@ -8023,7 +8597,8 @@
           "projects": [
             "embdrift",
             "semcache",
-            "pdf-qa-rag"
+            "pdf-qa-rag",
+            "ragstale"
           ]
         },
         {
@@ -8041,7 +8616,9 @@
             "calibra",
             "contamcheck",
             "labelagree",
-            "evalstats"
+            "evalstats",
+            "routesim",
+            "raggaps"
           ]
         },
         {
@@ -8097,7 +8674,9 @@
           "level": "evidenced",
           "projects": [
             "semcache",
-            "llmcost"
+            "llmcost",
+            "promptbudget",
+            "routesim"
           ]
         },
         {
@@ -8225,6 +8804,41 @@
           "level": "evidenced",
           "projects": [
             "judgecheck"
+          ]
+        },
+        {
+          "name": "RAG index freshness (orphaned and stale chunks, re-index plans)",
+          "level": "evidenced",
+          "projects": [
+            "ragstale"
+          ]
+        },
+        {
+          "name": "RAG content gap analysis (failed queries, topic ranking)",
+          "level": "evidenced",
+          "projects": [
+            "raggaps"
+          ]
+        },
+        {
+          "name": "LLM routing and cascades (cost vs quality with confidence intervals)",
+          "level": "evidenced",
+          "projects": [
+            "routesim"
+          ]
+        },
+        {
+          "name": "LLM latency SLOs and burn-rate alerts",
+          "level": "evidenced",
+          "projects": [
+            "llmslo"
+          ]
+        },
+        {
+          "name": "Prompt token profiling and prefix caching",
+          "level": "evidenced",
+          "projects": [
+            "promptbudget"
           ]
         }
       ]
@@ -8497,7 +9111,8 @@
             "rbacwho",
             "iamaudit",
             "dockerlint",
-            "iaclint"
+            "iaclint",
+            "netpolmap"
           ]
         },
         {
@@ -8512,7 +9127,8 @@
           "level": "evidenced",
           "projects": [
             "zonehygiene",
-            "mailauthaudit"
+            "mailauthaudit",
+            "dmarcview"
           ]
         },
         {
@@ -8644,6 +9260,34 @@
             "unitharden",
             "sudoaudit"
           ]
+        },
+        {
+          "name": "Password hash hygiene (legacy schemes, shared passwords, rehash plans)",
+          "level": "evidenced",
+          "projects": [
+            "hashaudit"
+          ]
+        },
+        {
+          "name": "OAuth app grant review (Google Workspace, Entra ID, consent phishing)",
+          "level": "evidenced",
+          "projects": [
+            "grantaudit"
+          ]
+        },
+        {
+          "name": "Windows persistence triage (Autoruns, fleet rarity, IFEO)",
+          "level": "evidenced",
+          "projects": [
+            "persistrank"
+          ]
+        },
+        {
+          "name": "Kubernetes NetworkPolicy reachability (default-deny, selector mistakes)",
+          "level": "evidenced",
+          "projects": [
+            "netpolmap"
+          ]
         }
       ]
     },
@@ -8765,7 +9409,17 @@
             "adhygiene",
             "labelagree",
             "weightcheck",
-            "evalstats"
+            "evalstats",
+            "ragstale",
+            "persistrank",
+            "routesim",
+            "netpolmap",
+            "llmslo",
+            "grantaudit",
+            "raggaps",
+            "dmarcview",
+            "promptbudget",
+            "hashaudit"
           ]
         },
         {
